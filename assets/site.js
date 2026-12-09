@@ -34,7 +34,7 @@
   if (article) {
     article.querySelectorAll('img').forEach(img => {
       const fallback = () => { if (!img.isConnected) return; const box = document.createElement('div'); box.className = 'image-fallback'; const label = document.createElement('span'); label.textContent = '这张外链图片暂时无法显示'; const link = document.createElement('a'); link.href = img.src; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = '查看原图'; box.append(label, link); img.replaceWith(box); };
-      img.addEventListener('error', fallback, { once: true }); if (img.complete && !img.naturalWidth) fallback();
+      img.addEventListener('error', fallback, { once: true }); if (img.complete && !img.naturalWidth && !(window.deaneMediaFallback && window.deaneMediaFallback(img))) fallback();
     });
     const back = $('.back-top'), bar = $('.reading-progress'); let pending = false;
     const update = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 100) + '%'; back.hidden = scrollY < 600; pending = false; };

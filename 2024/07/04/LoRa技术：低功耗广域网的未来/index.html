@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <meta name="referrer" content="no-referrer">
+  <script src="/MyBlog/assets/media.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082e59">
@@ -33,8 +35,8 @@
   <main id="main" class="article-shell"><a class="back-link" href="/MyBlog/blog/">返回全部文章</a><header class="article-header"><p class="eyebrow">嵌入式与通信</p><h1>LoRa技术：低功耗广域网的未来</h1><div class="article-meta"><time datetime="2024-07-04">2024 年 07 月 04 日</time><span>6 分钟阅读</span><span>DEANE</span></div></header><div class="article-grid"><article class="article-content" id="article-content"><h1 id="LoRa技术：低功耗广域网的未来"><a href="#LoRa技术：低功耗广域网的未来" class="headerlink" title="LoRa技术：低功耗广域网的未来"></a>LoRa技术：低功耗广域网的未来</h1><p>​	趁着最近帮导师做项目学习的空闲，做一做总结，毕竟每周需要写一下本周工作内容（BTW，每天总结一下就作为流水账来写了）。其余时间总结一下学习的内容以及实践的内容。本着精益求精的原则，我是希望把自己的博客写的越来越好，说点有用没用的话，为什么国外的软件配套的资料特别齐全，也不能说特别吧，反正比如看matlab啊，plecs啊啥的，他们的文档都写得不错，对于初学者来说很是友好，我们为什么做文档的底子会比不上人家？我感觉还是利益驱动吧，没办法，写文档什么的不如实际做东西来钱快，所以我也专职做这些不可能的，也就学习之余，晚上或者其他时间把这些东西总结一下。(<font color=red>会有好多AI总结，不喜欢可以退了</font>)</p>
 <hr>
 <p>​	随着物联网（IoT）的快速发展，低功耗、远距离的数据传输技术变得越来越重要。今天，我想和大家聊聊一种在物联网领域备受关注的技术——LoRa（Long Range）。</p>
-<h2 id="LoRa是什么？"><a href="#LoRa是什么？" class="headerlink" title="LoRa是什么？"></a>LoRa是什么？</h2><p><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://gitee.com/hou-baitang/imgs/raw/master/img/202407041555317.png" alt="LoRa模块SX1278"></p>
-<p><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://gitee.com/hou-baitang/imgs/raw/master/img/202407041557133.png" alt="LoRa实际模块"></p>
+<h2 id="LoRa是什么？"><a href="#LoRa是什么？" class="headerlink" title="LoRa是什么？"></a>LoRa是什么？</h2><p><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://gitee.com/hou-baitang/imgs/raw/bda98b6cce3d808dbd6620c0315795a90409d2f1/img/202407041555317.png" alt="LoRa模块SX1278" data-media-fallback="/MyBlog/assets/blog/ea3bd7a904322b50.png"></p>
+<p><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://gitee.com/hou-baitang/imgs/raw/bda98b6cce3d808dbd6620c0315795a90409d2f1/img/202407041557133.png" alt="LoRa实际模块" data-media-fallback="/MyBlog/assets/blog/56844ccdb0bb2c80.png"></p>
 <p>​	LoRa是一种由Semtech公司开发的无线通信技术，专门为长距离、低功耗的物联网设备设计。相比于传统的无线技术，LoRa能够在更大的范围内实现数据传输，同时消耗极少的电能。</p>
 <p>（你想直接用的话本质上就可以当作一个无线串口，只不过需要一些简单的配置，[详细可以参考这个视频](<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1D44y1t7bn/?p=4&spm_id_from=pageDriver&vd_source=56815845ccc59bb00ca76c9c0af77696">【手把手教你用LORA】第四讲 LORA模块配置，及模块之间的通信_哔哩哔哩_bilibili</a>)）<font color=red>只是SX1278的配置视频，不是配合板子使用的视频</font></p>
 <p>​	是不是很神奇？让我们深入了解一下它的独特之处。</p>
