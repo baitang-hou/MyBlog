@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e59">
+  <title>一块电源板，多路稳定输出 · 麦克斯韦爱上我</title>
+  <meta name="description" content="从不同负载的供电需求，到多路输出电源的设计与验证。">
+  <link rel="canonical" href="https://baitang-hou.github.io/MyBlog/projects/multi-output-power/index.html">
+  <link rel="icon" href="/MyBlog/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/MyBlog/assets/site.css">
+  
+  <link rel="stylesheet" href="/MyBlog/assets/projects.css">
+  <script defer src="/MyBlog/assets/projects.js"></script>
+  
+  
+  <script defer src="/MyBlog/assets/site.js"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="inner-page story-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header">
+  <a class="wordmark" href="/MyBlog/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <nav aria-label="主导航">
+    <a href="/MyBlog/" >首页<span>HOME</span></a>
+    <a href="/MyBlog/blog/" >博客<span>JOURNAL</span></a>
+    <a href="/MyBlog/projects/" aria-current="page">项目<span>PROJECTS</span></a>
+    <a href="/MyBlog/about/" >个人简介<span>PROFILE</span></a>
+  </nav>
+  <span class="header-note">保持好奇，持续生长。</span>
+</header>
+
+  <main id="main" class="project-story" data-story="multi-output-power">
+  <div class="story-scroll" id="story-scroll"><section class="story-stage" aria-label="一块电源板，多路稳定输出交互展示" data-stage="0">
+    <div class="story-top"><a href="/MyBlog/projects/">返回全部项目</a><span>MULTI-OUTPUT POWER SYSTEM</span><button type="button" id="story-motion" aria-pressed="false">暂停动效</button></div>
+    <nav class="story-steps" aria-label="项目展示阶段"><button type="button" data-step="0" aria-current="step"><span>01</span>场景</button><button type="button" data-step="1" ><span>02</span>系统</button><button type="button" data-step="2" ><span>03</span>设备</button><button type="button" data-step="3" ><span>04</span>验证</button></nav>
+    <div class="story-world">
+<div class="application-scene world-scene" data-world="0"><div class="application-diagram power-diagram"><div class="application-source"><svg viewBox="0 0 180 200" aria-hidden="true"><rect x="30" y="28" width="120" height="148" rx="10"/><path d="M45 60h90M45 85h90M45 110h90M45 135h90"/><path class="power-bolt" d="m97 40-29 58h25l-13 53 41-70h-27z"/></svg><span>48V 输入</span></div><div class="application-wire"></div><div class="application-controller"><span>DC/DC</span><small>多路电源变换</small></div><div class="application-wire"></div><div class="application-load"><svg viewBox="0 0 180 200" aria-hidden="true"><rect x="24" y="20" width="130" height="48" rx="6"/><rect x="24" y="80" width="130" height="48" rx="6"/><rect x="24" y="140" width="130" height="48" rx="6"/><path d="M39 44h85M39 104h85M39 164h85"/></svg><span>多路用电单元</span></div></div><p class="application-caption">应用与能量关系示意</p></div>
+<div class="system-scene world-scene" data-world="1" aria-hidden="true"><div class="system-blocks multi-rail"><div class="system-block block-0"><span>48V 输入</span><small>电源输入</small></div><div class="system-block block-1"><span>多路电源变换</span><small>能量变换</small></div><div class="system-block block-2"><span>12V / 20A</span><small>输出通道</small></div><div class="system-block block-3"><span>24V / 5A</span><small>输出通道</small></div><div class="system-block block-4"><span>双路 5V / 5A</span><small>输出通道</small></div><svg class="system-connectors" viewBox="0 0 700 400" aria-hidden="true"><path class="energy-track" d="M90 200H420M420 70V330M420 70H610M420 200H610M420 330H610"/><path class="energy-dashes" d="M100 120H600M180 300H510V120M180 300V120"/></svg></div></div>
+<div class="device-scene world-scene is-hardware" data-world="2" aria-hidden="true"><img src="/MyBlog/assets/profile/multi-output-power.png" alt="48V 多路输出电源系统真实电路板" width="453" height="340"></div>
+<div class="validation-scene world-scene" data-world="3" aria-hidden="true"><div class="validation-lines" aria-hidden="true"><svg viewBox="0 0 600 350"><path d="M35 20v290h530"/><path class="test-wave" d="M35 265C80 265 95 50 140 80S190 215 230 165S300 145 340 147L565 147"/><path class="test-wave wave-secondary" d="M35 270C100 270 130 230 160 180S250 160 310 160L565 160"/></svg></div><div class="validation-values"><div><strong>48V</strong><span>输入电压</span></div><div><strong>95.85%</strong><span>12V / 20A 满载效率</span></div><div><strong>86.2mV</strong><span>12V / 20A 满载纹波</span></div></div><p>曲线用于表现验证过程，不代表新增测量数据</p></div>
+</div>
+    <div class="story-copy" aria-live="polite" aria-atomic="true"><section class="story-chapter" data-chapter="0" ><p class="story-kicker">48V 多路输出电源系统</p><h1>不同负载，不同供电需求</h1><p class="story-description">同一个系统中的负载可能需要不同电压与电流。多路输出电源将 48V 输入转换成多组输出，适配不同用电单元。</p><span class="scene-note">负载与供电关系示意</span></section><section class="story-chapter" data-chapter="1" hidden><p class="story-kicker">48V 多路输出电源系统</p><h2>让每一路各司其职</h2><p class="story-description">输出配置为 12V / 20A、24V / 5A，以及两路 5V / 5A。各路输出服务于不同负载，设计需要兼顾功率、纹波与可靠性。</p><span class="scene-note">输出配置来自项目资料</span></section><section class="story-chapter" data-chapter="2" hidden><p class="story-kicker">48V 多路输出电源系统</p><h2>把方案做成一块电源板</h2><p class="story-description">基于模拟控制芯片，独立完成器件选型、硬件设计、板级调试与全流程实验验证。</p><span class="scene-note">真实项目电路板</span></section><section class="story-chapter" data-chapter="3" hidden><p class="story-kicker">48V 多路输出电源系统</p><h2>用效率和纹波验证结果</h2><p class="story-description">在 48V 输入、12V / 20A 输出的满载条件下，效率达到 95.85%。同一输出的空载、半载、满载纹波分别为 46.5mV、60.8mV、86.2mV。</p><span class="scene-note">测量值对应指定测试条件</span></section></div>
+    <span class="scene-loader" role="status" hidden>正在准备场景…</span><div class="story-bottom"><span id="story-count" aria-live="off">01 / 04</span><span class="scroll-instruction">向下滚动，逐层深入</span><button id="story-next" type="button">下一阶段</button></div><div class="story-progress" aria-hidden="true"><span></span></div>
+    <noscript><p class="story-noscript">当前浏览器未启用脚本，以下内容提供完整的项目介绍。</p></noscript>
+  </section></div>
+  <section id="project-results" class="project-results shell"><p class="eyebrow">THE WORK BEHIND THE SCENE</p><h2>48V 多路输出电源系统</h2><div class="results-metrics"><div><strong>48V</strong><span>输入电压</span></div><div><strong>95.85%</strong><span>12V / 20A 满载效率</span></div><div><strong>86.2mV</strong><span>12V / 20A 满载纹波</span></div></div><div class="results-details"><article><h3>我的工作</h3><p>器件选型、硬件设计、调试与实验验证，全流程独立负责。</p></article><article><h3>输出配置</h3><p>12V / 20A、24V / 5A、双路 5V / 5A。</p></article><article><h3>测试条件</h3><p>95.85% 效率和 86.2mV 纹波均对应 48V→12V / 20A 满载工况。</p></article></div><div class="static-story"><h3>应用与实现</h3><details><summary>不同负载，不同供电需求</summary><p>同一个系统中的负载可能需要不同电压与电流。多路输出电源将 48V 输入转换成多组输出，适配不同用电单元。</p></details><details><summary>让每一路各司其职</summary><p>输出配置为 12V / 20A、24V / 5A，以及两路 5V / 5A。各路输出服务于不同负载，设计需要兼顾功率、纹波与可靠性。</p></details><details><summary>把方案做成一块电源板</summary><p>基于模拟控制芯片，独立完成器件选型、硬件设计、板级调试与全流程实验验证。</p></details><details><summary>用效率和纹波验证结果</summary><p>在 48V 输入、12V / 20A 输出的满载条件下，效率达到 95.85%。同一输出的空载、半载、满载纹波分别为 46.5mV、60.8mV、86.2mV。</p></details></div><p class="results-note">动画用于说明功能关系；原始实验图像与测试数值来自项目资料，具体指标对应所列工况。</p><nav class="other-projects" aria-label="继续探索项目"><a href="/MyBlog/projects/base-station-converter/">低压大电流双向变换器</a><a href="/MyBlog/projects/solid-state-power-controller/">固态功率控制器与动态 SOA</a><a href="/MyBlog/projects/energy-recovery-snubber/">自驱动能量回收吸收电路</a></nav></section>
+</main>
+
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/MyBlog/blog/">记录是另一种探索</a></footer>
+
+</body>
+</html>

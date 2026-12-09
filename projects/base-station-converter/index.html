@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e59">
+  <title>基站储能 · 双向能量变换 · 麦克斯韦爱上我</title>
+  <meta name="description" content="从基站储能场景，走进 48V–3.2V 双向 DC/DC 变换器内部。">
+  <link rel="canonical" href="https://baitang-hou.github.io/MyBlog/projects/base-station-converter/index.html">
+  <link rel="icon" href="/MyBlog/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/MyBlog/assets/site.css">
+  
+  <link rel="stylesheet" href="/MyBlog/assets/projects.css">
+  <script defer src="/MyBlog/assets/projects.js"></script>
+  
+  
+  <script defer src="/MyBlog/assets/site.js"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="inner-page story-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header">
+  <a class="wordmark" href="/MyBlog/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <nav aria-label="主导航">
+    <a href="/MyBlog/" >首页<span>HOME</span></a>
+    <a href="/MyBlog/blog/" >博客<span>JOURNAL</span></a>
+    <a href="/MyBlog/projects/" aria-current="page">项目<span>PROJECTS</span></a>
+    <a href="/MyBlog/about/" >个人简介<span>PROFILE</span></a>
+  </nav>
+  <span class="header-note">保持好奇，持续生长。</span>
+</header>
+
+  <main id="main" class="project-story" data-story="base-station-converter">
+  <div class="story-scroll" id="story-scroll"><section class="story-stage" aria-label="基站储能 · 双向能量变换交互展示" data-stage="0">
+    <div class="story-top"><a href="/MyBlog/projects/">返回全部项目</a><span>BIDIRECTIONAL ENERGY CONVERSION</span><button type="button" id="story-motion" aria-pressed="false">暂停动效</button></div>
+    <nav class="story-steps" aria-label="项目展示阶段"><button type="button" data-step="0" aria-current="step"><span>01</span>场景</button><button type="button" data-step="1" ><span>02</span>系统</button><button type="button" data-step="2" ><span>03</span>设备</button><button type="button" data-step="3" ><span>04</span>结构</button></nav>
+    <div class="story-world"><div class="station-scene world-scene" data-world="0"><img class="station-background" src="/MyBlog/assets/stories/station.webp" alt="基站与储能柜的应用场景示意" width="1672" height="941" fetchpriority="high"><svg class="station-energy" viewBox="0 0 1600 900" aria-hidden="true"><path class="energy-track" d="M790 755 L1150 755 Q1190 755 1190 710 L1190 650"/><path class="energy-dashes" d="M790 755 L1150 755 Q1190 755 1190 710 L1190 650"/></svg></div>
+<div class="cabinet-scene world-scene" data-world="1" aria-hidden="true"><div class="cabinet-glow"></div><img data-src="/MyBlog/assets/stories/cabinet.webp" alt="储能柜透视示意，右侧为能量变换单元" width="1536" height="1024" decoding="async"><span class="cabinet-tag">能量变换单元</span></div>
+<div class="converter-scene world-scene" data-world="2" aria-hidden="true"><div class="converter-halo"></div><img class="real-converter" data-src="/MyBlog/assets/profile/storage-converter.png" alt="双向 DC/DC 变换器真实样机" width="1279" height="1706" decoding="async"><div class="energy-bus"><span class="bus-label">48V 母线</span><span class="energy-wire"></span><span class="bus-space"></span><span class="energy-wire"></span><span class="bus-label">3.2V 电芯</span></div><div class="direction-control" role="group" aria-label="能量流向"><button type="button" data-direction="charge" aria-pressed="true">充电：母线到电芯</button><button type="button" data-direction="discharge" aria-pressed="false">放电：电芯到母线</button></div></div>
+<div class="exploded-scene world-scene" data-world="3" aria-hidden="true"><div class="assembly-guides" aria-hidden="true"></div><div class="exploded-assembly"><button type="button" class="pcb-layer pcb-layer-0" data-layer="0" aria-label="控制与采样" aria-pressed="true"><svg viewBox="0 0 1024 590" aria-hidden="true"><image data-href="/MyBlog/assets/stories/layers.webp" width="1024" height="1536"/></svg></button><button type="button" class="pcb-layer pcb-layer-1" data-layer="1" aria-label="功率与驱动" aria-pressed="false"><svg viewBox="0 590 1024 455" aria-hidden="true"><image data-href="/MyBlog/assets/stories/layers.webp" width="1024" height="1536"/></svg></button><button type="button" class="pcb-layer pcb-layer-2" data-layer="2" aria-label="SSPC 保护" aria-pressed="false"><svg viewBox="0 1045 1024 491" aria-hidden="true"><image data-href="/MyBlog/assets/stories/layers.webp" width="1024" height="1536"/></svg></button></div><div class="layer-legend" role="group" aria-label="选择功能板层"><button type="button" data-layer="0" data-info="采集电压、电流等状态，执行双闭环控制与软启动逻辑。" aria-pressed="true"><span>01</span>控制与采样</button><button type="button" data-layer="1" data-info="由功率级与驱动回路完成双向能量传输，兼顾转换效率与电流应力。" aria-pressed="false"><span>02</span>功率与驱动</button><button type="button" data-layer="2" data-info="配合限流与快速保护，降低大电流工况中的异常冲击风险。" aria-pressed="false"><span>03</span>SSPC 保护</button><p id="layer-description" aria-live="polite">采集电压、电流等状态，执行双闭环控制与软启动逻辑。</p></div></div>
+</div>
+    <div class="story-copy" aria-live="polite" aria-atomic="true"><section class="story-chapter" data-chapter="0" ><p class="story-kicker">低压大电流双向变换器</p><h1>走近基站储能</h1><p class="story-description">基站需要稳定供电。储能电池与供电母线之间，能量变换装置负责匹配电压与电流，让储能系统能够充电，也能够向母线释放能量。</p><span class="scene-note">应用场景示意</span></section><section class="story-chapter" data-chapter="1" hidden><p class="story-kicker">低压大电流双向变换器</p><h2>进入储能系统</h2><p class="story-description">镜头推进到储能柜。电池负责储存能量，双向变换器连接电池侧与母线侧；保护单元负责限制异常电流。高亮区域对应能量变换单元。</p><span class="scene-note">柜体配置为应用示意</span></section><section class="story-chapter" data-chapter="2" hidden><p class="story-kicker">低压大电流双向变换器</p><h2>看懂双向变换</h2><p class="story-description">面向 48V 母线与 3.2V 电芯的低压大电流工况，采用 LLC + BUCK ISOP 混合式双向 DC/DC 结构，完成电压、电流双闭环控制。</p><span class="scene-note">实物样机 · 可切换能量方向</span></section><section class="story-chapter" data-chapter="3" hidden><p class="story-kicker">低压大电流双向变换器</p><h2>展开硬件结构</h2><p class="story-description">控制与采样获取状态并执行控制；功率与驱动完成能量变换；SSPC 保护处理异常与限流。点击板层标签，查看每部分的职责。</p><span class="scene-note">功能分层示意，非精确 CAD 装配</span></section></div>
+    <span class="scene-loader" role="status" hidden>正在准备场景…</span><div class="story-bottom"><span id="story-count" aria-live="off">01 / 04</span><span class="scroll-instruction">向下滚动，逐层深入</span><button id="story-next" type="button">下一阶段</button></div><div class="story-progress" aria-hidden="true"><span></span></div>
+    <noscript><p class="story-noscript">当前浏览器未启用脚本，以下内容提供完整的项目介绍。</p></noscript>
+  </section></div>
+  <section id="project-results" class="project-results shell"><p class="eyebrow">THE WORK BEHIND THE SCENE</p><h2>低压大电流双向变换器</h2><div class="results-metrics"><div><strong>1kW</strong><span>样机功率等级</span></div><div><strong>300A</strong><span>满载输出电流</span></div><div><strong>95.1%</strong><span>300A 满载效率</span></div></div><div class="results-details"><article><h3>我的工作</h3><p>硬件设计、环路稳定性分析、双闭环控制、全流程仿真与样机调试。</p></article><article><h3>启动优化</h3><p>在单机额定 62.5A 输出条件下，将启动时间从 8ms 缩短到 6ms，谐振电流峰值由 20A 降至 12.8A。</p></article><article><h3>并联运行</h3><p>实现恒压 / 恒流双模式运行，300A 满载效率为 95.1%，并联不均流度不超过 2%。</p></article></div><div class="static-story"><h3>应用与实现</h3><details><summary>走近基站储能</summary><p>基站需要稳定供电。储能电池与供电母线之间，能量变换装置负责匹配电压与电流，让储能系统能够充电，也能够向母线释放能量。</p></details><details><summary>进入储能系统</summary><p>镜头推进到储能柜。电池负责储存能量，双向变换器连接电池侧与母线侧；保护单元负责限制异常电流。高亮区域对应能量变换单元。</p></details><details><summary>看懂双向变换</summary><p>面向 48V 母线与 3.2V 电芯的低压大电流工况，采用 LLC + BUCK ISOP 混合式双向 DC/DC 结构，完成电压、电流双闭环控制。</p></details><details><summary>展开硬件结构</summary><p>控制与采样获取状态并执行控制；功率与驱动完成能量变换；SSPC 保护处理异常与限流。点击板层标签，查看每部分的职责。</p></details></div><p class="results-note">基站、储能柜及分层结构用于说明应用与功能；场景与板层为概念可视化，实物样机和性能指标来自项目资料。</p><nav class="other-projects" aria-label="继续探索项目"><a href="/MyBlog/projects/multi-output-power/">48V 多路输出电源系统</a><a href="/MyBlog/projects/solid-state-power-controller/">固态功率控制器与动态 SOA</a><a href="/MyBlog/projects/energy-recovery-snubber/">自驱动能量回收吸收电路</a></nav></section>
+</main>
+
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/MyBlog/blog/">记录是另一种探索</a></footer>
+
+</body>
+</html>

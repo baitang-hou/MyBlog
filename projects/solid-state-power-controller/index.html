@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e59">
+  <title>让大容性负载平稳接入 · 麦克斯韦爱上我</title>
+  <meta name="description" content="从负载接入时的电流尖峰，到动态安全工作区内的轨迹控制。">
+  <link rel="canonical" href="https://baitang-hou.github.io/MyBlog/projects/solid-state-power-controller/index.html">
+  <link rel="icon" href="/MyBlog/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/MyBlog/assets/site.css">
+  
+  <link rel="stylesheet" href="/MyBlog/assets/projects.css">
+  <script defer src="/MyBlog/assets/projects.js"></script>
+  
+  
+  <script defer src="/MyBlog/assets/site.js"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="inner-page story-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header">
+  <a class="wordmark" href="/MyBlog/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <nav aria-label="主导航">
+    <a href="/MyBlog/" >首页<span>HOME</span></a>
+    <a href="/MyBlog/blog/" >博客<span>JOURNAL</span></a>
+    <a href="/MyBlog/projects/" aria-current="page">项目<span>PROJECTS</span></a>
+    <a href="/MyBlog/about/" >个人简介<span>PROFILE</span></a>
+  </nav>
+  <span class="header-note">保持好奇，持续生长。</span>
+</header>
+
+  <main id="main" class="project-story" data-story="solid-state-power-controller">
+  <div class="story-scroll" id="story-scroll"><section class="story-stage" aria-label="让大容性负载平稳接入交互展示" data-stage="0">
+    <div class="story-top"><a href="/MyBlog/projects/">返回全部项目</a><span>SOLID-STATE POWER CONTROL</span><button type="button" id="story-motion" aria-pressed="false">暂停动效</button></div>
+    <nav class="story-steps" aria-label="项目展示阶段"><button type="button" data-step="0" aria-current="step"><span>01</span>场景</button><button type="button" data-step="1" ><span>02</span>控制</button><button type="button" data-step="2" ><span>03</span>轨迹</button><button type="button" data-step="3" ><span>04</span>验证</button></nav>
+    <div class="story-world">
+<div class="application-scene world-scene" data-world="0"><div class="application-diagram sspc-diagram"><div class="application-source"><svg viewBox="0 0 180 200" aria-hidden="true"><rect x="30" y="28" width="120" height="148" rx="10"/><path d="M45 60h90M45 85h90M45 110h90M45 135h90"/><path class="power-bolt" d="m97 40-29 58h25l-13 53 41-70h-27z"/></svg><span>直流母线</span></div><div class="application-wire"></div><div class="application-controller"><span>SSPC</span><small>Linear-FET / SSPC</small></div><div class="application-wire"></div><div class="application-load"><svg viewBox="0 0 180 200" aria-hidden="true"><path d="M90 5v70M40 75h100M40 105h100M90 105v90"/></svg><span>容性负载</span></div></div><p class="application-caption">应用与能量关系示意</p></div>
+<div class="system-scene world-scene" data-world="1" aria-hidden="true"><div class="system-blocks "><div class="system-block block-0"><span>直流母线</span><small>能量通路</small></div><div class="system-block block-1"><span>Linear-FET / SSPC</span><small>能量通路</small></div><div class="system-block block-2"><span>容性负载</span><small>能量通路</small></div><div class="system-block block-3"><span>电热观测</span><small>协同单元</small></div><div class="system-block block-4"><span>轨迹控制</span><small>协同单元</small></div><svg class="system-connectors" viewBox="0 0 700 400" aria-hidden="true"><path class="energy-track" d="M100 120H600M180 300H510V120M180 300V120"/><path class="energy-dashes" d="M100 120H600M180 300H510V120M180 300V120"/></svg></div></div>
+<div class="device-scene world-scene is-evidence" data-world="2" aria-hidden="true"><a href="/MyBlog/assets/profile/sspc-trajectory.png" target="_blank" rel="noopener" aria-label="打开原始实验图像"><img src="/MyBlog/assets/profile/sspc-trajectory.png" alt="固态功率控制器与动态 SOA原始实验图像" width="776" height="648"><span>点开查看原图</span></a></div>
+<div class="validation-scene world-scene" data-world="3" aria-hidden="true"><div class="validation-lines" aria-hidden="true"><svg viewBox="0 0 600 350"><path d="M35 20v290h530"/><path class="test-wave" d="M35 265C80 265 95 50 140 80S190 215 230 165S300 145 340 147L565 147"/><path class="test-wave wave-secondary" d="M35 270C100 270 130 230 160 180S250 160 310 160L565 160"/></svg></div><div class="validation-values"><div><strong>28V</strong><span>原理样机母线电压</span></div><div><strong>200A</strong><span>原理样机电流等级</span></div><div><strong>动态 SOA</strong><span>运行轨迹约束</span></div></div><p>曲线用于表现验证过程，不代表新增测量数据</p></div>
+</div>
+    <div class="story-copy" aria-live="polite" aria-atomic="true"><section class="story-chapter" data-chapter="0" ><p class="story-kicker">固态功率控制器与动态 SOA</p><h1>负载接入的瞬间</h1><p class="story-description">大容性负载接入直流母线时，充电过程可能产生电流尖峰，给功率开关带来电热应力。控制器需要在供电与器件安全之间取得平衡。</p><span class="scene-note">负载接入过程示意</span></section><section class="story-chapter" data-chapter="1" hidden><p class="story-kicker">固态功率控制器与动态 SOA</p><h2>把电热状态带入控制</h2><p class="story-description">构建离散化瞬态电热观测模型，生成动态安全工作区。电压外环与模拟高频电流内环协同，调节 Linear-FET 的运行轨迹。</p><span class="scene-note">控制框架为功能示意</span></section><section class="story-chapter" data-chapter="2" hidden><p class="story-kicker">固态功率控制器与动态 SOA</p><h2>在安全边界内运行</h2><p class="story-description">观察电压、电流与安全工作区的关系，验证自适应边界跟随控制。右侧展示项目资料中的实测轨迹图，可点开原图查看。</p><span class="scene-note">原始项目图表，不改变测量曲线</span></section><section class="story-chapter" data-chapter="3" hidden><p class="story-kicker">固态功率控制器与动态 SOA</p><h2>从模型走向原理样机</h2><p class="story-description">在 28V / 200A 原理样机上开展实验，围绕容性负载开通、动态电热约束与高频振荡抑制进行验证。</p><span class="scene-note">28V / 200A 为原理样机等级</span></section></div>
+    <span class="scene-loader" role="status" hidden>正在准备场景…</span><div class="story-bottom"><span id="story-count" aria-live="off">01 / 04</span><span class="scroll-instruction">向下滚动，逐层深入</span><button id="story-next" type="button">下一阶段</button></div><div class="story-progress" aria-hidden="true"><span></span></div>
+    <noscript><p class="story-noscript">当前浏览器未启用脚本，以下内容提供完整的项目介绍。</p></noscript>
+  </section></div>
+  <section id="project-results" class="project-results shell"><p class="eyebrow">THE WORK BEHIND THE SCENE</p><h2>固态功率控制器与动态 SOA</h2><div class="results-metrics"><div><strong>28V</strong><span>原理样机母线电压</span></div><div><strong>200A</strong><span>原理样机电流等级</span></div><div><strong>动态 SOA</strong><span>运行轨迹约束</span></div></div><div class="results-details"><article><h3>研究问题</h3><p>大容性负载开通时的环路电流尖峰与功率器件电热应力。</p></article><article><h3>控制思路</h3><p>瞬态电热状态观测、动态 SOA、自适应边界跟随与软硬件协同控制。</p></article><article><h3>实验工作</h3><p>全流程仿真、硬件设计与原理样机验证。</p></article></div><div class="static-story"><h3>应用与实现</h3><details><summary>负载接入的瞬间</summary><p>大容性负载接入直流母线时，充电过程可能产生电流尖峰，给功率开关带来电热应力。控制器需要在供电与器件安全之间取得平衡。</p></details><details><summary>把电热状态带入控制</summary><p>构建离散化瞬态电热观测模型，生成动态安全工作区。电压外环与模拟高频电流内环协同，调节 Linear-FET 的运行轨迹。</p></details><details><summary>在安全边界内运行</summary><p>观察电压、电流与安全工作区的关系，验证自适应边界跟随控制。右侧展示项目资料中的实测轨迹图，可点开原图查看。</p></details><details><summary>从模型走向原理样机</summary><p>在 28V / 200A 原理样机上开展实验，围绕容性负载开通、动态电热约束与高频振荡抑制进行验证。</p></details></div><p class="results-note">动画用于说明功能关系；原始实验图像与测试数值来自项目资料，具体指标对应所列工况。</p><nav class="other-projects" aria-label="继续探索项目"><a href="/MyBlog/projects/base-station-converter/">低压大电流双向变换器</a><a href="/MyBlog/projects/multi-output-power/">48V 多路输出电源系统</a><a href="/MyBlog/projects/energy-recovery-snubber/">自驱动能量回收吸收电路</a></nav></section>
+</main>
+
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/MyBlog/blog/">记录是另一种探索</a></footer>
+
+</body>
+</html>
