@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
 <meta name="theme-color" content="#222">
 <meta name="generator" content="Hexo 6.3.0">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <link rel="apple-touch-icon" sizes="180x180" href="/MyBlog/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/MyBlog/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/MyBlog/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/MyBlog/images/logo.svg" color="#222">
 
-<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/MyBlog/css/main.css">
 
 
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+<link rel="stylesheet" href="/MyBlog/lib/font-awesome/css/all.min.css">
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"baitang-hou.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+    var CONFIG = {"hostname":"baitang-hou.github.io","root":"/MyBlog/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
   </script>
 
   <meta name="description" content="写在前面的话首先我想声明的一点是，已经快被BUG和Ubuntu的狗屎输入法搞崩溃了，又加上这网络问题，外加之前调试的一堆代码，我也是尤其深刻体会到了那句“一切不加注释的代码都是屎山！！！”是在不想浪费时间，但心理确实烦的一批。。。 好了好了，经过一些不必要的时间，我现在成功的安装上了百度输入法，虽然之前很不情愿用，但现在看来：“真香！！！”。话不多说，让我们进入今天的主题：ROS的入门到仿真 第一">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ROS入门到仿真">
-<meta property="og:url" content="https://baitang-hou.github.io/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/index.html">
+<meta property="og:url" content="https://baitang-hou.github.io/MyBlog/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/index.html">
 <meta property="og:site_name" content="不硬核硕士小侯">
 <meta property="og:description" content="写在前面的话首先我想声明的一点是，已经快被BUG和Ubuntu的狗屎输入法搞崩溃了，又加上这网络问题，外加之前调试的一堆代码，我也是尤其深刻体会到了那句“一切不加注释的代码都是屎山！！！”是在不想浪费时间，但心理确实烦的一批。。。 好了好了，经过一些不必要的时间，我现在成功的安装上了百度输入法，虽然之前很不情愿用，但现在看来：“真香！！！”。话不多说，让我们进入今天的主题：ROS的入门到仿真 第一">
 <meta property="og:locale" content="zh_CN">
@@ -38,7 +38,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://img-blog.csdnimg.cn/b05ab7cd776d40c9bdbd618dcfb735e4.png?x-oss-process=image/watermark,type_d3F5LXplbmhlaQ,shadow_50,text_Q1NETiBASFdfTXJSaWdodA==,size_9,color_FFFFFF,t_70,g_se,x_16">
 
-<link rel="canonical" href="https://baitang-hou.github.io/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/">
+<link rel="canonical" href="https://baitang-hou.github.io/MyBlog/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/">
 
 
 <script id="page-configurations">
@@ -100,7 +100,7 @@
 
   <div class="site-meta">
 
-    <a href="/" class="brand" rel="start">
+    <a href="/MyBlog/" class="brand" rel="start">
       <span class="logo-line-before"><i></i></span>
       <h1 class="site-title">不硬核硕士小侯</h1>
       <span class="logo-line-after"><i></i></span>
@@ -122,27 +122,27 @@
   <ul id="menu" class="main-menu menu">
         <li class="menu-item menu-item-home">
 
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+    <a href="/MyBlog/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
 
   </li>
         <li class="menu-item menu-item-about">
 
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+    <a href="/MyBlog/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
 
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">0</span></a>
+    <a href="/MyBlog/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">0</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
+    <a href="/MyBlog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">18</span></a>
+    <a href="/MyBlog/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">18</span></a>
 
   </li>
       <li class="menu-item menu-item-search">
@@ -200,10 +200,10 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://baitang-hou.github.io/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/">
+    <link itemprop="mainEntityOfPage" href="https://baitang-hou.github.io/MyBlog/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/01.jpg">
+      <meta itemprop="image" content="/MyBlog/images/01.jpg">
       <meta itemprop="name" content="Hou-baitang">
       <meta itemprop="description" content="用于记录学习生活，成为一个自己想要成为的人">
     </span>
@@ -234,7 +234,7 @@
               </span>
 
           
-            <span id="/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/" class="post-meta-item leancloud_visitors" data-flag-title="ROS入门到仿真" title="阅读次数">
+            <span id="/MyBlog/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/" class="post-meta-item leancloud_visitors" data-flag-title="ROS入门到仿真" title="阅读次数">
               <span class="post-meta-item-icon">
                 <i class="fa fa-eye"></i>
               </span>
@@ -256,8 +256,8 @@
       </span>
       <span class="post-meta-item-text">Valine：</span>
     
-    <a title="valine" href="/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/#valine-comments" itemprop="discussionUrl">
-      <span class="post-comments-count valine-comment-count" data-xid="/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/" itemprop="commentCount"></span>
+    <a title="valine" href="/MyBlog/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/#valine-comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/MyBlog/2021/09/10/ROS%E5%85%A5%E9%97%A8%E5%88%B0%E4%BB%BF%E7%9C%9F/" itemprop="commentCount"></span>
     </a>
   </span>
   
@@ -386,12 +386,12 @@
   <div id="qr" style="display: none;">
       
       <div style="display: inline-block;">
-        <img src="/images/weichat.jpg" alt="Hou-baitang 微信支付">
+        <img src="/MyBlog/images/weichat.jpg" alt="Hou-baitang 微信支付">
         <p>微信支付</p>
       </div>
       
       <div style="display: inline-block;">
-        <img src="/images/alipay.jpg" alt="Hou-baitang 支付宝">
+        <img src="/MyBlog/images/alipay.jpg" alt="Hou-baitang 支付宝">
         <p>支付宝</p>
       </div>
 
@@ -407,11 +407,11 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2021/04/18/ROS%E4%B8%8ESTM32%E9%80%9A%E4%BF%A1/" rel="prev" title="ROS&STM32通信">
+    <a href="/MyBlog/2021/04/18/ROS%E4%B8%8ESTM32%E9%80%9A%E4%BF%A1/" rel="prev" title="ROS&STM32通信">
       <i class="fa fa-chevron-left"></i> ROS&STM32通信
     </a></div>
       <div class="post-nav-item">
-    <a href="/2022/01/26/%E8%A7%A3%E5%86%B3Linux%E4%B8%8B%E5%AE%89%E8%A3%85CH340%E9%A9%B1%E5%8A%A8%E6%8A%A5%E9%94%99%E9%97%AE%E9%A2%98/" rel="next" title="解决Linux下安装CH340驱动报错问题">
+    <a href="/MyBlog/2022/01/26/%E8%A7%A3%E5%86%B3Linux%E4%B8%8B%E5%AE%89%E8%A3%85CH340%E9%A9%B1%E5%8A%A8%E6%8A%A5%E9%94%99%E9%97%AE%E9%A2%98/" rel="next" title="解决Linux下安装CH340驱动报错问题">
       解决Linux下安装CH340驱动报错问题 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
@@ -480,14 +480,14 @@
       <div class="site-overview-wrap sidebar-panel">
         <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
     <img class="site-author-image" itemprop="image" alt="Hou-baitang"
-      src="/images/01.jpg">
+      src="/MyBlog/images/01.jpg">
   <p class="site-author-name" itemprop="name">Hou-baitang</p>
   <div class="site-description" itemprop="description">用于记录学习生活，成为一个自己想要成为的人</div>
 </div>
 <div class="site-state-wrap motion-element">
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
-          <a href="/archives/">
+          <a href="/MyBlog/archives/">
         
           <span class="site-state-item-count">18</span>
           <span class="site-state-item-name">日志</span>
@@ -497,7 +497,7 @@
 </div>
   <div class="links-of-author motion-element">
       <span class="links-of-author-item">
-        <a href="/2914360094@qq.com" title="E-Mail → 2914360094@qq.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+        <a href="/MyBlog/2914360094@qq.com" title="E-Mail → 2914360094@qq.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
       </span>
   </div>
 
@@ -522,7 +522,7 @@
 <div class="copyright">
   
   &copy; 
-  <span itemprop="copyrightYear">2024</span>
+  <span itemprop="copyrightYear">2026</span>
   <span class="with-love">
     <i class="fa fa-heart"></i>
   </span>
@@ -565,32 +565,32 @@
   </div>
 
   
-  <script src="/lib/anime.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
+  <script src="/MyBlog/lib/anime.min.js"></script>
+  <script src="/MyBlog/lib/velocity/velocity.min.js"></script>
+  <script src="/MyBlog/lib/velocity/velocity.ui.min.js"></script>
 
-<script src="/js/utils.js"></script>
+<script src="/MyBlog/js/utils.js"></script>
 
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
+<script src="/MyBlog/js/motion.js"></script>
 
 
-<script src="/js/next-boot.js"></script>
+<script src="/MyBlog/js/schemes/pisces.js"></script>
 
 
-  <script defer src="/lib/three/three.min.js"></script>
-    <script defer src="/lib/three/three-waves.min.js"></script>
+<script src="/MyBlog/js/next-boot.js"></script>
 
 
-  
-
-
+  <script defer src="/MyBlog/lib/three/three.min.js"></script>
+    <script defer src="/MyBlog/lib/three/three-waves.min.js"></script>
 
 
   
-<script src="/js/local-search.js"></script>
+
+
+
+
+  
+<script src="/MyBlog/js/local-search.js"></script>
 
 
 
