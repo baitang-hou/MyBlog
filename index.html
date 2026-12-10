@@ -13,17 +13,26 @@
   
   
   
-  <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading');var p=document.getElementById('preloader');if(p)p.hidden=true;},6000);</script>
+  <script>
+(()=>{try{const r=document.documentElement;const force=new URLSearchParams(location.search).get('intro')==='1';if(matchMedia('(prefers-reduced-motion: reduce)').matches||(!force&&(sessionStorage.getItem('deane-intro-v1')||localStorage.getItem('deane-motion')==='paused')))return;r.dataset.intro='load';r.classList.add('is-loading');window.deaneIntroSafety=setTimeout(()=>{if(window.deaneIntroAbort){window.deaneIntroAbort();return;}r.classList.remove('is-loading');delete r.dataset.intro;const p=document.getElementById('entry-intro');if(p)p.hidden=true;},6000);}catch(_){}})();
+</script>
+<link rel="stylesheet" href="/MyBlog/assets/intro.css">
+<script defer src="/MyBlog/assets/intro.js"></script>
+
   <script defer src="/MyBlog/assets/site.js"></script>
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body class="home-page">
   <a class="skip-link" href="#main">跳到正文</a>
   
-  <div id="preloader" class="preloader" role="status" aria-live="polite">
-    <span class="loader-wordmark">Deane<span>®</span></span>
-    <div class="loader-bottom"><span>正在打开我的宇宙</span><span id="load-number">0%</span></div>
-    <div class="loader-track" role="progressbar" aria-label="页面加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="load-bar"></span></div>
-  </div>
+  <div id="entry-intro" class="entry-intro" data-phase="load" aria-label="Deane 首页开场">
+  <svg class="intro-curtain" aria-hidden="true" width="100%" height="100%"><defs><mask id="intro-aperture" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/><polyline id="intro-hole" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><rect width="100%" height="100%" fill="#06192c" mask="url(#intro-aperture)"/></svg>
+  <div class="intro-top"><span>DEANE<span class="intro-dot">®</span></span><span class="intro-edition">A PERSONAL UNIVERSE / 01</span></div>
+  <button id="intro-skip" class="intro-skip" type="button">跳过开场<span aria-hidden="true">Esc ↗</span></button>
+  <div class="intro-center" aria-hidden="true"><p class="intro-caption">正在打开我的宇宙</p><svg class="intro-mark" viewBox="-230 -100 460 200"><defs><linearGradient id="intro-light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8be2ef"/><stop offset=".55" stop-color="#ffe6c7"/><stop offset="1" stop-color="#f3bf85"/></linearGradient></defs><g id="intro-mark-group"><polyline class="intro-track"/><polyline class="intro-fill" pathLength="1"/><polyline class="intro-film"/><polyline class="intro-shine" pathLength="1"/></g></svg><p class="intro-brand">麦克斯韦爱上我</p></div>
+  <div class="intro-counter" aria-hidden="true"><span class="intro-digit"><span class="intro-wheel" data-digit="0"><span>0</span><span>1</span></span></span><span class="intro-digit"><span class="intro-wheel" data-digit="1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="intro-digit"><span class="intro-wheel" data-digit="2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="intro-percent">%</span></div>
+  <div class="intro-info"><p class="intro-info-title">DEANE / THE UNIVERSE OPENS</p><div class="intro-progress" role="progressbar" aria-label="开场进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="intro-bar"></span></div><p><span>记录 · 探索 · 创造</span><span id="intro-state">准备首页</span></p></div>
+</div>
+
   
   <header class="site-header">
   <a class="wordmark" href="/MyBlog/" aria-label="Deane，返回首页">Deane<span>®</span></a>
@@ -47,7 +56,7 @@
     <p class="hero-description">在好奇心的引力里，<br class="mobile-break">记录、探索、创造。</p>
     <div class="hero-actions"><a class="primary-button" href="/MyBlog/blog/"><span>进入博客</span><span class="button-count">20 篇记录</span></a><a class="hero-profile-link" href="/MyBlog/about/">认识一下我</a></div>
   </div>
-  <div class="hero-bottom"><span>ROBOTICS · EMBEDDED · POWER ELECTRONICS</span><span class="hero-coordinate">灵感有场，好奇无界。</span><button type="button" class="motion-toggle" aria-pressed="false" aria-label="暂停背景动画"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">暂停动效</span></button></div>
+  <div class="hero-bottom"><span>ROBOTICS · EMBEDDED · POWER ELECTRONICS</span><span class="hero-coordinate">灵感有场，好奇无界。</span><div class="hero-controls"><button type="button" class="intro-replay" id="intro-replay" hidden>重播开场 ↗</button><button type="button" class="motion-toggle" aria-pressed="false" aria-label="暂停背景动画"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">暂停动效</span></button></div></div>
 </main>
 <section class="home-profile shell" aria-labelledby="home-profile-title">
   <div class="home-profile-heading"><p class="eyebrow">THE PERSON BEHIND THE CIRCUIT</p><h2 id="home-profile-title">你好，我是侯百唐<span> / Deane</span></h2><p class="home-profile-lead">把电路里的想法，<br>做成真实的硬件。</p></div>
