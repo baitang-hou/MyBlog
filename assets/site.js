@@ -1,6 +1,10 @@
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
+  // A deep link is also a site entry. Keep later trips home as short as any other navigation.
+  if (document.body.classList.contains('inner-page')) {
+    try { sessionStorage.setItem('deane-intro-v1', '1'); } catch (_) {}
+  }
   const motion = $('.motion-toggle');
   if (motion) {
     const hero = $('.hero');
