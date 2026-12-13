@@ -1,18 +1,16 @@
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
-  const loader = $('#preloader');
-  if (loader) {
-    const progress = $('.loader-track'), bar = $('#load-bar'), number = $('#load-number');
-    let last = 0;
-    const update = value => { last = Math.max(last, value); bar.style.width = last + '%'; number.textContent = last + '%'; progress.setAttribute('aria-valuenow', String(last)); };
-    update(70); // DOM and blocking CSS have completed before this deferred script runs.
-    const finish = () => { update(100); requestAnimationFrame(() => requestAnimationFrame(() => { loader.classList.add('loader-exit'); document.documentElement.classList.remove('is-loading'); setTimeout(() => { loader.hidden = true; }, 260); })); };
-    if (document.readyState === 'complete') finish(); else window.addEventListener('load', finish, { once: true });
-    window.addEventListener('pageshow', e => { if (e.persisted) { loader.hidden = true; document.documentElement.classList.remove('is-loading'); } });
-  }
   const motion = $('.motion-toggle');
   if (motion) {
+    const hero = $('.hero');
+    if (hero && 'IntersectionObserver' in window) {
+      let inView = true;
+      const sync = () => hero.classList.toggle('hero-idle', !inView || document.hidden);
+      new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(hero);
+      document.addEventListener('visibilitychange', sync);
+      sync();
+    }
     let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
     try { paused = paused || localStorage.getItem('deane-motion') === 'paused'; } catch (_) {}
     const apply = () => { document.body.classList.toggle('motion-paused', paused); motion.setAttribute('aria-pressed', String(paused)); motion.setAttribute('aria-label', paused ? '播放背景动画' : '暂停背景动画'); $('.motion-label').textContent = paused ? '播放动效' : '暂停动效'; $('.motion-icon').textContent = paused ? '▷' : 'Ⅱ'; };
