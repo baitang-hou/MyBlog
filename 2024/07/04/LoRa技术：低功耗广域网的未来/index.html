@@ -2,41 +2,41 @@
 <html lang="zh-CN">
 <head>
   <meta name="referrer" content="no-referrer">
-  <script src="/MyBlog/assets/media.js"></script>
+  <script src="/assets/media.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082e59">
   <title>LoRa技术：低功耗广域网的未来 · 麦克斯韦爱上我</title>
   <meta name="description" content="LoRa技术：低功耗广域网的未来 ​ 趁着最近帮导师做项目学习的空闲，做一做总结，毕竟每周需要写一下本周工作内容（BTW，每天总结一下就作为流水账来写了）。其余时间总结一下学习的内容以及实践的内容。本着精益求精的原则，我是希望把自己的博客写的越来越好，说点有用没用的话，为什么国外">
-  <link rel="canonical" href="https://baitang-hou.github.io/MyBlog/2024/07/04/LoRa技术：低功耗广域网的未来/">
-  <link rel="icon" href="/MyBlog/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/MyBlog/assets/site.css">
+  <link rel="canonical" href="https://lovemaxwell.top/2024/07/04/LoRa技术：低功耗广域网的未来/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
   
   
   
   
   
-  <script defer src="/MyBlog/assets/site.js"></script>
+  <script defer src="/assets/site.js"></script>
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body class="inner-page">
   <a class="skip-link" href="#main">跳到正文</a>
   
   <header class="site-header">
-  <a class="wordmark" href="/MyBlog/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <a class="wordmark" href="/" aria-label="Deane，返回首页">Deane<span>®</span></a>
   <nav aria-label="主导航">
-    <a href="/MyBlog/" >首页<span>HOME</span></a>
-    <a href="/MyBlog/blog/" aria-current="page">博客<span>JOURNAL</span></a>
-    <a href="/MyBlog/projects/" >项目<span>PROJECTS</span></a>
-    <a href="/MyBlog/about/" >个人简介<span>PROFILE</span></a>
+    <a href="/" >首页<span>HOME</span></a>
+    <a href="/blog/" aria-current="page">博客<span>JOURNAL</span></a>
+    <a href="/projects/" >项目<span>PROJECTS</span></a>
+    <a href="/about/" >个人简介<span>PROFILE</span></a>
   </nav>
   <span class="header-note">保持好奇，持续生长。</span>
 </header>
 
-  <main id="main" class="article-shell"><a class="back-link" href="/MyBlog/blog/">返回全部文章</a><header class="article-header"><p class="eyebrow">嵌入式与通信</p><h1>LoRa技术：低功耗广域网的未来</h1><div class="article-meta"><time datetime="2024-07-04">2024 年 07 月 04 日</time><span>6 分钟阅读</span><span>DEANE</span></div></header><div class="article-grid"><article class="article-content" id="article-content"><h1 id="LoRa技术：低功耗广域网的未来"><a href="#LoRa技术：低功耗广域网的未来" class="headerlink" title="LoRa技术：低功耗广域网的未来"></a>LoRa技术：低功耗广域网的未来</h1><p>​	趁着最近帮导师做项目学习的空闲，做一做总结，毕竟每周需要写一下本周工作内容（BTW，每天总结一下就作为流水账来写了）。其余时间总结一下学习的内容以及实践的内容。本着精益求精的原则，我是希望把自己的博客写的越来越好，说点有用没用的话，为什么国外的软件配套的资料特别齐全，也不能说特别吧，反正比如看matlab啊，plecs啊啥的，他们的文档都写得不错，对于初学者来说很是友好，我们为什么做文档的底子会比不上人家？我感觉还是利益驱动吧，没办法，写文档什么的不如实际做东西来钱快，所以我也专职做这些不可能的，也就学习之余，晚上或者其他时间把这些东西总结一下。(<font color=red>会有好多AI总结，不喜欢可以退了</font>)</p>
+  <main id="main" class="article-shell"><a class="back-link" href="/blog/">返回全部文章</a><header class="article-header"><p class="eyebrow">嵌入式与通信</p><h1>LoRa技术：低功耗广域网的未来</h1><div class="article-meta"><time datetime="2024-07-04">2024 年 07 月 04 日</time><span>6 分钟阅读</span><span>DEANE</span></div></header><div class="article-grid"><article class="article-content" id="article-content"><h1 id="LoRa技术：低功耗广域网的未来"><a href="#LoRa技术：低功耗广域网的未来" class="headerlink" title="LoRa技术：低功耗广域网的未来"></a>LoRa技术：低功耗广域网的未来</h1><p>​	趁着最近帮导师做项目学习的空闲，做一做总结，毕竟每周需要写一下本周工作内容（BTW，每天总结一下就作为流水账来写了）。其余时间总结一下学习的内容以及实践的内容。本着精益求精的原则，我是希望把自己的博客写的越来越好，说点有用没用的话，为什么国外的软件配套的资料特别齐全，也不能说特别吧，反正比如看matlab啊，plecs啊啥的，他们的文档都写得不错，对于初学者来说很是友好，我们为什么做文档的底子会比不上人家？我感觉还是利益驱动吧，没办法，写文档什么的不如实际做东西来钱快，所以我也专职做这些不可能的，也就学习之余，晚上或者其他时间把这些东西总结一下。(<font color=red>会有好多AI总结，不喜欢可以退了</font>)</p>
 <hr>
 <p>​	随着物联网（IoT）的快速发展，低功耗、远距离的数据传输技术变得越来越重要。今天，我想和大家聊聊一种在物联网领域备受关注的技术——LoRa（Long Range）。</p>
-<h2 id="LoRa是什么？"><a href="#LoRa是什么？" class="headerlink" title="LoRa是什么？"></a>LoRa是什么？</h2><p><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://gitee.com/hou-baitang/imgs/raw/bda98b6cce3d808dbd6620c0315795a90409d2f1/img/202407041555317.png" alt="LoRa模块SX1278" data-media-fallback="/MyBlog/assets/blog/ea3bd7a904322b50.png"></p>
-<p><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://gitee.com/hou-baitang/imgs/raw/bda98b6cce3d808dbd6620c0315795a90409d2f1/img/202407041557133.png" alt="LoRa实际模块" data-media-fallback="/MyBlog/assets/blog/56844ccdb0bb2c80.png"></p>
+<h2 id="LoRa是什么？"><a href="#LoRa是什么？" class="headerlink" title="LoRa是什么？"></a>LoRa是什么？</h2><p><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://gitee.com/hou-baitang/imgs/raw/bda98b6cce3d808dbd6620c0315795a90409d2f1/img/202407041555317.png" alt="LoRa模块SX1278" data-media-fallback="/assets/blog/ea3bd7a904322b50.png"></p>
+<p><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://gitee.com/hou-baitang/imgs/raw/bda98b6cce3d808dbd6620c0315795a90409d2f1/img/202407041557133.png" alt="LoRa实际模块" data-media-fallback="/assets/blog/56844ccdb0bb2c80.png"></p>
 <p>​	LoRa是一种由Semtech公司开发的无线通信技术，专门为长距离、低功耗的物联网设备设计。相比于传统的无线技术，LoRa能够在更大的范围内实现数据传输，同时消耗极少的电能。</p>
 <p>（你想直接用的话本质上就可以当作一个无线串口，只不过需要一些简单的配置，[详细可以参考这个视频](<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1D44y1t7bn/?p=4&spm_id_from=pageDriver&vd_source=56815845ccc59bb00ca76c9c0af77696">【手把手教你用LORA】第四讲 LORA模块配置，及模块之间的通信_哔哩哔哩_bilibili</a>)）<font color=red>只是SX1278的配置视频，不是配合板子使用的视频</font></p>
 <p>​	是不是很神奇？让我们深入了解一下它的独特之处。</p>
@@ -69,9 +69,9 @@
 </ul>
 <h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>​	总的来说，LoRa作为一种低功耗、长距离的无线通信技术，在物联网领域展现出了巨大的潜力。尽管面临一些挑战，但其独特的优势使其在智能城市、农业、工业物联网等多个领域中得到了广泛应用。随着技术的不断发展和完善，LoRa有望在更多的应用场景中发挥重要作用。</p>
 <p>​	希望通过这篇文章，你对LoRa技术有了更深入的了解。如果你有任何问题或想法，欢迎在评论区与我交流！(详细使用LoRa的后续会写)</p>
-</article><aside class="article-aside"><div class="toc-sticky"><p>本文目录</p><ol class="toc"><li class="toc-level-1"><a href="#LoRa%E6%8A%80%E6%9C%AF%EF%BC%9A%E4%BD%8E%E5%8A%9F%E8%80%97%E5%B9%BF%E5%9F%9F%E7%BD%91%E7%9A%84%E6%9C%AA%E6%9D%A5">LoRa技术：低功耗广域网的未来</a></li><li class="toc-level-2"><a href="#LoRa%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F">LoRa是什么？</a></li><li class="toc-level-2"><a href="#LoRa%E7%9A%84%E9%AD%85%E5%8A%9B%E6%89%80%E5%9C%A8">LoRa的魅力所在</a></li><li class="toc-level-3"><a href="#1-%E8%BF%9C%E8%B7%9D%E7%A6%BB%E4%BC%A0%E8%BE%93">1. 远距离传输</a></li><li class="toc-level-3"><a href="#2-%E4%BD%8E%E5%8A%9F%E8%80%97">2. 低功耗</a></li><li class="toc-level-3"><a href="#3-%E6%8A%97%E5%B9%B2%E6%89%B0%E8%83%BD%E5%8A%9B%E5%BC%BA">3. 抗干扰能力强</a></li><li class="toc-level-3"><a href="#4-%E6%94%AF%E6%8C%81%E5%A4%A7%E9%87%8F%E8%AE%BE%E5%A4%87">4. 支持大量设备</a></li><li class="toc-level-2"><a href="#LoRa%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86">LoRa的工作原理</a></li><li class="toc-level-2"><a href="#LoRaWAN%EF%BC%9ALoRa%E7%9A%84%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE">LoRaWAN：LoRa的网络协议</a></li><li class="toc-level-2"><a href="#LoRa%E7%9A%84%E5%AE%9E%E9%99%85%E5%BA%94%E7%94%A8">LoRa的实际应用</a></li><li class="toc-level-3"><a href="#%E6%99%BA%E8%83%BD%E5%9F%8E%E5%B8%82">智能城市</a></li><li class="toc-level-3"><a href="#%E5%86%9C%E4%B8%9A">农业</a></li><li class="toc-level-3"><a href="#%E5%B7%A5%E4%B8%9A%E7%89%A9%E8%81%94%E7%BD%91">工业物联网</a></li><li class="toc-level-3"><a href="#%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85">智能家居</a></li><li class="toc-level-2"><a href="#LoRa%E7%9A%84%E4%BC%98%E5%8A%BF%E4%B8%8E%E6%8C%91%E6%88%98">LoRa的优势与挑战</a></li><li class="toc-level-3"><a href="#%E4%BC%98%E5%8A%BF">优势</a></li><li class="toc-level-3"><a href="#%E6%8C%91%E6%88%98">挑战</a></li><li class="toc-level-2"><a href="#%E7%BB%93%E8%AF%AD">结语</a></li></ol><a class="toc-back" href="/MyBlog/blog/">浏览全部 20 篇文章</a></div></aside></div><div class="article-end"><span>写下来，然后继续探索。</span><a href="/MyBlog/blog/">回到博客</a></div></main><button class="back-top" aria-label="返回页首" hidden>↑</button><div class="reading-progress" aria-hidden="true"></div>
+</article><aside class="article-aside"><div class="toc-sticky"><p>本文目录</p><ol class="toc"><li class="toc-level-1"><a href="#LoRa%E6%8A%80%E6%9C%AF%EF%BC%9A%E4%BD%8E%E5%8A%9F%E8%80%97%E5%B9%BF%E5%9F%9F%E7%BD%91%E7%9A%84%E6%9C%AA%E6%9D%A5">LoRa技术：低功耗广域网的未来</a></li><li class="toc-level-2"><a href="#LoRa%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F">LoRa是什么？</a></li><li class="toc-level-2"><a href="#LoRa%E7%9A%84%E9%AD%85%E5%8A%9B%E6%89%80%E5%9C%A8">LoRa的魅力所在</a></li><li class="toc-level-3"><a href="#1-%E8%BF%9C%E8%B7%9D%E7%A6%BB%E4%BC%A0%E8%BE%93">1. 远距离传输</a></li><li class="toc-level-3"><a href="#2-%E4%BD%8E%E5%8A%9F%E8%80%97">2. 低功耗</a></li><li class="toc-level-3"><a href="#3-%E6%8A%97%E5%B9%B2%E6%89%B0%E8%83%BD%E5%8A%9B%E5%BC%BA">3. 抗干扰能力强</a></li><li class="toc-level-3"><a href="#4-%E6%94%AF%E6%8C%81%E5%A4%A7%E9%87%8F%E8%AE%BE%E5%A4%87">4. 支持大量设备</a></li><li class="toc-level-2"><a href="#LoRa%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86">LoRa的工作原理</a></li><li class="toc-level-2"><a href="#LoRaWAN%EF%BC%9ALoRa%E7%9A%84%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE">LoRaWAN：LoRa的网络协议</a></li><li class="toc-level-2"><a href="#LoRa%E7%9A%84%E5%AE%9E%E9%99%85%E5%BA%94%E7%94%A8">LoRa的实际应用</a></li><li class="toc-level-3"><a href="#%E6%99%BA%E8%83%BD%E5%9F%8E%E5%B8%82">智能城市</a></li><li class="toc-level-3"><a href="#%E5%86%9C%E4%B8%9A">农业</a></li><li class="toc-level-3"><a href="#%E5%B7%A5%E4%B8%9A%E7%89%A9%E8%81%94%E7%BD%91">工业物联网</a></li><li class="toc-level-3"><a href="#%E6%99%BA%E8%83%BD%E5%AE%B6%E5%B1%85">智能家居</a></li><li class="toc-level-2"><a href="#LoRa%E7%9A%84%E4%BC%98%E5%8A%BF%E4%B8%8E%E6%8C%91%E6%88%98">LoRa的优势与挑战</a></li><li class="toc-level-3"><a href="#%E4%BC%98%E5%8A%BF">优势</a></li><li class="toc-level-3"><a href="#%E6%8C%91%E6%88%98">挑战</a></li><li class="toc-level-2"><a href="#%E7%BB%93%E8%AF%AD">结语</a></li></ol><a class="toc-back" href="/blog/">浏览全部 20 篇文章</a></div></aside></div><div class="article-end"><span>写下来，然后继续探索。</span><a href="/blog/">回到博客</a></div></main><button class="back-top" aria-label="返回页首" hidden>↑</button><div class="reading-progress" aria-hidden="true"></div>
 
-  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/MyBlog/blog/">记录是另一种探索</a></footer>
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
 
 </body>
 </html>

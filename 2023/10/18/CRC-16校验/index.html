@@ -6,31 +6,31 @@
   <meta name="theme-color" content="#082e59">
   <title>CRC-16校验 · 麦克斯韦爱上我</title>
   <meta name="description" content="CRC-16校验 CRC-16（Cyclic Redundancy Check）校验是一种广泛用于数据传输和存储的差错检测技术。它特别适用于小数据块的完整性验证。在本文中，我们将详细介绍CRC-16校验的原理，并提供使用C语言实现的示例代码。 CRC-16原理 CRC-16校验的">
-  <link rel="canonical" href="https://baitang-hou.github.io/MyBlog/2023/10/18/CRC-16校验/">
-  <link rel="icon" href="/MyBlog/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/MyBlog/assets/site.css">
+  <link rel="canonical" href="https://lovemaxwell.top/2023/10/18/CRC-16校验/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
   
   
   
   
   
-  <script defer src="/MyBlog/assets/site.js"></script>
+  <script defer src="/assets/site.js"></script>
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body class="inner-page">
   <a class="skip-link" href="#main">跳到正文</a>
   
   <header class="site-header">
-  <a class="wordmark" href="/MyBlog/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <a class="wordmark" href="/" aria-label="Deane，返回首页">Deane<span>®</span></a>
   <nav aria-label="主导航">
-    <a href="/MyBlog/" >首页<span>HOME</span></a>
-    <a href="/MyBlog/blog/" aria-current="page">博客<span>JOURNAL</span></a>
-    <a href="/MyBlog/projects/" >项目<span>PROJECTS</span></a>
-    <a href="/MyBlog/about/" >个人简介<span>PROFILE</span></a>
+    <a href="/" >首页<span>HOME</span></a>
+    <a href="/blog/" aria-current="page">博客<span>JOURNAL</span></a>
+    <a href="/projects/" >项目<span>PROJECTS</span></a>
+    <a href="/about/" >个人简介<span>PROFILE</span></a>
   </nav>
   <span class="header-note">保持好奇，持续生长。</span>
 </header>
 
-  <main id="main" class="article-shell"><a class="back-link" href="/MyBlog/blog/">返回全部文章</a><header class="article-header"><p class="eyebrow">嵌入式与通信</p><h1>CRC-16校验</h1><div class="article-meta"><time datetime="2023-10-18">2023 年 10 月 18 日</time><span>5 分钟阅读</span><span>DEANE</span></div></header><div class="article-grid"><article class="article-content" id="article-content"><h1 id="CRC-16校验"><a href="#CRC-16校验" class="headerlink" title="CRC-16校验"></a>CRC-16校验</h1><p>CRC-16（Cyclic Redundancy Check）校验是一种广泛用于数据传输和存储的差错检测技术。它特别适用于小数据块的完整性验证。在本文中，我们将详细介绍CRC-16校验的原理，并提供使用C语言实现的示例代码。</p>
+  <main id="main" class="article-shell"><a class="back-link" href="/blog/">返回全部文章</a><header class="article-header"><p class="eyebrow">嵌入式与通信</p><h1>CRC-16校验</h1><div class="article-meta"><time datetime="2023-10-18">2023 年 10 月 18 日</time><span>5 分钟阅读</span><span>DEANE</span></div></header><div class="article-grid"><article class="article-content" id="article-content"><h1 id="CRC-16校验"><a href="#CRC-16校验" class="headerlink" title="CRC-16校验"></a>CRC-16校验</h1><p>CRC-16（Cyclic Redundancy Check）校验是一种广泛用于数据传输和存储的差错检测技术。它特别适用于小数据块的完整性验证。在本文中，我们将详细介绍CRC-16校验的原理，并提供使用C语言实现的示例代码。</p>
 <h2 id="CRC-16原理"><a href="#CRC-16原理" class="headerlink" title="CRC-16原理"></a>CRC-16原理</h2><p>CRC-16校验的核心思想是使用一个生成多项式来生成校验码，并将校验码附加到数据中。接收方使用相同的生成多项式来计算校验码，并将其与接收到的校验码进行比较，以验证数据是否受到了损坏。</p>
 <p>CRC-16使用一个16位的生成多项式，通常表示为0x8005。生成多项式是一个二进制多项式，如下所示：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">G(x) = x^16 + x^15 + x^2 + 1</span><br></pre></td></tr></table></figure>
@@ -50,9 +50,9 @@
 
 <p>在上述代码中，我们首先定义了CRC-16的生成多项式和一个用于计算CRC-16的函数。函数按照CRC-16校验的原理对数据进行处理，最后输出CRC-16校验码。这个示例可用于任何数据块以验证其完整性。</p>
 <h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>CRC-16校验是一种简单而有效的数据完整性验证方法，广泛应用于通信协议、存储系统、传感器和嵌入式系统等领域。通过理解其原理和使用C语言来实现，您可以更好地应用CRC-16校验来保障数据的完整性。CRC-16校验可确保数据在传输和存储过程中不受损坏，提高了数据可靠性。这对于许多应用来说都是至关重要的。</p>
-</article><aside class="article-aside"><div class="toc-sticky"><p>本文目录</p><ol class="toc"><li class="toc-level-1"><a href="#CRC-16%E6%A0%A1%E9%AA%8C">CRC-16校验</a></li><li class="toc-level-2"><a href="#CRC-16%E5%8E%9F%E7%90%86">CRC-16原理</a></li><li class="toc-level-2"><a href="#CRC-16%E7%9A%84C%E8%AF%AD%E8%A8%80%E5%AE%9E%E7%8E%B0">CRC-16的C语言实现</a></li><li class="toc-level-2"><a href="#%E7%BB%93%E8%AE%BA">结论</a></li></ol><a class="toc-back" href="/MyBlog/blog/">浏览全部 20 篇文章</a></div></aside></div><div class="article-end"><span>写下来，然后继续探索。</span><a href="/MyBlog/blog/">回到博客</a></div></main><button class="back-top" aria-label="返回页首" hidden>↑</button><div class="reading-progress" aria-hidden="true"></div>
+</article><aside class="article-aside"><div class="toc-sticky"><p>本文目录</p><ol class="toc"><li class="toc-level-1"><a href="#CRC-16%E6%A0%A1%E9%AA%8C">CRC-16校验</a></li><li class="toc-level-2"><a href="#CRC-16%E5%8E%9F%E7%90%86">CRC-16原理</a></li><li class="toc-level-2"><a href="#CRC-16%E7%9A%84C%E8%AF%AD%E8%A8%80%E5%AE%9E%E7%8E%B0">CRC-16的C语言实现</a></li><li class="toc-level-2"><a href="#%E7%BB%93%E8%AE%BA">结论</a></li></ol><a class="toc-back" href="/blog/">浏览全部 20 篇文章</a></div></aside></div><div class="article-end"><span>写下来，然后继续探索。</span><a href="/blog/">回到博客</a></div></main><button class="back-top" aria-label="返回页首" hidden>↑</button><div class="reading-progress" aria-hidden="true"></div>
 
-  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/MyBlog/blog/">记录是另一种探索</a></footer>
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
 
 </body>
 </html>

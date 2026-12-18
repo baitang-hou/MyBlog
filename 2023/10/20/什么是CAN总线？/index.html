@@ -6,31 +6,31 @@
   <meta name="theme-color" content="#082e59">
   <title>CAN总线解读 · 麦克斯韦爱上我</title>
   <meta name="description" content="当谈到控制系统和嵌入式系统的通信，CAN（Controller Area Network）总线是一种常见的选择。CAN总线是一种先进的通信协议，广泛用于汽车、工业自动化、医疗设备和其他领域。本文将详细介绍CAN总线的工作原理、应用领域、优势和一些重要的技术细节。 1. 什么是CA">
-  <link rel="canonical" href="https://baitang-hou.github.io/MyBlog/2023/10/20/什么是CAN总线？/">
-  <link rel="icon" href="/MyBlog/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/MyBlog/assets/site.css">
+  <link rel="canonical" href="https://lovemaxwell.top/2023/10/20/什么是CAN总线？/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
   
   
   
   
   
-  <script defer src="/MyBlog/assets/site.js"></script>
+  <script defer src="/assets/site.js"></script>
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body class="inner-page">
   <a class="skip-link" href="#main">跳到正文</a>
   
   <header class="site-header">
-  <a class="wordmark" href="/MyBlog/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <a class="wordmark" href="/" aria-label="Deane，返回首页">Deane<span>®</span></a>
   <nav aria-label="主导航">
-    <a href="/MyBlog/" >首页<span>HOME</span></a>
-    <a href="/MyBlog/blog/" aria-current="page">博客<span>JOURNAL</span></a>
-    <a href="/MyBlog/projects/" >项目<span>PROJECTS</span></a>
-    <a href="/MyBlog/about/" >个人简介<span>PROFILE</span></a>
+    <a href="/" >首页<span>HOME</span></a>
+    <a href="/blog/" aria-current="page">博客<span>JOURNAL</span></a>
+    <a href="/projects/" >项目<span>PROJECTS</span></a>
+    <a href="/about/" >个人简介<span>PROFILE</span></a>
   </nav>
   <span class="header-note">保持好奇，持续生长。</span>
 </header>
 
-  <main id="main" class="article-shell"><a class="back-link" href="/MyBlog/blog/">返回全部文章</a><header class="article-header"><p class="eyebrow">嵌入式与通信</p><h1>CAN总线解读</h1><div class="article-meta"><time datetime="2023-10-20">2023 年 10 月 20 日</time><span>7 分钟阅读</span><span>DEANE</span></div></header><div class="article-grid"><article class="article-content" id="article-content"><p>当谈到控制系统和嵌入式系统的通信，CAN（Controller Area Network）总线是一种常见的选择。CAN总线是一种先进的通信协议，广泛用于汽车、工业自动化、医疗设备和其他领域。本文将详细介绍CAN总线的工作原理、应用领域、优势和一些重要的技术细节。</p>
+  <main id="main" class="article-shell"><a class="back-link" href="/blog/">返回全部文章</a><header class="article-header"><p class="eyebrow">嵌入式与通信</p><h1>CAN总线解读</h1><div class="article-meta"><time datetime="2023-10-20">2023 年 10 月 20 日</time><span>7 分钟阅读</span><span>DEANE</span></div></header><div class="article-grid"><article class="article-content" id="article-content"><p>当谈到控制系统和嵌入式系统的通信，CAN（Controller Area Network）总线是一种常见的选择。CAN总线是一种先进的通信协议，广泛用于汽车、工业自动化、医疗设备和其他领域。本文将详细介绍CAN总线的工作原理、应用领域、优势和一些重要的技术细节。</p>
 <h2 id="1-什么是CAN总线？"><a href="#1-什么是CAN总线？" class="headerlink" title="1. 什么是CAN总线？"></a>1. 什么是CAN总线？</h2><p>CAN总线是一种串行通信协议，最初由德国公司Bosch于20世纪80年代开发。它旨在提供可靠的数据通信，特别适用于需要高度实时性和容错性的应用。CAN总线通常采用双绞线，允许多个设备在同一总线上进行通信。这些设备可以是传感器、执行器、控制器等，这为各种领域的应用提供了灵活性和可扩展性。</p>
 <h2 id="2-CAN总线的工作原理"><a href="#2-CAN总线的工作原理" class="headerlink" title="2. CAN总线的工作原理"></a>2. CAN总线的工作原理</h2><p>CAN总线的工作原理相当复杂，但可以概括为以下几个关键概念：</p>
 <h3 id="2-1-位传递"><a href="#2-1-位传递" class="headerlink" title="2.1. 位传递"></a>2.1. 位传递</h3><p>CAN总线使用差分信号传输，这意味着它比单一电平传输更耐干扰。在CAN总线中，数据位的表示是通过电压差异来实现的。这种设计减少了电磁干扰对数据传输的影响，提高了通信的可靠性。</p>
@@ -124,9 +124,9 @@
 </tbody></table>
 <p>这个表格清晰地比较了CAN总线与其他几种常见总线在数据传输速度、应用领域、实时性、带宽需求、成本、设备连接数以及数据冲突检测和纠正方面的特点。根据具体应用需求，可以选择合适的通信协议。</p>
 <h2 id="6-结论"><a href="#6-结论" class="headerlink" title="6. 结论"></a>6. 结论</h2><p>CAN总线是一种强大的通信协议，已经在多个领域中得到广泛应用。它的实时性、可靠性和灵活性使其成为控制系统和嵌入式系统的理想选择。无论是在汽车行业、工业自动化、医疗设备还是航空航天领域，CAN总线都发挥着关键的作用，促进了技术的进步和创新。希望本文的详细介绍对您有所帮助，更深入了解CAN总线的原理和应用。</p>
-</article><aside class="article-aside"><div class="toc-sticky"><p>本文目录</p><ol class="toc"><li class="toc-level-2"><a href="#1-%E4%BB%80%E4%B9%88%E6%98%AFCAN%E6%80%BB%E7%BA%BF%EF%BC%9F">1. 什么是CAN总线？</a></li><li class="toc-level-2"><a href="#2-CAN%E6%80%BB%E7%BA%BF%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86">2. CAN总线的工作原理</a></li><li class="toc-level-3"><a href="#2-1-%E4%BD%8D%E4%BC%A0%E9%80%92">2.1. 位传递</a></li><li class="toc-level-3"><a href="#2-2-%E5%B8%A7%E6%A0%BC%E5%BC%8F">2.2. 帧格式</a></li><li class="toc-level-3"><a href="#2-3-%E7%A1%AC%E4%BB%B6%E8%BF%87%E6%BB%A4">2.3. 硬件过滤</a></li><li class="toc-level-3"><a href="#2-4-%E7%A2%B0%E6%92%9E%E6%A3%80%E6%B5%8B">2.4. 碰撞检测</a></li><li class="toc-level-3"><a href="#2-5-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86">2.5. 错误处理</a></li><li class="toc-level-2"><a href="#3-CAN%E6%80%BB%E7%BA%BF%E7%9A%84%E5%BA%94%E7%94%A8%E9%A2%86%E5%9F%9F">3. CAN总线的应用领域</a></li><li class="toc-level-3"><a href="#3-1-%E6%B1%BD%E8%BD%A6%E8%A1%8C%E4%B8%9A">3.1. 汽车行业</a></li><li class="toc-level-3"><a href="#3-2-%E5%B7%A5%E4%B8%9A%E8%87%AA%E5%8A%A8%E5%8C%96">3.2. 工业自动化</a></li><li class="toc-level-3"><a href="#3-3-%E5%8C%BB%E7%96%97%E8%AE%BE%E5%A4%87">3.3. 医疗设备</a></li><li class="toc-level-3"><a href="#3-4-%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9">3.4. 航空航天</a></li><li class="toc-level-2"><a href="#4-CAN%E6%80%BB%E7%BA%BF%E7%9A%84%E4%BC%98%E5%8A%BF">4. CAN总线的优势</a></li><li class="toc-level-3"><a href="#4-1-%E5%AE%9E%E6%97%B6%E6%80%A7">4.1. 实时性</a></li><li class="toc-level-3"><a href="#4-2-%E5%8F%AF%E9%9D%A0%E6%80%A7">4.2. 可靠性</a></li><li class="toc-level-3"><a href="#4-3-%E7%81%B5%E6%B4%BB%E6%80%A7">4.3. 灵活性</a></li><li class="toc-level-3"><a href="#4-4-%E9%AB%98%E5%B8%A6%E5%AE%BD">4.4. 高带宽</a></li><li class="toc-level-2"><a href="#5-%E6%8A%80%E6%9C%AF%E7%BB%86%E8%8A%82">5. 技术细节</a></li><li class="toc-level-3"><a href="#5-1-%E6%A0%87%E5%87%86">5.1. 标准</a></li><li class="toc-level-3"><a href="#5-2-%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93%E9%80%9F%E5%BA%A6">5.2. 数据传输速度</a></li><li class="toc-level-3"><a href="#5-3-%E6%89%A9%E5%B1%95CAN">5.3. 扩展CAN</a></li><li class="toc-level-3"><a href="#5-4-CAN%E5%B7%A5%E5%85%B7">5.4. CAN工具</a></li><li class="toc-level-3"><a href="#5-5-CAN-%E4%B8%8E%E5%85%B6%E4%BB%96%E9%80%9A%E8%AE%AF%E6%80%BB%E7%BA%BF%E7%9A%84%E5%AF%B9%E6%AF%94">5.5. CAN 与其他通讯总线的对比</a></li><li class="toc-level-2"><a href="#6-%E7%BB%93%E8%AE%BA">6. 结论</a></li></ol><a class="toc-back" href="/MyBlog/blog/">浏览全部 20 篇文章</a></div></aside></div><div class="article-end"><span>写下来，然后继续探索。</span><a href="/MyBlog/blog/">回到博客</a></div></main><button class="back-top" aria-label="返回页首" hidden>↑</button><div class="reading-progress" aria-hidden="true"></div>
+</article><aside class="article-aside"><div class="toc-sticky"><p>本文目录</p><ol class="toc"><li class="toc-level-2"><a href="#1-%E4%BB%80%E4%B9%88%E6%98%AFCAN%E6%80%BB%E7%BA%BF%EF%BC%9F">1. 什么是CAN总线？</a></li><li class="toc-level-2"><a href="#2-CAN%E6%80%BB%E7%BA%BF%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86">2. CAN总线的工作原理</a></li><li class="toc-level-3"><a href="#2-1-%E4%BD%8D%E4%BC%A0%E9%80%92">2.1. 位传递</a></li><li class="toc-level-3"><a href="#2-2-%E5%B8%A7%E6%A0%BC%E5%BC%8F">2.2. 帧格式</a></li><li class="toc-level-3"><a href="#2-3-%E7%A1%AC%E4%BB%B6%E8%BF%87%E6%BB%A4">2.3. 硬件过滤</a></li><li class="toc-level-3"><a href="#2-4-%E7%A2%B0%E6%92%9E%E6%A3%80%E6%B5%8B">2.4. 碰撞检测</a></li><li class="toc-level-3"><a href="#2-5-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86">2.5. 错误处理</a></li><li class="toc-level-2"><a href="#3-CAN%E6%80%BB%E7%BA%BF%E7%9A%84%E5%BA%94%E7%94%A8%E9%A2%86%E5%9F%9F">3. CAN总线的应用领域</a></li><li class="toc-level-3"><a href="#3-1-%E6%B1%BD%E8%BD%A6%E8%A1%8C%E4%B8%9A">3.1. 汽车行业</a></li><li class="toc-level-3"><a href="#3-2-%E5%B7%A5%E4%B8%9A%E8%87%AA%E5%8A%A8%E5%8C%96">3.2. 工业自动化</a></li><li class="toc-level-3"><a href="#3-3-%E5%8C%BB%E7%96%97%E8%AE%BE%E5%A4%87">3.3. 医疗设备</a></li><li class="toc-level-3"><a href="#3-4-%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9">3.4. 航空航天</a></li><li class="toc-level-2"><a href="#4-CAN%E6%80%BB%E7%BA%BF%E7%9A%84%E4%BC%98%E5%8A%BF">4. CAN总线的优势</a></li><li class="toc-level-3"><a href="#4-1-%E5%AE%9E%E6%97%B6%E6%80%A7">4.1. 实时性</a></li><li class="toc-level-3"><a href="#4-2-%E5%8F%AF%E9%9D%A0%E6%80%A7">4.2. 可靠性</a></li><li class="toc-level-3"><a href="#4-3-%E7%81%B5%E6%B4%BB%E6%80%A7">4.3. 灵活性</a></li><li class="toc-level-3"><a href="#4-4-%E9%AB%98%E5%B8%A6%E5%AE%BD">4.4. 高带宽</a></li><li class="toc-level-2"><a href="#5-%E6%8A%80%E6%9C%AF%E7%BB%86%E8%8A%82">5. 技术细节</a></li><li class="toc-level-3"><a href="#5-1-%E6%A0%87%E5%87%86">5.1. 标准</a></li><li class="toc-level-3"><a href="#5-2-%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93%E9%80%9F%E5%BA%A6">5.2. 数据传输速度</a></li><li class="toc-level-3"><a href="#5-3-%E6%89%A9%E5%B1%95CAN">5.3. 扩展CAN</a></li><li class="toc-level-3"><a href="#5-4-CAN%E5%B7%A5%E5%85%B7">5.4. CAN工具</a></li><li class="toc-level-3"><a href="#5-5-CAN-%E4%B8%8E%E5%85%B6%E4%BB%96%E9%80%9A%E8%AE%AF%E6%80%BB%E7%BA%BF%E7%9A%84%E5%AF%B9%E6%AF%94">5.5. CAN 与其他通讯总线的对比</a></li><li class="toc-level-2"><a href="#6-%E7%BB%93%E8%AE%BA">6. 结论</a></li></ol><a class="toc-back" href="/blog/">浏览全部 20 篇文章</a></div></aside></div><div class="article-end"><span>写下来，然后继续探索。</span><a href="/blog/">回到博客</a></div></main><button class="back-top" aria-label="返回页首" hidden>↑</button><div class="reading-progress" aria-hidden="true"></div>
 
-  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/MyBlog/blog/">记录是另一种探索</a></footer>
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
 
 </body>
 </html>
