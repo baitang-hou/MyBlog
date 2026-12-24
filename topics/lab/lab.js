@@ -33,6 +33,7 @@ function render(){
   catch(e){$('#state').textContent='请重置参数';$('.results').style.visibility='hidden';return}
   $('.results').style.visibility='';
 
+  pos=Math.min(pos,data.time.length*cycles-1);
   const ac=data.model==='ac',tank=data.model==='tank',event=data.model==='event';
   const ripple=data.vmax-data.vmin;
   const labels=event?['末态电压','峰值电流','电压变化范围','电流变化范围']:ac?['输出有效值','负载电流 RMS','电压峰峰值','电感电流 RMS']:tank?['直流输出估算','负载电流估算','副边交流峰峰值','谐振电流峰峰值']:['平均输出电压','平均负载电流','输出纹波 · 峰峰值',data.sc?'飞跨电流峰峰值':'电流峰峰值'];
@@ -101,14 +102,14 @@ function topology(id){
  $('#explain').textContent=plan.bode?'这里显示'+plan.bode+'，横轴为扫频频率。它不是占空比到直流输出的传递函数。':id==='diode'?'CCM 采用 LC 平均模型，DCM 采用平均充放电电流对输入和输出电压的线性化。':'在同一周期稳态点线性化，扰动在一个周期内保持不变，输出取周期平均电压。频率范围为 10 Hz 到开关频率的 1/4。';
  const mode=plan.model;
  $('#basis').textContent=mode==='event'?'保护事件':mode==='ac'?'逆变稳态':mode==='tank'?'基波近似':'周期稳态';
- $('#summary').textContent=!mode?'':mode==='ac'?'功能框图 · 下方为桥输出，指标按有效值计算':mode==='tank'?'功能框图 · 基波等效，输出直流值为估算':mode==='event'?'功能框图 · 单次事件，频响为导通态近似':'功能框图 · 下方为'+(plan.aux||'开关节点 Vsw');
+
  preset.innerHTML=plan.sets.map(([label],n)=>`<option value="${n}">${label}</option>`).join('');
  tf.options[0].textContent=plan.bode||'输入 → 输出';
  tf.options[1].disabled=!!mode||id==='sc';
  if(tf.options[1].disabled)tf.value='line';
  const single=mode==='event'||mode==='ac';
  $('#periods').value=single?'1':'3';$('#periods').hidden=mode==='event';cycles=single?1:3;
- highlight=plan.blocks?drawStages($('#circuitView'),plan):drawCircuit($('#circuitView'),id);
+ highlight=drawCircuit($('#circuitView'),id);
  tune();
 }
 
@@ -229,7 +230,7 @@ function paint(time){
   const readout=fmt(dv,3)+' '+unit;
   if(plans[kind].wave)track(2,plans[kind].wave+' (V)','V',cyan,v,data.vmin,data.vmax,labelV(v[k])+' V');
   else track(2,'输出纹波 ΔVo ('+unit+')','V',cyan,v,data.vmin,data.vmax,readout,delta);
-  highlight(pt.on,data,k);
+  highlight(pt.on,data,k);updateDetail(pt);
   $('#point').textContent=plans[kind].wave?'#'+(pos+1)+' / '+counts*cycles:'Vo '+fmt(v[k],6)+' V';
   $('#time').setAttribute('aria-label',`采样点 ${pos+1}/${counts*cycles}，时间 ${fmt(pt.us,5)} 微秒，电压 ${labelV(a[k])} V，电流 ${fmt(i[k],4)} A，输出 ${fmt(v[k],6)} V`);
   $('#timeValue').textContent=fmt(pt.us,5)+' µs';
@@ -291,6 +292,61 @@ for(const cv of all('canvas')){
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('.expanded'))$('.expanded .zoom').click();
 });
+
+const detail=$('#detail'),slider=$('#sample'),view=$('#viewport');
+let magnification=1;
+function magnify(level){
+ magnification=Math.max(1,Math.min(4,level));
+ const w=view.clientWidth,h=view.clientHeight;
+ const x=(view.scrollLeft+w/2)/($('#circuitView').clientWidth||w);
+ const y=(view.scrollTop+h/2)/($('#circuitView').clientHeight||h);
+ view.style.setProperty('--size',magnification*100+'%');
+ view.scrollLeft=x*$('#circuitView').clientWidth-w/2;
+ view.scrollTop=y*$('#circuitView').clientHeight-h/2;
+ view.classList.toggle('movable',magnification>1);
+ $('#shrink').disabled=magnification===1;$('#grow').disabled=magnification===4;
+}
+let drag;
+view.onpointerdown=e=>{
+ if(e.pointerType!=='mouse'||e.button!==0||magnification<=1)return;
+ view.setPointerCapture(e.pointerId);
+ drag=[e.clientX+view.scrollLeft,e.clientY+view.scrollTop];
+};
+view.onpointermove=e=>{
+ if(!drag||!view.hasPointerCapture(e.pointerId))return;
+ view.scrollLeft=drag[0]-e.clientX;view.scrollTop=drag[1]-e.clientY;
+};
+view.onlostpointercapture=()=>{drag=null};
+function updateDetail(pt){
+ if(!detail.open)return;
+ const plan=plans[kind],k=pt.k;
+ $('#diagramStage').textContent=$('#stage').textContent;
+ slider.max=data.time.length*cycles-1;slider.value=pos;
+ slider.style.setProperty('--pct',100*pos/Number(slider.max)+'%');
+ $('#prevPoint').disabled=!pos;$('#nextPoint').disabled=pos===Number(slider.max);
+ $('#instant').textContent=fmt(pt.us,5)+' µs';
+ $('#readings').textContent=[(plan.aux||(data.sc?'Vf':'Vsw'))+' '+compact(data.aux[k],5)+' V',
+  (plan.current||(data.sc?'Ifly':'iL'))+' '+compact(data.i[k],5)+' A',
+  (plan.wave||'Vo')+' '+compact(data.v[k],6)+' V'].join('　·　');
+}
+$('#inspect').onclick=$('#circuitView').onclick=()=>{
+ if(!data||recompute||detail.open)return;
+ $('#diagramTitle').textContent=plans[kind].name;
+ $('#diagramInfo').textContent=$('#summary').textContent;
+ view.style.setProperty('--size','100%');view.append($('#circuitView'));detail.showModal();
+ const box=$('#circuitView svg').viewBox.baseVal;
+ const zoom=Math.max(box.width/view.clientWidth,box.height/view.clientHeight);
+ magnify(Math.ceil(zoom*2)/2);updateDetail(readPoint(pos));slider.focus({preventScroll:true});
+};
+$('#grow').onclick=()=>magnify(magnification+.5);
+$('#shrink').onclick=()=>magnify(magnification-.5);
+$('#fit').onclick=()=>magnify(1);
+$('#closeDiagram').onclick=()=>detail.close();
+detail.onclose=()=>$('#drawing').append($('#circuitView'));
+slider.oninput=()=>{pos=slider.valueAsNumber;schedule(false,'time')};
+$('#prevPoint').onclick=()=>{slider.stepDown();slider.oninput()};
+$('#nextPoint').onclick=()=>{slider.stepUp();slider.oninput()};
+
 $('#help').onclick=()=>$('#guide').showModal();
 $('#dismiss').onclick=()=>$('#guide').close();
 $('#export').onclick=()=>{

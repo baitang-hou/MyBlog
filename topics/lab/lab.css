@@ -65,11 +65,11 @@ input[type=range]::-moz-range-progress{height:4px;background:#529ffd}
 .overview{grid-template-columns:1.36fr 1fr;align-items:stretch}
 .schema{padding:15px 20px 10px;min-width:0;border-right:1px solid var(--edge);display:flex;flex-direction:column}
 #stage{font-size:12px;color:var(--cyan);background:#153a45;padding:4px 9px;border-radius:7px;white-space:nowrap}
-#circuitView{display:flex;justify-content:center;align-items:center;flex:1;position:relative;height:clamp(161px,19vh,222px);min-height:162px;background:radial-gradient(#749abe21 1px,transparent 1px) center/15px 15px}
+#circuitView{display:flex;justify-content:center;align-items:center;flex:1;position:relative;min-height:162px;background:radial-gradient(#749abe21 1px,transparent 1px) center/15px 15px}
 #circuitView svg{width:100%;height:100%;position:absolute;max-height:225px}
-#circuitView path,#circuitView circle{vector-effect:non-scaling-stroke}
-#circuitView text{font:600 14px var(--mono);fill:#c2d5ed;stroke:none}
-#circuitView .wire{stroke:#7791ae;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+#circuitView text{font:600 17px var(--mono);fill:#c2d5ed;stroke:none}
+#circuitView .wire{stroke:#9fb8d4;stroke-width:2.25;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #circuitView .live{stroke:var(--cyan)}
 #circuitView .live text{fill:var(--cyan)}
 #circuitView .node{fill:#99b1cb;stroke:none}
@@ -162,13 +162,6 @@ nav button{font-size:14px;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
 .field{min-height:60px}
 #fields:has(>:nth-child(9)) .field{min-height:53px;gap:4px}
 #circuitView{min-height:135px}
-#circuitView .flow-node{fill:#112b45;stroke:#3a5b79;stroke-width:1.1}
-#circuitView .lit .flow-node{fill:#133b48;stroke:#3cdccb}
-#circuitView .flow-label{font:600 13px "Microsoft YaHei",sans-serif;fill:#d1e4fa}
-#circuitView .lit .flow-label{fill:#70eee3}
-#circuitView .flow-icons{fill:none;stroke:#91b6d8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#circuitView .lit .flow-icons{stroke:var(--cyan)}
-#circuitView .gate{fill:none;stroke:#7db8ff;stroke-width:1.5}
 #summary:empty{display:none}
 #stage{font-family:var(--mono),"Microsoft YaHei",sans-serif}
 #basis{font-weight:500}
@@ -189,4 +182,53 @@ nav button{font-size:14px;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
 @media(prefers-reduced-motion:reduce){
  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
  ::view-transition-old(root){display:none}
+}
+#drawing{display:flex;flex:1;min-height:clamp(166px,20vh,235px);margin:3px 0}
+#drawing #circuitView{cursor:zoom-in}
+#circuitView .device{stroke:#93aac3}
+#circuitView .device.live{stroke:var(--cyan);stroke-width:2.9}
+#circuitView .device.live .terminal{fill:var(--cyan)}
+#circuitView .node{fill:#c4d6eb}
+#circuitView .polarity{stroke:none;fill:#ffcc81}
+#circuitView .port{fill:#80c3ff}
+#circuitView .el-L text{fill:#ffcc81}
+#circuitView .el-C text{fill:#c1adff}
+#summary{font-size:12px;line-height:1.5}
+body:has(#detail[open]){overflow:hidden}
+#detail[open]{width:min(1360px,95vw);height:min(820px,92dvh);max-height:none;display:flex;flex-direction:column;gap:10px}
+#detail .opts{gap:6px}
+#detail .opts button{font-size:21px;height:34px;min-width:34px;color:#cfdef4;background:#203b59;border-radius:9px}
+#detail button:disabled{opacity:.36}
+#detail .opts #fit{font-size:13px;padding:0 10px}
+#detail .opts #closeDiagram{margin-left:7px}
+#detail .headline{flex-wrap:wrap}
+#viewport{overflow:auto;flex:1;min-height:170px;background:#0b192c;border:1px solid var(--edge);border-radius:12px;overscroll-behavior:contain}
+#viewport #circuitView{width:var(--size,100%);height:var(--size,100%);min-height:0}
+#viewport.movable{cursor:grab;user-select:none}#viewport.movable:active{cursor:grabbing}
+#viewport #circuitView svg{max-height:none;width:96%;height:96%}
+#detail .legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#a2b8d2}
+#detail .legend strong{padding:4px 9px;border-radius:6px;background:#153a45;color:var(--cyan)}
+#devices{color:var(--cyan);font-family:var(--mono)}
+#detail .ruler{padding-top:0;gap:12px}
+#sample{flex:1;min-width:42px}
+#instant{min-width:118px;color:var(--gold)}
+#diagramInfo{font-size:13px;color:var(--muted)}
+#readings{font:600 14px/1.7 var(--mono),"Microsoft YaHei",sans-serif;color:#bddcff}
+@media(max-width:980px){#drawing{min-height:150px}}
+@media(max-width:600px){
+ #detail[open]{padding:12px;gap:8px;width:97vw;height:94dvh}
+ #detail .ruler{gap:5px}#instant{font-size:12px;min-width:94px}
+ #readings,#diagramInfo,#detail .legend{font-size:12px}
+ .schema .headline{gap:2px}.schema .opts{gap:3px}
+}
+@media(max-height:560px){#detail[open]{padding:9px 15px;gap:5px}#viewport{min-height:135px}#diagramInfo{display:none}}
+@media(max-width:600px) and (orientation:portrait){
+ #detail[open]{height:min(604px,94dvh);max-height:94dvh}
+ #viewport{flex:1}
+ #viewport #circuitView{height:max(100%,calc(var(--size,100%) * .43))}
+ #detail .opts{gap:4px}
+ #detail .opts button{min-width:30px}
+ #instant{min-width:102px}
+ #detail .legend{min-height:54px;align-content:center}
+ #diagramInfo::after{content:"  ·  滑动平移，点「适应」查看全图";color:#8fc5ff}
 }

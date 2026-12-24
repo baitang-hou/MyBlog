@@ -9,27 +9,24 @@ const Vin=['输入电压','Vin','V',3,400,1],fs=['开关频率','fs','kHz',40,40
  L=['电感','L','µH',20,300,1],C=['输出电容','C','µF',47,470,1],R=['负载电阻','R','Ω',2,100,.5],
  Rs=['等效电阻','r','mΩ',10,300,1],turn=['匝数比','Ns/Np','倍',.1,3,.05],
  Cx=['耦合电容','Cx','µF',5,100,1],D=[Vin,fs,duty,L,C,R,Rs],bridge=[...D,turn];
-function add(id,group,name,model,fields,base,blocks,desc,extra={}){
+function add(id,group,name,model,fields,base,desc,extra={}){
  const second=base.slice(),third=base.slice();
  const key=fields.findIndex(f=>f[1]==='R');
  if(key>=0){
   second[key]=Math.min(fields[key][4],base[key]*2);
   third[key]=Math.max(fields[key][3],base[key]*.5);
  }else{second[0]=base[0]*1.25;third[0]=base[0]*.75}
- P[id]={group,name,model,fields,blocks,desc,sets:[['标准工况',...base],[key>=0?'轻载':'高输入',...second],[key>=0?'重载':'低输入',...third]],...extra};
+ P[id]={group,name,model,fields,desc,sets:[['标准工况',...base],[key>=0?'轻载':'高输入',...second],[key>=0?'重载':'低输入',...third]],...extra};
 }
 const passive='开关级按强制连续导通计算，允许电感电流为负。';
-add('diode',0,'Buck · 二极管','diode',[...D.slice(0,6),['正向压降','Vf','V',0,1.2,.05]],[12,100,45,47,100,8,.5],['Vin','PWM','L / D','C ∥ R'],'非同步降压，二极管为恒压降模型。小纹波近似，电感电流降至零时自动切换为 DCM，频响为分区平均模型。');
+add('diode',0,'Buck · 二极管','diode',[...D.slice(0,6),['正向压降','Vf','V',0,1.2,.05]],[12,100,45,47,100,8,.5],'非同步降压，二极管为恒压降模型。小纹波近似，电感电流降至零时自动切换为 DCM，频响为分区平均模型。');
 P.diode.sets[1]=['轻载 · DCM',12,100,45,47,100,55,.5];
-for(const [id,name,blocks] of [
- ['sepic','SEPIC',['L₁','PWM','Cx / L₂','整流','C ∥ R']],
- ['cuk','Ćuk 反相',['L₁','PWM','Cx','L₂','−Vo']],
- ['zeta','Zeta',['PWM','L₁ / Cx','L₂','C ∥ R']]]){
- add(id,1,name,'coupled',[...D,Cx,['第二电感','L₂','µH',20,300,1]],[12,100,55,68,100,12,60,22,68],blocks,'四状态分段模型，两个电感互不耦合，等效电阻分别串入各电感。'+passive,{aux:'耦合电压 Vcx',current:'输入侧 iL₁'});
+for(const [id,name] of [['sepic','SEPIC'],['cuk','Ćuk 反相'],['zeta','Zeta']]){
+ add(id,1,name,'coupled',[...D,Cx,['第二电感','L₂','µH',20,300,1]],[12,100,55,68,100,12,60,22,68],'四状态分段模型，两个电感互不耦合，等效电阻分别串入各电感。'+passive,{aux:'耦合电压 Vcx',current:'输入侧 iL₁'});
 }
 for(const n of [2,4])for(const stepUp of [false,true]){
  const name=stepUp?'Boost':'Buck';
- add(name.toLowerCase()+n,2,n+' 相交错 '+name,'interleave',D,[stepUp?12:24,100,38,47,100,5,40],['Vin',n+' 路 PWM',n+' × L','C ∥ R'],`各相参数相同，相差 ${360/n}°，共用一个输出电容。显示第一相开关节点和所有电感电流之和。`+passive,{n,stepUp,current:'合计电流 ΣiL'});
+ add(name.toLowerCase()+n,2,n+' 相交错 '+name,'interleave',D,[stepUp?12:24,100,38,47,100,5,40],`各相参数相同，相差 ${360/n}°，共用一个输出电容。显示第一相开关节点和所有电感电流之和。`+passive,{n,stepUp,current:'合计电流 ΣiL'});
 }
 for(const [id,name,base,desc] of [
  ['fly','Flyback 反激',[48,100,42,150,220,12,80,.5],'L 为原边励磁电感，导通储能，关断向副边释放，图中显示原边励磁电流。'],
@@ -40,30 +37,30 @@ for(const [id,name,base,desc] of [
  const f=bridge.slice(),bi=['half','full','psfb'].includes(id);
  if(id==='forward')f[2]=['占空比','D','%',10,48,.1];
  if(bi)f[2]=id==='psfb'?['桥臂移相','φ','°',10,170,1]:['有效占比','D','%',10,95,.1];
- add(id,3,name,'isolate',f,base,['原边桥','变压器',id==='fly'?'整流':'整流 / L','C ∥ R'],desc+(bi?'每周期两次整流脉冲，L 为副边滤波电感。':'')+'理想变压器和同步整流，不计算漏感尖峰或磁饱和。'+passive,{aux:'原边电压 Vp',current:id==='fly'?'励磁电流 im':'滤波电流 iL'});
+ add(id,3,name,'isolate',f,base,desc+(bi?'每周期两次整流脉冲，L 为副边滤波电感。':'')+'理想变压器和同步整流，不计算漏感尖峰或磁饱和。'+passive,{aux:'原边电压 Vp',current:id==='fly'?'励磁电流 im':'滤波电流 iL'});
 }
 for(const id of ['src','llc','cllc']){
  const f=[Vin,fs,['谐振电容','Cr','nF',10,300,1],['谐振电感','Lr','µH',5,150,1],turn,R,Rs];
  const a=[200,130,47,33,.25,12,100];
  if(id!=='src'){f.push(['励磁电感','Lm','µH',30,900,5]);a.push(180)}
  if(id==='cllc'){f.push(['折算电感','L₂′','µH',5,150,1],['折算电容','C₂′','nF',10,300,1]);a.push(33,47)}
- add(id,4,id.toUpperCase()+' 谐振','tank',f,a,['全桥','Lr / Cr',...(id==='src'?[]:['Lm']),...(id==='cllc'?['L₂′ / C₂′']:[]), 'Rac'],'基波近似（FHA），全桥方波仅取基波，副边整流和阻性负载折算为交流电阻。显示副边交流电压和原边谐振电流，不预测直流纹波、ZVS 或开关尖峰。CLLC 副边谐振参数已折算到原边。',{aux:'桥压基波 V₁',current:'谐振电流 ir',wave:'副边电压 Vs',bode:'谐振腔增益'});
+ add(id,4,id.toUpperCase()+' 谐振','tank',f,a,'基波近似（FHA），全桥方波仅取基波，副边整流和阻性负载折算为交流电阻。显示副边交流电压和原边谐振电流，不预测直流纹波、ZVS 或开关尖峰。CLLC 副边谐振参数已折算到原边。',{aux:'桥压基波 V₁',current:'谐振电流 ir',wave:'副边电压 Vs',bode:'谐振腔增益'});
 }
-for(const up of [false,true])add(up?'bidirUp':'bidirDown',5,up?'双向 DC/DC · 放电升压':'双向 DC/DC · 充电降压','port',D,[up?24:48,100,50,68,220,6,45],up?['低压端','L','同步桥','高压端']:['高压端','同步桥','L','低压端'],'非隔离双向半桥。输入为送能端，接收端用电阻等效；切换方向会交换端口，电流沿能量传输方向为正。'+passive,{stepUp:up});
+for(const up of [false,true])add(up?'bidirUp':'bidirDown',5,up?'双向 DC/DC · 放电升压':'双向 DC/DC · 充电降压','port',D,[up?24:48,100,50,68,220,6,45],'非隔离双向半桥。输入为送能端，接收端用电阻等效；切换方向会交换端口，电流沿能量传输方向为正。'+passive,{stepUp:up});
 for(const id of ['sps','eps','dps','tps']){
  const f=[Vin,fs,['外移相','φ','°',5,85,1],['漏感','Lk','µH',10,200,1],C,R,Rs,turn],a=[100,100,36,40,220,20,100,.5];
  if(id!=='sps'){f.push([id==='dps'?'共同脉宽':'原边脉宽','α','°',45,180,1]);a.push(130)}
  if(id==='tps'){f.push(['副边脉宽','β','°',45,180,1]);a.push(104)}
  const note={sps:'两桥均为满脉宽。',eps:'原边脉宽可调，副边满脉宽。',dps:'两个桥共用相同的脉宽。',tps:'两个桥的脉宽可独立设置。'}[id];
- add(id,5,'DAB · '+id.toUpperCase(),'dab',f,a,['原边桥','Lk','变压器','副边桥','C ∥ R'],note+'每半周最大脉宽 180°，外移相为副边脉冲中心滞后原边的角度。负载为电阻与电容并联。原边漏感含串联电阻，忽略励磁、电容 ESR 和死区。',{aux:'原边桥压 Vp',current:'漏感电流 ik'});
+ add(id,5,'DAB · '+id.toUpperCase(),'dab',f,a,note+'每半周最大脉宽 180°，外移相为副边脉冲中心滞后原边的角度。负载为电阻与电容并联。原边漏感含串联电阻，忽略励磁、电容 ESR 和死区。',{aux:'原边桥压 Vp',current:'漏感电流 ik'});
 }
 for(const id of ['single','three','svpwm']){
  const name=id==='single'?'单相 SPWM':id==='three'?'三相 SPWM':'三相 SVPWM';
- add(id,6,name,'ac',[Vin,['载波比','N','倍',30,240,1],['调制度','m','%',10,id==='svpwm'?115:100,1],['滤波电感','L','mH',.5,10,.1],['滤波电容','C','µF',2,40,1],R,Rs,['基波频率','f₁','Hz',40,100,1]],[200,120,80,3,10,20,150,50],['直流母线',id==='single'?'H 桥':'三相桥','LC 滤波','阻性负载'],(id==='single'?'单相全桥单极性调制，显示桥间差分输出。':'三相平衡星形浮动中性点负载，显示 A 相对中性点的电压和电流。')+(id==='svpwm'?'采用最大最小值中点零序注入。':'')+'对称中心对齐 PWM，每载波周期采样一次。频响为每相 LC 网络，不含调制器。',{aux:id==='single'?'桥间电压 Vab':'相电压 Van',current:'电感电流 iL',wave:'负载电压 Vo',bode:'LC 滤波器'});
+ add(id,6,name,'ac',[Vin,['载波比','N','倍',30,240,1],['调制度','m','%',10,id==='svpwm'?115:100,1],['滤波电感','L','mH',.5,10,.1],['滤波电容','C','µF',2,40,1],R,Rs,['基波频率','f₁','Hz',40,100,1]],[200,120,80,3,10,20,150,50],(id==='single'?'单相全桥单极性调制，显示桥间差分输出。':'三相平衡星形浮动中性点负载，显示 A 相对中性点的电压和电流。')+(id==='svpwm'?'采用最大最小值中点零序注入。':'')+'对称中心对齐 PWM，每载波周期采样一次。频响为每相 LC 网络，不含调制器。',{aux:id==='single'?'桥间电压 Vab':'相电压 Van',current:'电感电流 iL',wave:'负载电压 Vo',bode:'LC 滤波器'});
 }
-add('sspc',7,'SSPC 过流关断','event',[Vin,['保护阈值','Itrip','A',2,40,.5],['故障电阻','Rf','Ω',.2,10,.1],['线路电感','L','µH',10,200,1],['动作延时','td','µs',1,100,1],R,Rs],[28,10,1,60,12,14,80],['母线','SSPC','L','负载 ∥ Rf'],'初始带载，20 µs 时并入故障电阻。持续越限后延时关断，电流由理想续流支路衰减。频响仅为故障前导通态。',{aux:'开关电压 Vds',current:'线路电流 iL',wave:'负载电压 Vo',bode:'导通态 RL'});
-add('soft',7,'线性 FET 软启动','event',[Vin,['限流值','Ilim','A',.5,15,.1],['斜坡时间','tr','ms',.2,15,.1],['输出电容','C','µF',100,3000,10],R,Rs],[28,4,5,680,20,70],['Vin','线性 FET','限流斜坡','C ∥ R'],'按目标输出斜率充电，受限流、导通电阻和负载约束。频响仅为完全导通时的线性 RC 网络，不评估结温和安全工作区。',{aux:'管压降 Vds',current:'管电流 Id',wave:'输出电压 Vo',bode:'导通态 RC'});
-add('snub',7,'能量回收缓冲','event',[['初始电压','V₀','V',40,400,1],['回收母线','Vbus','V',5,300,1],['缓冲电容','Cs','nF',10,300,1],['回收电感','L','µH',5,300,1],Rs],[100,60,100,47,100],['缓冲电容','回收电感','二极管','回收母线'],'简化回收阶段：预充电电容经串联 RL 和理想二极管向恒压母线释放能量。首个零电流点截止。允许电容反向；未包含前级尖峰捕获和复位。频响为导通时串联 RLC 的电容电压传递。',{aux:'母线电压 Vbus',current:'回收电流 ir',wave:'电容电压 Vc',bode:'导通态 RLC'});
+add('sspc',7,'SSPC 过流关断','event',[Vin,['保护阈值','Itrip','A',2,40,.5],['故障电阻','Rf','Ω',.2,10,.1],['线路电感','L','µH',10,200,1],['动作延时','td','µs',1,100,1],R,Rs],[28,10,1,60,12,14,80],'初始带载，20 µs 时并入故障电阻。持续越限后延时关断，电流由理想续流支路衰减。频响仅为故障前导通态。',{aux:'开关电压 Vds',current:'线路电流 iL',wave:'负载电压 Vo',bode:'导通态 RL'});
+add('soft',7,'线性 FET 软启动','event',[Vin,['限流值','Ilim','A',.5,15,.1],['斜坡时间','tr','ms',.2,15,.1],['输出电容','C','µF',100,3000,10],R,Rs],[28,4,5,680,20,70],'按目标输出斜率充电，受限流、导通电阻和负载约束。频响仅为完全导通时的线性 RC 网络，不评估结温和安全工作区。',{aux:'管压降 Vds',current:'管电流 Id',wave:'输出电压 Vo',bode:'导通态 RC'});
+add('snub',7,'能量回收缓冲','event',[['初始电压','V₀','V',40,400,1],['回收母线','Vbus','V',5,300,1],['缓冲电容','Cs','nF',10,300,1],['回收电感','L','µH',5,300,1],Rs],[100,60,100,47,100],'简化回收阶段：预充电电容经串联 RL 和理想二极管向恒压母线释放能量。首个零电流点截止。允许电容反向；未包含前级尖峰捕获和复位。频响为导通时串联 RLC 的电容电压传递。',{aux:'母线电压 Vbus',current:'回收电流 ir',wave:'电容电压 Vc',bode:'导通态 RLC'});
 
 
 const T=2*Math.PI,B=600;
@@ -161,7 +158,7 @@ function phases(id,p,plan){
  for(let k=1;k<edges.length;k++){
   const len=edges[k]-edges[k-1];if(len<1e-11)continue;
   const t=(edges[k]+edges[k-1])/2,on=t<d,A=vec(N*N);
-  let stage=on?'导通':'续流',aux,cur,mask=on?1:0;
+  let drive=0,stage=on?'导通':'续流',aux,cur,mask=on?1:0;
   // x0 = iL, x1 = output, x2/x3 = additional energy-storage states.
   A[N+1]=-1/(r*c);A[(dim+1)*N+1]=1;
   A[0]=-rs/l;
@@ -177,15 +174,19 @@ function phases(id,p,plan){
    let gates='',count=0;
    for(let j=0;j<plan.n;j++){
     const ix=j?j+1:0,g=+(mod(t-j/plan.n)<d),b=plan.stepUp?1-g:1;
-    gates+=g;count+=g;
+    gates+=g;count+=g;drive|=g<<j;
     A[ix*N+ix]=-rs/l;A[ix*N+1]=-b/l;A[ix*N+dim]=(plan.stepUp?1:g)/l;A[N+ix]=b/c;
    }
    mask=+gates[0];stage='PWM '+gates;
    aux=x=>plan.stepUp?(1-mask)*x[1]:mask*vin;
    cur=x=>{let s=x[0];for(let j=2;j<dim;j++)s+=x[j];return s};
   }else if(plan.model==='dab'){
-   const leg=(a,width)=>{const q=mod(a+.25)-.25;return Math.abs(q)<width/720?1:Math.abs(q-.5)<width/720?-1:0};
-   const a=leg(t,p[8]||180),b=leg(t-duty/360,id==='dps'?p[8]:p[9]||180);
+   // Bits 0/1 and 2/3 are the two upper gates of each bridge.
+   // Preserve the zero vector (both high or both low) for the schematic.
+   const pair=(u,width)=>+(mod(u+width/720)<.5) | (+(mod(u-width/720)<.5)<<1);
+   const diff=g=>(g&1)-((g>>1)&1);
+   drive=pair(t,p[8]||180) | (pair(t-duty/360,id==='dps'?p[8]:p[9]||180)<<2);
+   const a=diff(drive),b=diff(drive>>2);
    A[dim]=a/l;A[1]=-b/(n*l);A[N]=b/(n*c);
    mask=a?1:0;stage='桥态 '+[a,b].map(g=>['−','0','+'][g+1]).join(' / ');
    aux=()=>a*vin;cur=x=>x[0];
@@ -202,13 +203,14 @@ function phases(id,p,plan){
     stage=on?'正激传能':t<2*d?'磁芯复位':'续流';
    }else{
     const g=(mod(2*t)<d?(t<.5?1:-1):0)*(id==='half'?.5:1);
+    drive=+(t<.5) | (+(mod(t-d/2)<.5)<<1);
     a=Math.abs(g)*n;b=1;primary=()=>g*vin;mask=g?1:0;
     stage=g===0?'续流':g>0?'正半周':'负半周';
    }
    A[dim]=a/l;A[1]=-b/l;A[N]=b/c;
    aux=primary;cur=x=>x[0];
   }
-  list.push({A,dur:len*dt,stage,mask,aux,cur});
+  list.push({A,dur:len*dt,stage,mask,drive,aux,cur});
  }
  return {list,dim,N,dt};
 }
@@ -230,7 +232,7 @@ function switched(o,id,p,plan,alloc){
   const step=exp(part.A,part.dur/part.steps,N);
   for(let j=0;j<=part.steps;j++){
    o.time[k]=start+part.dur*j/part.steps;o.i[k]=part.cur(x);o.aux[k]=part.aux(x);
-   o.v[k]=sign*x[1];o.stage[k]=part.stage;o.gate[k++]=part.mask;
+   o.v[k]=sign*x[1];o.stage[k]=part.stage;o.drive[k]=part.drive;o.gate[k++]=part.mask;
    if(j===part.steps)break;
    for(let u=0;u<N;u++){let s=0;for(let h=0;h<N;h++)s+=step[u*N+h]*x[h];next[u]=s}
    const sw=x;x=next;next=sw;
@@ -323,16 +325,16 @@ function inverter(o,id,p,alloc){
    const u=vin*(single?gate[0]-gate[1]:(2*gate[0]-gate[1]-gate[2])/3);
    const count=Math.max(1,Math.ceil(dt/h*10));
    const step=exp(A,dt/count,3);
-   edges.push({dt,count,step,u,bits:gate.join('')});
+   edges.push({dt,count,step,u,bits:gate.join(''),drive:gate.reduce((m,v,i)=>m|(v<<i),0)});
    const next=exp(A,dt,3);next[2]*=u;next[5]*=u;total=mul(next,total,3);
   }
  }
  const start=vec(4);resolver(total,2,3)(1,0,start);
  let x=start[0],y=start[1],time=0,sum=0,rms=0,j=0;
  alloc(edges.reduce((n,e)=>n+e.count+1,0));
- for(const {dt,count,step:s,u,bits} of edges){
+ for(const {dt,count,step:s,u,bits,drive} of edges){
   for(let k=0;k<=count;k++){
-   o.time[j]=time;o.aux[j]=u;o.v[j]=y;o.i[j]=x;o.gate[j]=+bits[0];o.stage[j++]='PWM '+bits;
+   o.time[j]=time;o.aux[j]=u;o.v[j]=y;o.i[j]=x;o.drive[j]=drive;o.gate[j]=+bits[0];o.stage[j++]='PWM '+bits;
    if(k===count)break;
    const a=s[0]*x+s[1]*y+s[2]*u,b=s[3]*x+s[4]*y+s[5]*u;
    sum+=(b*b+y*y)*dt/(2*count);rms+=(a*a+x*x)*dt/(2*count);
@@ -391,12 +393,12 @@ function event(o,id,p,alloc){
 }
 function create(){
  const basic=core.create();
- const storage=Array.from({length:4},()=>vec(8192)),gates=new Uint8Array(8192),labels=Array(8192);
+ const storage=Array.from({length:4},()=>vec(8192)),gates=new Uint8Array(8192),drive=new Uint8Array(8192),labels=Array(8192);
  const hz=vec(B+1),db=vec(B+1),deg=vec(B+1);
  return function solve(id,p,control=false){
   const plan=P[id];
   if(!plan.model)return basic(id,p,control);
-  const o={type:id,hz,db,deg,B,extra:true,model:plan.model,gate:gates,stage:labels,vin:p[0]};
+  const o={type:id,hz,db,deg,B,extra:true,model:plan.model,gate:gates,drive,stage:labels,vin:p[0]};
   function alloc(n){
    if(n>8192)throw Error('采样点超出范围');
    [o.time,o.i,o.v,o.aux]=storage.map(a=>a.subarray(0,n));

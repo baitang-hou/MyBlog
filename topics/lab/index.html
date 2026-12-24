@@ -8,11 +8,11 @@
 <title>仿真实验室 · Deane</title>
 <link rel="icon" href="data:,">
 <style>@view-transition{navigation:auto}</style>
-<link rel="stylesheet" href="./lab.css">
+<link rel="stylesheet" href="./lab.css?v=circuits1">
 <script defer src="./model.js"></script>
-<script defer src="./library.js"></script>
-<script defer src="./schematic.js"></script>
-<script defer src="./lab.js"></script>
+<script defer src="./library.js?v=circuits1"></script>
+<script defer src="./schematic.js?v=circuits1"></script>
+<script defer src="./lab.js?v=circuits1"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -49,8 +49,8 @@
   <div class="results">
    <section class="panel overview">
     <div class="schema">
-     <div class="headline"><h2><svg><use href="#circuit"/></svg><span id="title"></span></h2><span id="stage"></span></div>
-     <div id="circuitView"></div><div id="summary"></div>
+     <div class="headline"><h2><svg><use href="#circuit"/></svg><span id="title"></span></h2><div class="opts"><span id="stage"></span><button id="inspect" class="zoom" title="放大电路图" aria-label="放大电路图" aria-haspopup="dialog"><svg><use href="#full"/></svg></button></div></div>
+     <div id="drawing"><div id="circuitView" title="点击放大电路图"></div></div><div id="summary"></div>
     </div>
     <div class="metrics">
      <div><span>平均输出电压</span><strong id="meanV"></strong></div>
@@ -81,10 +81,32 @@
  </div>
  <footer><span><b id="basis">稳态开环模型</b>　·　<em id="mode"></em></span><span>移入读数，单击固定或释放游标，按 ← → 逐点测量</span></footer>
 </main>
+<dialog id="detail" aria-labelledby="diagramTitle">
+ <div class="headline">
+  <h2 id="diagramTitle"></h2>
+  <div class="opts">
+   <button id="shrink" aria-label="缩小电路图">−</button>
+   <button id="fit" title="适应窗口">适应</button>
+   <button id="grow" aria-label="放大一级">+</button>
+   <button id="closeDiagram" aria-label="关闭电路图">×</button>
+  </div>
+ </div>
+ <div id="viewport"></div>
+ <div class="legend"><strong id="diagramStage"></strong><span>导通示意　<b id="devices"></b></span></div>
+ <div id="diagramInfo"></div>
+ <div class="ruler">
+  <button id="prevPoint" aria-label="上一采样点">‹</button>
+  <input id="sample" type="range" min="0" step="1" aria-label="电路工作点">
+  <button id="nextPoint" aria-label="下一采样点">›</button>
+  <output id="instant"></output>
+ </div>
+ <div id="readings"></div>
+</dialog>
 <dialog id="guide">
  <div class="headline"><h2>模型与读图说明</h2><button id="dismiss" aria-label="关闭">×</button></div>
  <h3 id="modelName"></h3>
  <p id="description"></p>
+ <h3>电路拓扑</h3><p>点击电路图可放大，拖动滑块查看各采样点。青色表示开关状态或整流导通示意，不代表电流方向。实心圆点表示导线相接，弧形跨线表示不相接。开关采用理想符号，串联损耗并入模型。谐振变换器按基波极性示意桥臂及整流状态，图中 Co 仅表示实际滤波位置。CLLC 的 L2、C2 在仿真中折算到原边。</p>
  <h3>读图与导出</h3><p>移动游标或轻触曲线读数，左右键逐点查看，Shift 加方向键跳 10 点。开关边沿可在同一时刻保留不同侧的采样值。重置恢复当前预设，导出包含时域采样、频点和模型参数。</p>
  <h3>频率响应</h3><p id="explain"></p>
  <p>601 个对数频点，幅值以电压比 1 V/V 为 0 dB，占空比响应按每单位占空比 1 V 为 0 dB。相位连续展开。图中没有反馈控制器，不能直接读取闭环稳定裕度。</p>
