@@ -417,5 +417,6 @@ function create(){
  };
 }
 
+core.transition=exp;
 core.groups=groups;core.solveAll=create;
 })(typeof window==='undefined'?require('./model.js').PowerModel:window.PowerModel);

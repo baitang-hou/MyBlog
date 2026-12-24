@@ -8,11 +8,12 @@
 <title>仿真实验室 · Deane</title>
 <link rel="icon" href="data:,">
 <style>@view-transition{navigation:auto}</style>
-<link rel="stylesheet" href="./lab.css?v=circuits1">
+<link rel="stylesheet" href="./lab.css?v=loop1">
 <script defer src="./model.js"></script>
-<script defer src="./library.js?v=circuits1"></script>
-<script defer src="./schematic.js?v=circuits1"></script>
-<script defer src="./lab.js?v=circuits1"></script>
+<script defer src="./library.js?v=loop1"></script>
+<script defer src="./feedback.js?v=loop1"></script>
+<script defer src="./schematic.js?v=loop1"></script>
+<script defer src="./lab.js?v=loop1"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -40,10 +41,18 @@
   <nav aria-label="选择拓扑"></nav>
   <label class="preset">参数预设 <select id="preset"></select></label>
  </div>
+ <section id="loopBar" hidden>
+  <div class="switcher" aria-label="控制方式"><button data-loop="0">开环</button><button data-loop="2">Ⅱ 型闭环</button><button data-loop="3">Ⅲ 型闭环</button></div>
+  <span id="loopNote"></span>
+  <button class="closedOnly formulaJump">零极点与公式 ↓</button>
+ </section>
  <div class="workspace">
   <section class="panel controls">
    <div class="headline"><h2><svg><use href="#tune"/></svg>电路参数</h2><button id="resetBtn" title="恢复当前预设"><svg><use href="#reset"/></svg>重置</button></div>
+   <div class="switcher closedOnly" id="editor"><button data-page="0">功率级</button><button data-page="1">补偿器</button></div>
    <div id="fields"></div>
+   <div class="closedOnly" id="feedbackFields"></div>
+   <button id="retune" class="closedOnly">按当前工作点重配补偿器</button>
    <div class="status"><i></i><span id="state" role="status">稳态计算</span><span>本机计算</span></div>
   </section>
   <div class="results">
@@ -61,7 +70,8 @@
    </section>
    <div class="plots">
     <section class="panel plot" id="timePlot">
-     <div class="headline"><h2><svg><use href="#scope"/></svg>时域波形</h2><div class="opts">
+     <div class="headline"><h2><svg><use href="#scope"/></svg><span id="waveTitle">时域波形</span></h2><div class="opts">
+      <select id="window" class="closedOnly" aria-label="阶跃观测时长"><option value="0">自动时窗</option><option value="1">1 ms</option><option value="5">5 ms</option><option value="20">20 ms</option><option value="100">100 ms</option><option value="300">300 ms</option></select>
       <select aria-label="显示周期数" id="periods"><option value="1">1 周期</option><option selected value="3">3 周期</option><option value="5">5 周期</option></select>
       <button class="zoom" aria-label="展开时域波形"><svg><use href="#full"/></svg></button></div>
      </div>
@@ -70,15 +80,23 @@
     </section>
     <section class="panel plot" id="bodePlot">
      <div class="headline"><h2><svg><use href="#bode"/></svg>Bode 图</h2><div class="opts">
+      <select id="loopView" class="closedOnly" aria-label="闭环分析传递函数"><option value="loop">环路增益 T</option><option value="servo">闭环跟踪 H</option><option value="plant">功率级 Gd</option><option value="comp">补偿器 Gc</option></select>
       <select aria-label="小信号传递函数" id="response"><option value="line">输入 → 输出</option><option value="duty">占空比 → 输出</option></select>
       <button class="zoom" aria-label="展开 Bode 图"><svg><use href="#full"/></svg></button></div>
      </div>
-     <div class="graph"><canvas id="freq" tabindex="0" aria-label="Bode 幅频和相频图，左右方向键逐频点查看"></canvas></div>
-     <div class="ruler"><button aria-label="上一频点">‹</button><output id="freqValue"></output><button aria-label="下一频点">›</button><span>对数频率</span></div>
+     <div class="graph"><canvas id="freq" tabindex="0" aria-label="Bode 幅频和相频图，左右方向键逐频点查看"></canvas><div id="markerTip" hidden></div></div>
+     <div class="ruler"><button aria-label="上一频点">‹</button><output id="freqValue"></output><button aria-label="下一频点">›</button><span id="logLabel">对数频率</span><button class="closedOnly formulaJump" id="key"><b>○ 零点</b><b>× 极点</b></button></div>
     </section>
    </div>
   </div>
  </div>
+ <section id="analysis" class="panel closedOnly">
+  <div class="headline"><h2>零极点与公式</h2><button id="toPlots">返回波形 ↑</button></div>
+  <div id="marks"></div>
+  <div id="formula"></div>
+  <p>点选上方零极点或移动图中游标查看对应公式。标记频率为 |s| / 2π，共轭根合并显示。原点和图外频率仅列在表中。超过 fs / 10 的阴影区用于查看数学模型的趋势。稳定性按全部闭环极点判断。</p>
+  <p>小信号连续导通平均模型，反馈系数为 1，PWM 斜坡幅值为 1 V。忽略采样延迟、限幅、死区及电容 ESR。参数以国际单位代入，计算结果供教学比较。<a target="_blank" rel="noopener noreferrer" href="https://www.ti.com/lit/an/slva662/slva662.pdf">补偿网络参考 · TI SLVA662 ↗</a></p>
+ </section>
  <footer><span><b id="basis">稳态开环模型</b>　·　<em id="mode"></em></span><span>移入读数，单击固定或释放游标，按 ← → 逐点测量</span></footer>
 </main>
 <dialog id="detail" aria-labelledby="diagramTitle">
@@ -109,7 +127,7 @@
  <h3>电路拓扑</h3><p>点击电路图可放大，拖动滑块查看各采样点。青色表示开关状态或整流导通示意，不代表电流方向。实心圆点表示导线相接，弧形跨线表示不相接。开关采用理想符号，串联损耗并入模型。谐振变换器按基波极性示意桥臂及整流状态，图中 Co 仅表示实际滤波位置。CLLC 的 L2、C2 在仿真中折算到原边。</p>
  <h3>读图与导出</h3><p>移动游标或轻触曲线读数，左右键逐点查看，Shift 加方向键跳 10 点。开关边沿可在同一时刻保留不同侧的采样值。重置恢复当前预设，导出包含时域采样、频点和模型参数。</p>
  <h3>频率响应</h3><p id="explain"></p>
- <p>601 个对数频点，幅值以电压比 1 V/V 为 0 dB，占空比响应按每单位占空比 1 V 为 0 dB。相位连续展开。图中没有反馈控制器，不能直接读取闭环稳定裕度。</p>
- <h3>适用范围</h3><p>仅用于教学和比较，未模拟热极限、死区、漏感尖峰或寄生振铃。强制连续导通模型允许反向电流。除保护类的独立事件外，显示周期稳态。所有数值均为理想化模型计算结果，不作为实物设计额定值。</p>
+ <p id="freqHelp">601 个对数频点，幅值以电压比 1 V/V 为 0 dB，占空比响应按每单位占空比 1 V 为 0 dB。相位连续展开。图中没有反馈控制器，不能直接读取闭环稳定裕度。</p>
+ <h3>适用范围</h3><p id="limits">仅用于教学和比较，未模拟热极限、死区、漏感尖峰或寄生振铃。强制连续导通模型允许反向电流。除保护类的独立事件外，显示周期稳态。所有数值均为理想化模型计算结果，不作为实物设计额定值。</p>
 </dialog>
 </body></html>

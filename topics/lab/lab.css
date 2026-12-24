@@ -232,3 +232,72 @@ body:has(#detail[open]){overflow:hidden}
  #detail .legend{min-height:54px;align-content:center}
  #diagramInfo::after{content:"  ·  滑动平移，点「适应」查看全图";color:#8fc5ff}
 }
+/* Voltage-mode feedback */
+[hidden],body:not(.feedback) .closedOnly,.feedback #periods,.feedback #response,.feedback #logLabel,.feedback #detail .legend{display:none!important}
+#loopBar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 14px;color:#a6bed7;font-size:13px}
+.switcher{display:flex;gap:3px;border-radius:11px;padding:3px;background:#08182b;border:1px solid #2b435c}
+.switcher button{font-size:13px;border-radius:8px;color:#aec3dc;padding:7px 17px}
+.switcher button[aria-pressed=true]{background:#23579f;color:#f2f9ff;box-shadow:inset 0 1px #ffffff27}
+#loopNote{flex:1;min-width:150px}
+#loopNote.warn{color:#ffbf78}
+.formulaJump,#toPlots,#retune{color:#91caff;font-size:13px}
+#editor{margin:9px 0 5px}
+#editor button{flex:1}
+#feedbackFields{display:grid;flex:1;grid-auto-rows:1fr}
+#feedbackFields .field,.feedback #fields .field{min-height:51px;gap:4px}
+#feedbackFields .entry input{width:76px}
+#retune{margin:10px 0 4px;border:1px solid #355a80;border-radius:9px;min-height:35px;background:#173454}
+.feedback .metrics strong{font-size:clamp(18px,1.55vw,26px);letter-spacing:0}
+.feedback #circuitView svg{max-height:245px}
+#key{margin-left:auto;width:auto;height:auto;background:none;font:600 12px var(--mono),"Microsoft YaHei",sans-serif}
+#key b:first-child,.zero{color:#50e6c7}
+#key b:last-child,.pole{color:#ffbd76}
+#analysis{margin-top:16px;padding:18px 22px;scroll-margin:16px}
+#marks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+#marks button{background:#0c1b2e;border:1px solid #2e4965;border-radius:10px;font-size:13px;display:grid;text-align:left;padding:8px 12px;gap:2px;justify-content:start}
+#marks button:not(:disabled):hover{background:#203e5d;border-color:currentColor}
+#marks button:disabled{cursor:default}
+#marks small{font:12px var(--mono),"Microsoft YaHei",sans-serif;color:#a4bcd4}
+#formula{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#formula section{padding:15px 18px;background:#09192b99;border:1px solid #29415d;border-radius:13px;min-width:0}
+#formula h3{color:#a6d5ff;font-size:14px;margin:0 0 8px}
+#formula sub{font-size:.78em}
+#formula .eq{font:17px/1.75 Cambria,Georgia,serif;margin:7px 0;color:#e0ebfc;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;line-height:1.5}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
+#analysis p{font-size:13px;line-height:1.75;color:#afc4da;margin:7px 0}
+#analysis a{display:inline;color:#8acaff}
+#analysis .selected{border-color:#478fda}
+@media(max-width:980px){
+ #feedbackFields{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
+ #formula{grid-template-columns:1fr}
+ .feedback #editor{max-width:340px}
+ #analysis{padding:14px}
+}
+@media(max-width:760px){
+ #loopBar{gap:8px;font-size:12px}
+ #loopBar .switcher{flex:1}
+ #loopBar .switcher button{padding:7px 8px;flex:1}
+ #loopNote{order:3;flex-basis:100%}
+ #feedbackFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #feedbackFields .entry input{width:60px}
+ #analysis #formula .eq{font-size:15px}
+ #formula section{padding:11px}
+ .formulaJump{font-size:12px}
+}
+@media(max-width:430px){
+ #loopBar .switcher{flex-basis:100%}
+ #loopNote{order:0;flex:1}
+ #feedbackFields{gap:4px 12px}
+ #feedbackFields .entry input{width:54px}
+ .feedback #stage{display:none}
+ #key{gap:5px;font-size:11px}
+}
+#markerTip{position:absolute;pointer-events:none;background:#0a1b31f5;border:1px solid #42617e;box-shadow:0 5px 18px #0003;max-width:78%;padding:7px 10px;border-radius:9px;color:#d5e7ff;font:12px/1.55 var(--mono),"Microsoft YaHei",sans-serif}
+#marks button{scroll-margin:15px}
+@media(max-width:440px){#markerTip{font-size:11px;padding:5px 7px}}
+@media(max-height:830px) and (min-width:981px){
+ .feedback #drawing{min-height:137px}.feedback #circuitView svg{max-height:172px}
+ .feedback #loopBar{margin-bottom:10px}
+ .feedback .plot{min-height:350px}.feedback .graph{min-height:255px}
+}

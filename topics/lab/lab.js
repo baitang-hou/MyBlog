@@ -29,11 +29,13 @@ function schedule(calc=false,which='both'){
 function render(){
  frame=0;
  if(recompute){
-  try{data=solve(kind,params,tf.value==='duty')}
-  catch(e){$('#state').textContent='请重置参数';$('.results').style.visibility='hidden';return}
+  try{data=order?loopSolve(kind,params,order,parts,loopView.value,+spanSelect.value):solve(kind,params,tf.value==='duty');$('#export').disabled=false;$('#analysis').hidden=false}
+  catch(e){data=null;$('#export').disabled=true;$('#analysis').hidden=true;$('#loopNote').textContent='参数超出求解范围，请重置';$('#state').textContent='请重置参数';$('.results').style.visibility='hidden';return}
   $('.results').style.visibility='';
 
   pos=Math.min(pos,data.time.length*cycles-1);
+  if(order)feedbackMetrics(data);else{
+  $('#ripI').style.color='';
   const ac=data.model==='ac',tank=data.model==='tank',event=data.model==='event';
   const ripple=data.vmax-data.vmin;
   const labels=event?['末态电压','峰值电流','电压变化范围','电流变化范围']:ac?['输出有效值','负载电流 RMS','电压峰峰值','电感电流 RMS']:tank?['直流输出估算','负载电流估算','副边交流峰峰值','谐振电流峰峰值']:['平均输出电压','平均负载电流','输出纹波 · 峰峰值',data.sc?'飞跨电流峰峰值':'电流峰峰值'];
@@ -44,6 +46,7 @@ function render(){
   $('#ripI').innerHTML=qty(ac?data.irms:data.imax-data.imin,'A');
   $('#mode').textContent=data.note||(data.sc?'两相串并联 · 有限通路电阻':data.extra?'分段开关模型 · 输入至输出':data.imin<0?'同步整流 · 存在反向电流':'同步整流 · 正向连续电流');
 
+  }
   $('#state').textContent=changed?'自定义参数':'预设已载入';
   recompute=false;dirtyTime=dirtyBode=true;
  }
@@ -51,12 +54,13 @@ function render(){
  if(dirtyBode)paint(false);
  dirtyTime=dirtyBode=false;
 }
-function tune(){
- params=plans[kind].sets[+preset.value].slice(1);
+function tune(keep){
+ params=Array.isArray(keep)?keep:plans[kind].sets[+preset.value].slice(1);
  changed=false;pos=136;fpos=330;
  $('#fields').replaceChildren();
  (plans[kind].fields||(kind==='sc'?scCfg:cfg)).forEach(([name,sym,unit,min,max,step],i)=>{
   const el=document.createElement('div');el.className='field';
+  if(i===4)sym='Co';if(kind==='fly'&&i===3){sym='Lm';name='励磁电感'}
   el.innerHTML=`<div><label for="val${i}">${name}<i>${sym}</i></label><div class="entry"><input type="number" inputmode="decimal" id="val${i}" aria-label="${name} ${unit}"><span>${unit}</span></div></div><input type="range" aria-label="${name}滑块 ${unit}">`;
   const [box,slider]=el.querySelectorAll('input');
   for(const input of [box,slider]){input.min=min;input.max=max;input.step=step;input.title=`${min} – ${max} ${unit}`}
@@ -70,7 +74,7 @@ function tune(){
   apply(params[i]);
   function update(value){
    apply(value);
-   changed=params.some((p,j)=>p!==plans[kind].sets[+preset.value][j+1]);schedule(true);
+   changed=!!order||params.some((p,j)=>p!==plans[kind].sets[+preset.value][j+1]);schedule(true);
   }
   slider.oninput=()=>update(slider.valueAsNumber);
   box.onchange=()=>update(Number.isFinite(box.valueAsNumber)?box.valueAsNumber:params[i]);
@@ -78,7 +82,7 @@ function tune(){
   box.onblur=()=>{box.value=params[i]};
   $('#fields').append(el);
  });
- schedule(true);
+ initLoop();schedule(true);
 }
 
 const groups=PowerModel.groups,keys=Object.keys(plans);
@@ -88,10 +92,11 @@ $('.categories').onclick=e=>{const b=e.target.closest('button');if(b)select(last
 $('nav').onclick=e=>{const b=e.target.closest('[data-type]');if(b)select(b.dataset.type)};
 function select(id){
  if(!keys.includes(id))return;
- if(location.protocol!=='file:')history.replaceState(null,'','#'+id);
- topology(id);
+ topology(id);updateHash();
 }
-function topology(id){
+function topology(id,keep){
+ if(!loopIds.includes(id))order=0;
+ if(id!==kind){spanSelect.value='0';loopView.value='loop'}
  const plan=plans[id],group=plan.group;
  kind=id;lastSelected[group]=id;
  all('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.group===group)));
@@ -110,10 +115,10 @@ function topology(id){
  const single=mode==='event'||mode==='ac';
  $('#periods').value=single?'1':'3';$('#periods').hidden=mode==='event';cycles=single?1:3;
  highlight=drawCircuit($('#circuitView'),id);
- tune();
+ tune(keep);
 }
 
-preset.onchange=tune;$('#resetBtn').onclick=tune;
+preset.onchange=$('#resetBtn').onclick=()=>{spanSelect.value='0';tune()};
 tf.onchange=()=>schedule(true);
 $('#periods').onchange=e=>{
  cycles=Number(e.target.value);
@@ -128,7 +133,7 @@ const labelF=f=>f>=1000?fmt(f/1000,3)+' kHz':fmt(f,2)+' Hz';
 const leftPad=w=>w<350?51:60;
 function readPoint(index){
  const n=data.time.length,k=index%n;
- return {k,on:data.extra?!!data.gate[k]:k<=data.N,us:data.t*Math.floor(index/n)+data.time[k]};
+ return {k,on:data.closed?false:data.extra?!!data.gate[k]:k<=data.N,us:data.t*Math.floor(index/n)+data.time[k]};
 }
 
 function paint(time){
@@ -182,6 +187,7 @@ function paint(time){
     }
    }
   }else{
+   if(data.closed){const start=freqX(data.g.fs/10);ctx.fillStyle='#b4c5ff10';ctx.fillRect(start,top,right-start,bottom-top)}
    for(let decade=data.fmin;decade<=data.fmax;decade*=10){
     for(let m=1;m<10;m++){
      const f=decade*m;
@@ -200,6 +206,13 @@ function paint(time){
    line(l,y,right,y,Math.abs(val)<1e-8?'#3b5574':grid);
    if(!(time&&k===1&&bottom-top<58))text(formatAxis?formatAxis(val):ticks(val,4),l-6,y,axis,'right',font-.5);
   }
+  if(!time&&data.closed&&data.view==='loop'){
+   const guide=j===0?0:-180;
+   ctx.setLineDash([4,4]);
+   if(guide>min&&guide<max)line(l,py(guide),right,py(guide),'#ffcc826e');
+   if(data.fc)line(freqX(data.fc),top,freqX(data.fc),bottom,'#ffcc826e');
+   ctx.setLineDash([]);
+  }
   ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.lineJoin='round';
   if(time){
    for(let cycle=0;cycle<cycles;cycle++){
@@ -216,12 +229,20 @@ function paint(time){
    }
   }
   ctx.stroke();
+  if(!time&&data.closed)drawMarks(ctx,freqX,py,j===1,min,max);
+  if(time&&data.closed){const x=l+width*data.stepAt/data.t;ctx.setLineDash([3,4]);line(x,top,x,bottom,'#8eabc6');ctx.setLineDash([])}
   ctx.setLineDash([3,3]);line(cx,top,cx,bottom,'#d7edffb3');ctx.setLineDash([]);
   ctx.fillStyle=color;ctx.strokeStyle='#0a172a';ctx.lineWidth=1.8;
   ctx.beginPath();ctx.arc(cx,py(arr[time?pt.k:fpos]),4.1,0,Math.PI*2);ctx.fill();ctx.stroke();
  }
  if(time){
   const a=data.aux,i=data.i,v=data.v,k=pt.k;
+  if(data.closed){
+   track(0,'占空比 D (%)','%',blue,a,Math.min(...a),Math.max(...a),fmt(a[k],4)+' %',x=>compact(x,6));
+   track(1,(kind==='fly'?'励磁电流 im':'电感电流 iL')+' (A)','A',gold,i,data.imin,data.imax,fmt(i[k],5)+' A',x=>compact(x,5));
+   track(2,'输出电压 Vo (V)','V',cyan,v,data.vmin,data.vmax,labelV(v[k])+' V',x=>compact(x,6));
+   $('#point').textContent='#'+(pos+1)+' / '+counts;
+  }else{
   track(0,plans[kind].aux?plans[kind].aux+' (V)':data.sc?'飞跨电压 Vf (V)':'开关节点 Vsw (V)','V',blue,a,Math.min(...a),Math.max(...a),labelV(a[k])+' V',data.sc?x=>compact(x,6):null);
   track(1,plans[kind].current?plans[kind].current+' (A)':data.sc?'飞跨电流 If (A)':'电感电流 iL (A)','A',gold,i,data.imin,data.imax,fmt(i[k],4)+' A');
   const useUV=data.vmax-data.vmin<.001,unit=useUV?'µV':'mV';
@@ -230,13 +251,16 @@ function paint(time){
   const readout=fmt(dv,3)+' '+unit;
   if(plans[kind].wave)track(2,plans[kind].wave+' (V)','V',cyan,v,data.vmin,data.vmax,labelV(v[k])+' V');
   else track(2,'输出纹波 ΔVo ('+unit+')','V',cyan,v,data.vmin,data.vmax,readout,delta);
-  highlight(pt.on,data,k);updateDetail(pt);
+  highlight(pt.on,data,k);
   $('#point').textContent=plans[kind].wave?'#'+(pos+1)+' / '+counts*cycles:'Vo '+fmt(v[k],6)+' V';
-  $('#time').setAttribute('aria-label',`采样点 ${pos+1}/${counts*cycles}，时间 ${fmt(pt.us,5)} 微秒，电压 ${labelV(a[k])} V，电流 ${fmt(i[k],4)} A，输出 ${fmt(v[k],6)} V`);
+  }
+  updateDetail(pt);
+  $('#time').setAttribute('aria-label',`采样点 ${pos+1}/${counts*cycles}，时间 ${fmt(pt.us,5)} 微秒，${data.closed?'占空比 '+fmt(a[k],4)+'%':'电压 '+labelV(a[k])+' V'}，电流 ${fmt(i[k],4)} A，输出 ${fmt(v[k],6)} V`);
   $('#timeValue').textContent=fmt(pt.us,5)+' µs';
  }else{
   track(0,'幅值 (dB)','dB',blue,data.db,Math.min(...data.db),Math.max(...data.db),fmt(data.db[fpos],3)+' dB');
   track(1,'相位 (°)','°',purple,data.deg,Math.min(...data.deg),Math.max(...data.deg),fmt(data.deg[fpos],2)+'°');
+  labelMark(data,freqX,w,h);
   $('#freqValue').textContent=labelF(data.hz[fpos]);
   $('#freq').setAttribute('aria-label',`频点 ${fpos+1}/${data.B+1}，${labelF(data.hz[fpos])}，幅值 ${fmt(data.db[fpos],3)} dB，相位 ${fmt(data.deg[fpos],2)} 度`);
  }
@@ -325,13 +349,14 @@ function updateDetail(pt){
  slider.style.setProperty('--pct',100*pos/Number(slider.max)+'%');
  $('#prevPoint').disabled=!pos;$('#nextPoint').disabled=pos===Number(slider.max);
  $('#instant').textContent=fmt(pt.us,5)+' µs';
+ if(data.closed){$('#readings').textContent='D '+fmt(data.aux[k],4)+' %　·　I '+fmt(data.i[k],5)+' A　·　Vo '+fmt(data.v[k],5)+' V';return}
  $('#readings').textContent=[(plan.aux||(data.sc?'Vf':'Vsw'))+' '+compact(data.aux[k],5)+' V',
   (plan.current||(data.sc?'Ifly':'iL'))+' '+compact(data.i[k],5)+' A',
   (plan.wave||'Vo')+' '+compact(data.v[k],6)+' V'].join('　·　');
 }
 $('#inspect').onclick=$('#circuitView').onclick=()=>{
  if(!data||recompute||detail.open)return;
- $('#diagramTitle').textContent=plans[kind].name;
+ $('#diagramTitle').textContent=$('#title').textContent;
  $('#diagramInfo').textContent=$('#summary').textContent;
  view.style.setProperty('--size','100%');view.append($('#circuitView'));detail.showModal();
  const box=$('#circuitView svg').viewBox.baseVal;
@@ -352,6 +377,8 @@ $('#dismiss').onclick=()=>$('#guide').close();
 $('#export').onclick=()=>{
  if(recompute){cancelAnimationFrame(frame);render()}
  const plan=plans[kind];
+ if(!data)return;
+ if(data.closed)return feedbackCSV();
  const config=plan.fields?plan.fields.map(f=>f[1]+'_'+f[2]):['Vin_V','fs_kHz','D_pct',data.sc?'Cf_uF':'L_uH','Co_uF','R_ohm','Rs_mohm'];
  const csv=[['topology','response',...config].join(','),[kind,plan.bode||tf.value,...params].join(','),'',
  plan.model?'time_us,state,'+(plan.aux||'Vsw')+'_V,'+(plan.current||'iL')+'_A,'+(plan.wave||'Vo')+'_V'+(plan.wave?'':',dVo_mV'):'time_us,phase,'+(data.sc?'Vfly_V,Ifly_A':'Vsw_V,iL_A')+',Vo_V,dVo_mV'];
@@ -364,13 +391,234 @@ $('#export').onclick=()=>{
  }
  csv.push('','frequency_Hz,gain_dB,phase_deg');
  for(let j=0;j<=data.B;j++)csv.push([data.hz[j],data.db[j],data.deg[j]].join(','));
+ download(csv,`Deane-${kind}-${tf.value}.csv`);
+};
+function download(csv,name){
  const url=URL.createObjectURL(new Blob(['\ufeff',csv.join('\r\n')],{type:'text/csv;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download=`Deane-${kind}-${tf.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 if(location.protocol==='file:'){
  $('#brand').href=$('#return').href='http://127.0.0.1:4176/topics/';
 }
-function fromHash(){const key=location.hash.slice(1);topology(keys.includes(key)?key:'buck')}
+
+const FB=PowerModel.feedback,loopSolve=FB.create(),loopIds=['buck','boost','inv','fly'];
+let order=0,parts=[],edit=false;
+const defaultInfo=['#freqHelp','#limits'].map(k=>$(k).textContent);
+const loopView=$('#loopView'),spanSelect=$('#window');
+const frequency=f=>f>=1e6?compact(f/1e6,4)+' MHz':f>=1000?compact(f/1000,4)+' kHz':compact(f,4)+' Hz';
+const induct=()=>kind==='fly'?'Lm':'L';
+function editPage(comp){
+ edit=!!order&&comp;
+ $('#fields').hidden=edit;
+ $('#feedbackFields').hidden=!edit;
+ all('[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.page===+edit)));
+ if(!order)return;
+ $('#title').textContent=edit?(order===3?'Ⅲ':'Ⅱ')+' 型补偿网络':plans[kind].name;
+ $('#stage').textContent=edit?'电压模式':'平均模型';
+ const host=$('#circuitView');
+ if(!edit){
+  drawCircuit(host,kind);
+  if(kind==='fly'){
+   const t=Array.from(host.querySelectorAll('text')).find(n=>n.textContent==='Np : Ns');
+   if(t)t.textContent='Lm · r   |   Np : Ns';
+  }else{
+   const t=host.querySelector('.el-L text');if(t)t.textContent='L · r';
+  }
+  $('#summary').textContent='工作点 D · '+induct()+' 含等效串联电阻 r，Co 为输出电容';
+  return;
+ }
+ host.innerHTML=`<svg viewBox="0 0 460 214" role="img" aria-label="反相运放补偿网络"><g class="wire">
+  <path d="M24 124H100v-6h34v12h-34v-6M134 124H259M259 103v88l86-44zM345 147H430M259 170H231v17m-11 0h22m-18 5h14m-10 5h6"/>
+  <path d="M196 124V31H287m0-12v24m8-24v24m0-12H393V147M196 79H229v-6h35v12h-35v-6M264 79H324m0-12v24m8-24v24m0-12H393"/>
+  ${order===3?'<path d="M45 124V79H68v-6h34v12H68v-6M102 79H139m0-12v24m8-24v24m0-12H173v45"/><text x="71" y="61">R3</text><text x="130" y="61">C3</text><circle class="node" cx="45" cy="124" r="3"/><circle class="node" cx="173" cy="124" r="3"/>':''}
+  <g class="node"><circle cx="196" cy="124" r="3.5"/><circle cx="196" cy="79" r="3.5"/><circle cx="393" cy="79" r="3.5"/><circle cx="393" cy="147" r="3.5"/></g>
+  <text x="107" y="109">R1</text><text x="235" y="61">R2</text><text x="315" y="61">C1</text><text x="306" y="21">C2</text>
+  <text x="266" y="131">−</text><text x="266" y="174">+</text>
+  <text class="port" x="16" y="151">ΔU − ΔVref</text><text class="port" x="399" y="133">ΔVc</text>
+ </g></svg>`;
+ $('#summary').textContent='ΔVc → PWM → ΔD → 功率级 → ΔU　·　单位负反馈';
+}
+function buildComponents(){
+ const parent=$('#feedbackFields');
+ parent.replaceChildren();
+ FB.ranges.forEach(([label,unit,min,max],j)=>{
+  if(order===2&&(j===4||j===5))return;
+  const el=document.createElement('div');el.className='field';
+  el.innerHTML=`<div><label for="part${j}">${label}</label><div class="entry"><input type="number" id="part${j}" step="any" min="${min}" max="${max}" aria-label="${label} ${unit}"><span>${unit}</span></div></div><input type="range" min="0" max="1000" aria-label="${label} 滑块">`;
+  const [input,bar]=el.querySelectorAll('input');
+  function sync(x,dirty=true){
+   const v=Math.max(min,Math.min(max,x));parts[j]=+v.toPrecision(5);
+   input.value=parts[j];
+   bar.value=1000*(j===6?(v-min)/(max-min):Math.log(v/min)/Math.log(max/min));
+   bar.style.setProperty('--pct',+bar.value/10+'%');
+   bar.setAttribute('aria-valuetext',parts[j]+' '+unit);
+   if(dirty){changed=true;schedule(true)}
+  }
+  sync(parts[j],false);
+  bar.oninput=()=>sync(j===6?min+bar.value/100:min*(max/min)**(bar.value/1000));
+  input.onchange=()=>sync(Number.isFinite(input.valueAsNumber)?input.valueAsNumber:parts[j]);
+  input.onkeydown=e=>{if(e.key==='Enter')input.blur()};
+  parent.append(el);
+ });
+}
+function initLoop(){
+ document.body.classList.toggle('feedback',!!order);
+ $('#loopBar').hidden=!loopIds.includes(kind);
+ all('[data-loop]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.loop===order)));
+ $('#waveTitle').textContent=order?'阶跃响应':'时域波形';
+ $('#loopNote').textContent='切换闭环，查看参考阶跃、补偿网络和零极点';
+ $('#loopNote').classList.remove('warn');
+ $('#freqHelp').textContent=order?'901 个对数频点。环路增益 T、功率级 Gd、补偿器 Gc 和闭环 H 分别标记各自的零极点。图上 ○ 为零点，× 为极点，按根的模值标记。':defaultInfo[0];
+ $('#limits').textContent=order?'连续导通小信号模型。阶跃加在目标输出幅值上，观察平均电流、电压与占空比。若占空比越界或响应发散，曲线将截断。不模拟真实限幅、断续导通和开关纹波。':defaultInfo[1];
+ if(order){
+  cycles=1;pos=320;fpos=520;
+  parts=FB.preset(kind,params,order);buildComponents();
+  $('#explain').textContent='负反馈，PWM 斜坡幅值 1 V。工作点由 Vin、D 与负载确定。补偿器元件值在调节功率级时保持不变，可手动重配。';
+  $('#basis').textContent='闭环小信号';
+ }
+ editPage(!!order);
+}
+function updateHash(){
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+kind+(order?'/'+order:''));
+}
+all('[data-loop]').forEach(b=>b.onclick=()=>{
+ const next=+b.dataset.loop;
+ if(next===order)return;
+ const old=params.slice(),dirty=changed;
+ order=next;loopView.value='loop';spanSelect.value='0';
+ topology(kind,old);changed=dirty;updateHash();
+});
+all('[data-page]').forEach(b=>b.onclick=()=>editPage(+b.dataset.page===1));
+$('#retune').onclick=()=>{
+ const step=parts[6];parts=FB.preset(kind,params,order);parts[6]=step;
+ buildComponents();editPage(true);changed=true;schedule(true);
+};
+loopView.onchange=spanSelect.onchange=()=>schedule(true);
+all('.formulaJump').forEach(b=>b.onclick=()=>{
+ if($('.expanded'))$('.expanded .zoom').click();
+ $('#analysis').scrollIntoView({block:'start'});
+});
+$('#toPlots').onclick=()=>$('.plots').scrollIntoView({block:'center'});
+$('#marks').onclick=e=>{
+ const button=e.target.closest('button');
+ if(!button||button.disabled)return;
+ fpos=+button.dataset.index;schedule(false,'freq');
+ $('#freq').focus({preventScroll:true});$('#bodePlot').scrollIntoView({block:'center'});
+};
+
+const frac=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+function equations(o){
+ const g=o.g,c=o.c,L=induct(),fly=kind==='fly',up=kind==='boost',buck=kind==='buck',third=order===3;
+ 
+ const s1=third?' (1 + s/ωz2)':'',s2=third?' (1 + s/ωp2)':'';
+ const eq=t=>`<div class="eq">${t}</div>`,panel=(key,name,t)=>`<section class="${o.view===key?'selected':''}"><h3>${name}</h3>${t}</section>`;
+ const b=fly?'1/n':buck?'0':'1',q=fly?'(1 − D)/n':buck?'1':'1 − D';
+ const nr=buck?'Vin':`qE − bI (${L}s + r)`;
+ const info=panel('plant','01　功率级 · 占空比至输出幅值',
+  eq('Gd(s) = '+frac(nr,`(${L}s + r)(Co s + 1/R) + q²`))+
+  `<p>${fly?'n = Ns/Np，Lm 为原边励磁电感。':''}a = ${up?'1':'D'}，q = ${q}，b = ${b}，E = ${up?'U':buck?'Vin':'Vin + bU'}。</p>`+
+  eq(`I = ${frac('a Vin', 'r + Rq²')}　 U = RqI`)+
+  `<p>I = ${compact(g.I)} A，U = ${compact(g.U)} V，${kind==='inv'?'Vo = −U，按输出幅值反馈。':'Vo = U。'}Co 对应输出电容，r 为串联损耗。</p>`+
+  eq(`A = ${L}Co，B = ${L}/R + rCo，F = q² + r/R`)+
+  eq('sₚ = '+frac('−B ± √(B² − 4AF)','2A')+(buck?'':`　s<sub>z</sub> = ${frac('qE − bIr','bI '+L)}`))+
+  `<p>${buck?'理想 Buck 无有限零点。':'s<sub>z</sub> 为正时是右半平面零点，会增加相位滞后。'} LC 固有频率 ${frequency(g.f0)}。</p>`);
+ const network=panel('comp','02　'+(third?'Ⅲ':'Ⅱ')+' 型补偿器 · 运放 RC 网络',
+  eq('Gc(s) = '+frac('K (1 + s/ωz1)'+s1,'s (1 + s/ωp1)'+s2))+
+  eq('K = '+frac('1','R1 (C1 + C2)')+` = ${compact(c.K,5)} s⁻¹`)+
+  eq('ωz1 = '+frac('1','R2 C1')+'　ωp1 = '+frac('C1 + C2','R2 C1 C2'))+
+  (third?eq('ωz2 = '+frac('1','(R1 + R3) C3')+'　ωp2 = '+frac('1','R3 C3')):'')+
+  `<p>积分极点 s = 0。其余零点 s = −ωz，极点 s = −ωp。${third?'R3 和 C3 串联后与 R1 并联。':''}电路输入 ΔU − ΔVref 经反相放大，ΔVc = Gc (ΔVref − ΔU)。</p>`);
+ const loop=panel('loop','03　环路增益 · 负反馈',eq('T(s) = Gc(s) Gd(s) / Vm')+`<p>Vm = 1 V，ΔD = ΔVc / Vm。交越频率 fc 满足 |T(j2πfc)| = 1，PM = 180° + ∠T(j2πfc)。${o.crossings>1?'本次有 '+o.crossings+' 次穿越。':''}</p>`);
+ const servo=panel('servo','04　闭环跟踪 · 参考到输出幅值',eq('H(s) = '+frac('ΔU','ΔVref')+' = '+frac('T(s)','1 + T(s)'))+`<p>若 T = N / P，则闭环极点满足 P(s) + N(s) = 0。最右极点实部 ${compact(o.alpha,5)} s⁻¹。阶跃后目标 Vo = ${compact(o.out*(1+parts[6]/100),6)} V。</p>`);
+ $('#formula').innerHTML=info+network+loop+servo;
+ $('#marks').innerHTML=o.points.map(m=>{
+  const unavailable=m.f<o.fmin||m.f>o.fmax;
+  const freq=m.f?frequency(m.f):'原点';
+  return `<button class="${m.pole?'pole':'zero'}" data-index="${m.index??0}" ${unavailable?'disabled':''}>
+   ${m.pole?'×':'○'} ${m.src}${m.pole?'极点':'零点'} ${m.pair?'×2 ':''}${m.rhp?'右半平面 ':''}${freq}${unavailable&&m.f?' · 图外':''}
+   <small>s = ${compact(m.re,4)}${m.pair?' ± j'+compact(m.im,4):''} s⁻¹</small></button>`;
+ }).join('');
+}
+function feedbackMetrics(o){
+ all('.metrics span').forEach((el,j)=>el.textContent=['工作点 Vo','交越频率 fc','相位裕度 PM','闭环极点判据'][j]);
+ $('#meanV').innerHTML=qty(o.out,'V');
+ $('#meanI').textContent=o.fc?frequency(o.fc):'未交越';
+ $('#ripV').textContent=o.fc?fmt(o.pm,1)+'°':'—';
+ $('#ripI').textContent=o.stable?'稳定':o.alpha===0?'临界':'不稳定';
+ $('#ripI').style.color=o.stable?'var(--cyan)':'#ff907b';
+ $('#loopNote').classList.toggle('warn',!!o.warning);
+ $('#loopNote').textContent=o.warning||`参考阶跃 ${parts[6]>0?'+':''}${parts[6]}%　·　目标 ${compact(o.out*(1+parts[6]/100),5)} V`;
+ $('#mode').textContent='CCM 平均模型 · '+(order===2?'Ⅱ':'Ⅲ')+' 型补偿 · 参考电压阶跃';
+ equations(o);
+}
+function drawMarks(ctx,xFor,yFor,phase,lo,hi){
+ ctx.save();ctx.lineWidth=2;
+ for(const m of data.points){
+  if(m.f<data.fmin||m.f>data.fmax)continue;
+  const y=phase?m.phase:m.mag;
+  if(y<lo||y>hi)continue;
+  const x=xFor(m.f),v=yFor(y);
+  ctx.strokeStyle=m.pole?'#ffc174':'#4ef7ce';
+  ctx.fillStyle='#09182c';
+  ctx.beginPath();
+  if(m.pole){
+   for(const shift of m.pair?[-4.5,4.5]:[0]){
+    ctx.moveTo(x+shift-3.6,v-3.6);ctx.lineTo(x+shift+3.6,v+3.6);
+    ctx.moveTo(x+shift-3.6,v+3.6);ctx.lineTo(x+shift+3.6,v-3.6);
+   }
+  }else{
+   ctx.arc(x,v,5,0,tauUI);ctx.fill();
+  }
+  ctx.stroke();
+ }
+ ctx.restore();
+}
+const tauUI=2*Math.PI;
+
+function rootLabel(m,o){
+ if(m.src==='补偿器'){
+  if(!m.f)return 's = 0';
+  const a=m.pole?o.c.p:o.c.z;
+  const first=a.length===1||Math.abs(m.f*tauUI-a[0])<=Math.abs(m.f*tauUI-a[1]);
+  return m.pole?(first?'ωp1 = (C1 + C2) / (R2 C1 C2)':'ωp2 = 1 / (R3 C3)'):
+   (first?'ωz1 = 1 / (R2 C1)':'ωz2 = 1 / ((R1 + R3) C3)');
+ }
+ if(m.src==='闭环')return 'P(s) + N(s) = 0';
+ return m.pole?'A s² + B s + F = 0':`s_z = (qE − bIr) / (bI ${induct()})`;
+}
+function labelMark(o,xFor,w,h){
+ const tag=$('#markerTip');
+ tag.hidden=true;
+ if(!o.closed)return;
+ const x=xFor(o.hz[fpos]);
+ let near=null,dist=3.5;
+ for(const m of o.points){
+  if(m.f<o.fmin||m.f>o.fmax)continue;
+  const d=Math.abs(x-xFor(m.f));
+  if(d<dist){near=m;dist=d}
+ }
+ if(!near)return;
+ const m=near;
+ tag.innerHTML=`<b class="${m.pole?'pole':'zero'}">${m.pole?'×':'○'} ${m.src}${m.pole?'极点':'零点'}${m.rhp?' · 右半平面':''} ${frequency(m.f)}</b><br>${rootLabel(m,o)}`;
+ tag.hidden=false;tag.style.left=x>w/2?'7px':'auto';tag.style.right=x>w/2?'auto':'7px';
+ tag.style.top=Math.max(28,(h-25)*.5-66)+'px';
+}
+
+function feedbackCSV(){
+ const cfg=['Vin_V','fs_kHz','D_pct',induct()+'_uH','Co_uF','R_ohm','r_mohm'];
+ if(kind==='fly')cfg.push('Ns_Np');
+ const enabled=order===2?[0,1,2,3,6]:[0,1,2,3,4,5,6];
+ const lines=[['topology','order','response',...cfg,...enabled.map(j=>['R1_kohm','R2_kohm','C1_nF','C2_nF','R3_kohm','C3_nF','step_pct'][j])].join(','),
+  [kind,order,data.view,...params,...enabled.map(j=>parts[j])].join(','),'','time_us,D_pct,I_A,Vo_V'];
+ for(let j=0;j<data.time.length;j++)lines.push([data.time[j],data.aux[j],data.i[j],data.v[j]].join(','));
+ lines.push('','frequency_Hz,gain_dB,phase_deg');
+ for(let j=0;j<=data.B;j++)lines.push([data.hz[j],data.db[j],data.deg[j]].join(','));
+ lines.push('','type,source,frequency_Hz,real_rad_s,imag_rad_s');
+ for(const m of data.points)for(const y of m.pair?[m.im,-m.im]:[0])lines.push([m.pole?'pole':'zero',m.src,m.f,m.re,y].join(','));
+ download(lines,`Deane-${kind}-type${order}-${data.view}.csv`);
+}
+
+function fromHash(){const [key,mode]=location.hash.slice(1).split('/');order=loopIds.includes(key)&&['2','3'].includes(mode)?+mode:0;topology(keys.includes(key)?key:'buck')}
 window.addEventListener('hashchange',fromHash);
 fromHash();
 
