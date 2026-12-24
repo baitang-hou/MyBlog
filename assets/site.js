@@ -1,6 +1,21 @@
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
+  // Keep the native disclosure usable even when scripts are unavailable.
+  function closeWorkMenu(e) {
+    const menu = document.querySelector('.work-menu[open]');
+    if (!menu) return;
+    if (e.type === 'keydown') {
+      if (e.key !== 'Escape') return;
+      menu.querySelector('summary').focus();
+    } else if (menu.contains(e.target) && (e.type !== 'click' || !e.target.closest('.work-links a'))) return;
+    menu.open = false;
+  }
+  for (const event of ['click', 'focusin', 'keydown']) document.addEventListener(event, closeWorkMenu);
+  window.addEventListener('pagehide', () => {
+    const menu = document.querySelector('.work-menu');
+    if (menu) menu.open = false;
+  });
   // A deep link is also a site entry. Keep later trips home as short as any other navigation.
   if (document.body.classList.contains('inner-page')) {
     try { sessionStorage.setItem('deane-intro-v1', '1'); } catch (_) {}
