@@ -100,15 +100,24 @@
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   ::view-transition-old(root){display:none}
 }
-/* Keep the five navigation links on a single line. */
-@media(max-width:1220px){.site-header{display:flex}.header-note{display:none}}
-@media(max-width:960px){.site-header nav>a>span{display:none}}
-@media(max-width:480px){
-  .site-header{padding-inline:3%;gap:4px}
-  .site-header nav>a{font-size:clamp(13px,3.65vw,15px);padding-inline:clamp(4px,1.45vw,7px)}
+/* Main navigation, including the direct Power Lab link. */
+.site-header nav .lab-link svg{color:#176998;flex:none}
+.home-page .site-header nav .lab-link svg{color:#84e3ff}
+.site-header .header-note{white-space:nowrap}
+@media(min-width:1391px) and (max-width:1599px){.site-header nav>a{padding-inline:1.12vw}}
+@media(max-width:1390px){.site-header{display:flex}.header-note{display:none}}
+@media(max-width:1050px){.site-header nav>a>span{display:none}}
+@media(max-width:710px){
+  .site-header{padding-inline:4%;gap:8px}
+  .site-header nav{padding:3px;gap:0}
+  .site-header nav>a{padding:10px 1.35vw;font-size:15px;gap:4px}
+  .site-header .wordmark{font-size:25px}
+  .site-header nav .lab-link svg{width:15px}
 }
-@media(max-width:355px){
-  .site-header{padding-inline:2%}
-  .site-header nav>a{padding-inline:4px}
-  .site-header .wordmark{font-size:19px}
+@media(max-width:540px){
+  .site-header{height:114px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:9px 0;padding:14px 3% 10px}
+  .site-header .wordmark{justify-self:start;margin-left:7px}
+  .site-header .header-note{display:block;grid-area:1/2;justify-self:end;margin-right:7px;font-size:12px;letter-spacing:0}
+  .site-header nav{grid-column:1/-1;justify-content:space-between}
+  .site-header nav>a{padding-inline:clamp(3px,calc(5vw - 12px),13px);font-size:clamp(13px,3.8vw,15px);min-height:40px}
 }
