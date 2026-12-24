@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08162a">
+<meta name="robots" content="noindex,nofollow">
+<title>仿真实验室 · Deane</title>
+<link rel="icon" href="data:,">
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="./lab.css">
+<script defer src="./model.js"></script>
+<script defer src="./library.js"></script>
+<script defer src="./schematic.js"></script>
+<script defer src="./lab.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.5c-1.2.6-1.4 1.2-1.4 2.2M12 17h.01"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 0 5"/></symbol>
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h9m4 0h5M3 17h4m4 0h10M16 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+ <symbol id="scope" viewBox="0 0 24 24"><path d="M1 12h4l4-9 5 18 4-9h5"/></symbol>
+ <symbol id="bode" viewBox="0 0 24 24"><path d="M3 3v18h18M6 8h5c4 0 5 8 10 8"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+ <symbol id="circuit" viewBox="0 0 24 24"><path d="M3 5h7l4 7h7M3 19h7l4-7"/><circle cx="3" cy="5" r="1.5"/><circle cx="3" cy="19" r="1.5"/><circle cx="21" cy="12" r="1.5"/></symbol>
+</svg>
+<header><div class="wrap bar">
+ <div class="brand"><a id="brand" href="/topics/" aria-label="返回专题">Deane<sup>®</sup></a><h1>仿真实验室</h1></div>
+ <div class="topbuttons">
+  <a id="return" href="/topics/"><svg><use href="#back"/></svg>专题</a>
+  <button id="help"><svg><use href="#question"/></svg>模型说明</button>
+  <button id="export"><svg><use href="#save"/></svg>导出 CSV</button>
+ </div>
+</div></header>
+<main class="wrap">
+ <div class="categories" aria-label="拓扑分类"></div>
+ <div class="tools">
+  <nav aria-label="选择拓扑"></nav>
+  <label class="preset">参数预设 <select id="preset"></select></label>
+ </div>
+ <div class="workspace">
+  <section class="panel controls">
+   <div class="headline"><h2><svg><use href="#tune"/></svg>电路参数</h2><button id="resetBtn" title="恢复当前预设"><svg><use href="#reset"/></svg>重置</button></div>
+   <div id="fields"></div>
+   <div class="status"><i></i><span id="state" role="status">稳态计算</span><span>本机计算</span></div>
+  </section>
+  <div class="results">
+   <section class="panel overview">
+    <div class="schema">
+     <div class="headline"><h2><svg><use href="#circuit"/></svg><span id="title"></span></h2><span id="stage"></span></div>
+     <div id="circuitView"></div><div id="summary"></div>
+    </div>
+    <div class="metrics">
+     <div><span>平均输出电压</span><strong id="meanV"></strong></div>
+     <div><span>平均负载电流</span><strong id="meanI"></strong></div>
+     <div><span>输出纹波 · 峰峰值</span><strong id="ripV"></strong></div>
+     <div><span id="ripName">电感纹波 · 峰峰值</span><strong id="ripI"></strong></div>
+    </div>
+   </section>
+   <div class="plots">
+    <section class="panel plot" id="timePlot">
+     <div class="headline"><h2><svg><use href="#scope"/></svg>时域波形</h2><div class="opts">
+      <select aria-label="显示周期数" id="periods"><option value="1">1 周期</option><option selected value="3">3 周期</option><option value="5">5 周期</option></select>
+      <button class="zoom" aria-label="展开时域波形"><svg><use href="#full"/></svg></button></div>
+     </div>
+     <div class="graph"><canvas id="time" tabindex="0" aria-label="时域波形，鼠标移入或使用左右方向键逐点查看"></canvas></div>
+     <div class="ruler"><button aria-label="上一时间点">‹</button><output id="timeValue"></output><button aria-label="下一时间点">›</button><span id="point"></span></div>
+    </section>
+    <section class="panel plot" id="bodePlot">
+     <div class="headline"><h2><svg><use href="#bode"/></svg>Bode 图</h2><div class="opts">
+      <select aria-label="小信号传递函数" id="response"><option value="line">输入 → 输出</option><option value="duty">占空比 → 输出</option></select>
+      <button class="zoom" aria-label="展开 Bode 图"><svg><use href="#full"/></svg></button></div>
+     </div>
+     <div class="graph"><canvas id="freq" tabindex="0" aria-label="Bode 幅频和相频图，左右方向键逐频点查看"></canvas></div>
+     <div class="ruler"><button aria-label="上一频点">‹</button><output id="freqValue"></output><button aria-label="下一频点">›</button><span>对数频率</span></div>
+    </section>
+   </div>
+  </div>
+ </div>
+ <footer><span><b id="basis">稳态开环模型</b>　·　<em id="mode"></em></span><span>移入读数，单击固定或释放游标，按 ← → 逐点测量</span></footer>
+</main>
+<dialog id="guide">
+ <div class="headline"><h2>模型与读图说明</h2><button id="dismiss" aria-label="关闭">×</button></div>
+ <h3 id="modelName"></h3>
+ <p id="description"></p>
+ <h3>读图与导出</h3><p>移动游标或轻触曲线读数，左右键逐点查看，Shift 加方向键跳 10 点。开关边沿可在同一时刻保留不同侧的采样值。重置恢复当前预设，导出包含时域采样、频点和模型参数。</p>
+ <h3>频率响应</h3><p id="explain"></p>
+ <p>601 个对数频点，幅值以电压比 1 V/V 为 0 dB，占空比响应按每单位占空比 1 V 为 0 dB。相位连续展开。图中没有反馈控制器，不能直接读取闭环稳定裕度。</p>
+ <h3>适用范围</h3><p>仅用于教学和比较，未模拟热极限、死区、漏感尖峰或寄生振铃。强制连续导通模型允许反向电流。除保护类的独立事件外，显示周期稳态。所有数值均为理想化模型计算结果，不作为实物设计额定值。</p>
+</dialog>
+</body></html>
