@@ -100,3 +100,15 @@
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   ::view-transition-old(root){display:none}
 }
+/* Keep the five navigation links on a single line. */
+@media(max-width:1220px){.site-header{display:flex}.header-note{display:none}}
+@media(max-width:960px){.site-header nav>a>span{display:none}}
+@media(max-width:480px){
+  .site-header{padding-inline:3%;gap:4px}
+  .site-header nav>a{font-size:clamp(13px,3.65vw,15px);padding-inline:clamp(4px,1.45vw,7px)}
+}
+@media(max-width:355px){
+  .site-header{padding-inline:2%}
+  .site-header nav>a{padding-inline:4px}
+  .site-header .wordmark{font-size:19px}
+}

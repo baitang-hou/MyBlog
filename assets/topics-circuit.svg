@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 620" fill="none">
+<defs>
+ <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#bdeeff" stroke-opacity=".14" stroke-width=".8"/><circle r="1.2" fill="#a5d9fb" opacity=".5"/></pattern>
+ <radialGradient id="light"><stop stop-color="#fff"/><stop offset=".17" stop-color="#80efff"/><stop offset="1" stop-color="#06b5fc" stop-opacity="0"/></radialGradient>
+ <g id="led"><circle r="15" fill="url(#light)"/><circle r="2.4" fill="#efffff"/></g>
+ <g id="bus" stroke="#7bdfff" stroke-width="1.1" opacity=".52">
+  <path d="M20 350H185L260 275H357L421 211H582M120 366H190L267 289H363L427 225H602M243 376L315 304H391L454 241H612M176 478L352 302M4 219H212L254 261H310L378 193H617M258 146H346L380 180H564M0 206H213L255 248H302L360 190M383 445H470L523 392H602M141 499H229L317 411H452L508 355H580M290 498L362 426H459L513 372H583M327 516H461L532 445H606"/>
+  <path d="M396 158L448 106H540M431 151L459 123H556M470 154L486 138H588M451 497H599M390 550H560L605 505" stroke-width="2.6"/>
+  <g fill="#68d9ff"><circle cx="263" cy="146" r="3"/><circle cx="383" cy="445" r="3"/><circle cx="396" cy="158" r="3"/><circle cx="243" cy="376" r="3"/><circle cx="290" cy="498" r="3"/><circle cx="470" cy="154" r="3"/></g>
+ </g>
+</defs>
+<rect width="1100" height="620" fill="url(#grid)"/>
+<use xlink:href="#bus"/><use xlink:href="#bus" transform="translate(1220 626) rotate(180)"/>
+<g stroke="#84e7ff" stroke-width="1" opacity=".55">
+ <ellipse cx="606" cy="498" rx="214" ry="60"/><ellipse cx="606" cy="498" rx="229" ry="68" stroke-dasharray="3 8"/>
+ <path d="M440 190v295M766 194v302M606 66V554" stroke-dasharray="4 8"/>
+ <circle cx="604" cy="310" r="257" opacity=".56"/><circle cx="604" cy="310" r="262" stroke-dasharray="1 11" stroke-width="4"/>
+</g>
+<use xlink:href="#led" x="396" y="158"/><use xlink:href="#led" x="383" y="445"/><use xlink:href="#led" x="260" y="275"/><use xlink:href="#led" x="824" y="468"/><use xlink:href="#led" x="837" y="181"/><use xlink:href="#led" x="960" y="351"/><use xlink:href="#led" x="480" y="449"/>
+</svg>
