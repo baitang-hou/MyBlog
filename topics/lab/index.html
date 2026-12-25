@@ -8,12 +8,12 @@
 <title>仿真实验室 · Deane</title>
 <link rel="icon" href="data:,">
 <style>@view-transition{navigation:auto}</style>
-<link rel="stylesheet" href="./lab.css?v=loop1">
+<link rel="stylesheet" href="./lab.css?v=system1">
 <script defer src="./model.js"></script>
 <script defer src="./library.js?v=loop1"></script>
 <script defer src="./feedback.js?v=loop1"></script>
-<script defer src="./schematic.js?v=loop1"></script>
-<script defer src="./lab.js?v=loop1"></script>
+<script defer src="./schematic.js?v=system1"></script>
+<script defer src="./lab.js?v=system1"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -41,6 +41,12 @@
   <nav aria-label="选择拓扑"></nav>
   <label class="preset">参数预设 <select id="preset"></select></label>
  </div>
+ <div id="levelBar" hidden>
+  <div class="switcher" aria-label="仿真层级"><button id="basicLevel" aria-pressed="true">基础</button><button id="proLevel" aria-pressed="false">进阶 · 控制系统</button></div>
+  <span id="levelHint">切换进阶，查看系统框图、斜坡补偿与边带扫频</span>
+ </div>
+ <section id="advanced" hidden></section>
+ <div id="benchmark" hidden><h2>基础模型对照</h2><span>功率参数与补偿元件同步至进阶模型。下方闭环波形、零极点和裕度采用连续电压模式平均模型。</span><button id="backAdvanced">返回系统 ↑</button></div>
  <section id="loopBar" hidden>
   <div class="switcher" aria-label="控制方式"><button data-loop="0">开环</button><button data-loop="2">Ⅱ 型闭环</button><button data-loop="3">Ⅲ 型闭环</button></div>
   <span id="loopNote"></span>
@@ -79,8 +85,8 @@
      <div class="ruler"><button aria-label="上一时间点">‹</button><output id="timeValue"></output><button aria-label="下一时间点">›</button><span id="point"></span></div>
     </section>
     <section class="panel plot" id="bodePlot">
-     <div class="headline"><h2><svg><use href="#bode"/></svg>Bode 图</h2><div class="opts">
-      <select id="loopView" class="closedOnly" aria-label="闭环分析传递函数"><option value="loop">环路增益 T</option><option value="servo">闭环跟踪 H</option><option value="plant">功率级 Gd</option><option value="comp">补偿器 Gc</option></select>
+     <div class="headline"><h2><svg><use href="#bode"/></svg>Bode 图 <span id="responseSymbol" class="closedOnly"></span></h2><div class="opts">
+      <select id="loopView" class="closedOnly" aria-label="闭环分析传递函数"><option value="loop">环路增益</option><option value="servo">闭环跟踪</option><option value="plant">功率级</option><option value="comp">补偿器</option></select>
       <select aria-label="小信号传递函数" id="response"><option value="line">输入 → 输出</option><option value="duty">占空比 → 输出</option></select>
       <button class="zoom" aria-label="展开 Bode 图"><svg><use href="#full"/></svg></button></div>
      </div>

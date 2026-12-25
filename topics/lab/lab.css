@@ -261,10 +261,25 @@ body:has(#detail[open]){overflow:hidden}
 #formula{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 #formula section{padding:15px 18px;background:#09192b99;border:1px solid #29415d;border-radius:13px;min-width:0}
 #formula h3{color:#a6d5ff;font-size:14px;margin:0 0 8px}
-#formula sub{font-size:.78em}
-#formula .eq{font:17px/1.75 Cambria,Georgia,serif;margin:7px 0;color:#e0ebfc;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+/* Scientific notation: italic quantities, smaller upright indices. */
+:root{--math:"Times New Roman",Cambria,"Liberation Serif",serif}
+var{font-family:var(--math);font-style:italic;font-size:1.1em;white-space:nowrap;letter-spacing:normal}
+var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;vertical-align:baseline;top:.26em;margin-left:.04em}
+#formula .eq var{font-size:1.06em}
+#formula .eq var+var{margin-left:.09em}
+#formula .eq .frac>span{padding:.08em .18em}
+#circuitView .symbol{font-family:var(--math);font-size:19px;font-style:italic}
+#circuitView .index{font-family:var(--math);font-size:13.5px;font-style:normal;baseline-shift:-4px}
+#responseSymbol{font:normal 16px var(--math);white-space:nowrap;color:#a8d7ff}
+#responseSymbol var{font-size:1.06em}
+#feedbackFields label var{font-size:17px}
+.field label i{font-style:normal}
+#markerTip var,#marks small var,#readings var{font-size:1.22em}
+#markerTip{line-height:1.65}
+@media(max-width:430px){#responseSymbol{font-size:14px}.feedback #bodePlot .opts{gap:3px}}
+#formula .eq{display:flex;align-items:center;flex-wrap:wrap;gap:.28em 1em;font:17px/1.75 Cambria,Georgia,serif;margin:7px 0;color:#e0ebfc;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;line-height:1.5}
-.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
+.frac>span:first-child{border-bottom:1px solid currentColor}
 #analysis p{font-size:13px;line-height:1.75;color:#afc4da;margin:7px 0}
 #analysis a{display:inline;color:#8acaff}
 #analysis .selected{border-color:#478fda}
@@ -301,3 +316,74 @@ body:has(#detail[open]){overflow:hidden}
  .feedback #loopBar{margin-bottom:10px}
  .feedback .plot{min-height:350px}.feedback .graph{min-height:255px}
 }
+/* Control system and sampled frequency response */
+#levelBar,#benchmark,#strategies,#sweepKey{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 13px}
+#levelHint,#benchmark span,#principle,#proInfo,#proMath p{color:#a8bed8;font-size:13px;line-height:1.8}
+#levelBar .switcher button[aria-pressed=true]{background:#2467bb}
+#benchmark{margin:25px 0 13px;border-top:1px solid #2a425e;padding-top:20px}
+#benchmark button{margin-left:auto}
+#strategies{gap:6px}
+#strategies button{padding:7px 15px;border-radius:20px;color:#bbcee6;border:1px solid #2a425e;font-size:14px}
+#strategies button[aria-pressed=true]{background:#103c48;color:#81f7df;border-color:#348c8b}
+.proGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,23vw,342px);gap:14px;margin-bottom:14px}
+#advanced .panel{padding:16px 19px}
+#advanced .headline button,#benchmark button,#scan{color:#91cdff;font-size:13px}
+#systemScroll{overflow:auto;margin:13px 0 8px;background-color:#09182c;background-image:radial-gradient(#23395588 .9px,transparent 1px);background-size:17px 17px;border-radius:12px;padding:6px}
+#systemMap{display:block;width:100%;min-width:790px;max-height:320px}
+#systemMap path[stroke]{fill:none;stroke-width:2}
+#systemMap text{font:700 18px "Microsoft YaHei",sans-serif;fill:#edf5ff;text-anchor:middle;white-space:pre}
+#systemMap .minor,#systemMap .aqua{font-size:16px;fill:#b7d4f3;font-weight:500}
+#systemMap .aqua{fill:var(--cyan)}
+#systemMap .symbol{font-family:var(--math);font-size:19px;font-style:italic}
+#systemMap .index{font-family:var(--math);font-size:13px;font-style:normal;baseline-shift:-4px}
+.proTune .headline+.headline{margin:12px 0 7px}
+#advKnobs .field{gap:3px;min-height:60px}
+#advKnobs .field>div,#proValues>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#advKnobs label var{font-size:16px;color:#abd4ff}
+#advKnobs .entry input{width:49px}
+#sweepAlert:not(:empty){padding:11px 15px;margin-bottom:14px;border:1px solid #885d32;color:#ffca84;border-radius:10px;background:#2b2521}
+#sweepKey{font-size:12px;margin:10px 0;gap:12px;color:var(--blue)}
+#sweepKey b:before{content:'';display:inline-block;width:13px;height:3px;margin:0 5px 3px 0;border-radius:4px;background:currentColor}
+#sweepKey b:nth-child(2){color:var(--gold)}
+#sweepKey b:nth-child(3){color:var(--cyan)}
+#sweepKey b:last-child{color:var(--violet)}
+#sweepChart{background:#0a192e;border-radius:10px;cursor:crosshair;touch-action:pan-y}
+#sweepChart svg{display:block;width:100%;fill:none}
+#sweepChart text{font:12px var(--mono);fill:#a9c3df}
+#harmonics .ruler{display:flex;gap:8px}
+#freqRange{flex:1;min-width:30px}
+#harmonics #scan{width:74px;font-size:13px}
+#proFreq{display:block;font:600 23px var(--mono);margin:18px 0 10px;color:var(--blue)}
+#proValues>div{border-bottom:1px solid var(--edge);color:#c7d9ed;min-height:42px;font-size:13px}
+#proValues strong{font:600 15px var(--mono)}
+#proInfo,#proMath p{margin:12px 0 0}
+#derivation summary{cursor:pointer;font-weight:700;font-size:16px}
+#proMath{margin-top:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,388px),1fr));gap:12px}
+#proMath section{background:#0a192e;border:1px solid #29415d;border-radius:12px;min-width:0;padding:15px}
+#proMath h3{color:#a6d5ff;font-size:14px;margin-bottom:8px}
+#proMath section>div{font:17px/1.9 var(--math);color:#ebf4ff}
+#proMath var{margin-right:.04em}
+@media(max-width:1120px){
+ .proGrid{grid-template-columns:1fr}
+ #advKnobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px}
+ #proValues{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+}
+@media(max-width:740px){
+ #levelBar,#benchmark{gap:6px}#strategies{display:grid;grid-template-columns:repeat(3,1fr)}
+ #strategies button{padding:8px 2px;font-size:12px}
+ #advanced .panel{padding:12px}
+ #advanced h2{font-size:14px}
+ #advanced .headline{flex-wrap:wrap;gap:5px}
+ #systemScroll:after{content:'左右滑动查看完整信号路径';position:sticky;left:4px;font-size:11px;color:var(--muted)}
+ #advKnobs,#proValues{grid-template-columns:1fr}
+ #sweepKey{gap:7px;font-size:11px}
+ #proMath section{padding:11px}
+ #proMath section>div{font-size:16px}
+ #levelHint{font-size:12px}
+}
+#signalRow{display:flex;align-items:center;gap:18px}
+#edgePreview{flex:0 0 23%;min-width:150px;border-radius:9px;background:#08192e;padding:5px}
+#edgePreview svg{display:block;width:100%}
+#edgePreview:empty{display:none}
+#principle>div{margin-top:4px}
+@media(max-width:740px){#signalRow{display:block}#edgePreview{width:220px;max-width:100%;margin:12px auto}}

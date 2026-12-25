@@ -1,4 +1,59 @@
 'use strict';
+// Keep the electrical notation identical in HTML, SVG and canvas labels.
+// IDs, numeric data, exports and accessible text remain plain strings.
+window.labSymbols=(()=>{
+
+ const units=new Set(['LC','RC','RL','RLC','PWM','FHA','CCM','DCM','ESR','ZVS','Hz','kHz','MHz','mV','mA','ms','µs','dB']);
+ const products={zI:['z','I'],Ls:['L','s'],Lms:['Lm','s'],qE:['q','E'],bI:['b','I'],bIr:['b','I','r'],bU:['b','U'],
+  Rq:['R','q'],RqI:['R','q','I'],LCo:['L','Co'],LmCo:['Lm','Co'],rCo:['r','Co'],AF:['A','F']};
+ const single=/^[ABCDEHIKLNPRSTUFWXYabfkmnqrstxzαβφωθλΦΓ]$/;
+ const indexed=/^(?:Ma|M[12]|Ki|T(?:on|s)|R[si]|G[ks]|H(?:0|hold|k)|V(?:lo|hi)|Iavg|[RCLQSDV][0-9]+|[RCL][ABC]|Q[HL]|[RS]f|Dr|V(?:in|o|ref|c|m|sw|f|cx|p|s|ab|an|ds|bus|gs)|I(?:trip|lim|f|d)|i(?:L\d*|m|r|k)|C[oxrsf]|L[rmk]|N[psr]|G[cd]|f[sc0-9]|t[dr]|ω[zp]\d*|s_[zp]|φ\d+)$/;
+ function split(word){
+  if(units.has(word))return null;
+  const plain=word.replace(/[₀₁₂₃]/g,c=>String(c.charCodeAt(0)-0x2080));
+  if(plain==='PM')return ['PM',''];
+  if(single.test(plain))return [plain,''];
+  return indexed.test(plain)?[plain[0],plain.slice(1).replace('_','')]:null;
+ }
+ function scan(source,write){
+  return source.replace(/[A-Za-zωαβφθλΦΓ][A-Za-zωαβφθλΦΓ0-9_₀₁₂₃]*/g,(word,at)=>{
+   // A after a number is the ampere, s⁻¹ is a unit. A in 4AF is a coefficient.
+   if(source[at-1]==='µ'||source[at-1]==='μ'||word==='m'&&source[at+1]==='Ω')return word;
+   if(word==='s'&&source[at+1]==='⁻'||word==='A'&&/(?:\d\s+|\()$/.test(source.slice(0,at)))return word;
+   const group=Object.hasOwn(products,word)?products[word]:[word];
+   return group.map(w=>{const v=split(w);return v?write(v[0],v[1]):w}).join('');
+  });
+ }
+ const encode=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const html=t=>scan(encode(t),(base,sub)=>'<var>'+base+(sub?'<sub>'+sub+'</sub>':'')+'</var>');
+ const svg=t=>scan(encode(t),(base,sub)=>'<tspan class="symbol">'+base+'</tspan>'+(sub?'<tspan class="index">'+sub+'</tspan>':''));
+ function format(el){
+  if(!el)return;
+  const value=el.textContent;
+  if(value)el.innerHTML=html(value);
+ }
+ function canvas(ctx,title,x,y,size,color){
+  ctx.save();ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=color;
+  function put(t,font,offset=0){
+   ctx.font=font;ctx.fillText(t,x,y+offset);x+=ctx.measureText(t).width;
+  }
+  // Only the symbol between the quantity name and the unit is mathematical.
+  const parts=title.match(/^(.*? )([ΣΔ]?)([A-Za-z0-9₀₁₂]+)( \(.+\))$/);
+  const font='700 '+size+'px "Microsoft YaHei",sans-serif';
+  const v=parts&&split(parts[3]);
+  if(!v)put(title,font);
+  else{
+   put(parts[1]+parts[2],font);
+   const mathFont='"Times New Roman",Cambria,serif';
+   put(v[0],'italic 600 '+(size+2)+'px '+mathFont);
+   if(v[1])put(v[1],'600 '+(size*.8)+'px '+mathFont,size*.28);
+   put(parts[4],font);
+  }
+  ctx.restore();
+ }
+ return {html,svg,format,canvas};
+})();
+
 // Connections use filled dots. Humps are crossings without a junction.
 window.drawCircuit=function(host,id){
 
@@ -8,7 +63,7 @@ window.drawCircuit=function(host,id){
  function path(d,cl=''){ink+=`<path class="${cl}" d="${d}"/>`}
  function wire(x,y,X,Y=y){path(`M${x} ${y}L${X} ${Y}`)}
  function dot(x,y,r=3.3,cl='node'){ink+=`<circle class="${cl}" cx="${x}" cy="${y}" r="${r}"/>`}
- function label(x,y,t,cl=''){if(t)ink+=`<text class="${cl}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`}
+ function label(x,y,t,cl=''){if(t)ink+=`<text class="${cl}" x="${x}" y="${y}" text-anchor="middle">${labSymbols.svg(t)}</text>`}
  function group(cl,fn,transform=''){
   ink+=`<g class="${cl}" transform="${transform}">`;fn();ink+='</g>';
  }
@@ -294,7 +349,7 @@ window.drawCircuit=function(host,id){
  const nodes=Array.from(host.querySelectorAll('.device'));
  const badge=document.getElementById('stage');
  const status=document.getElementById('devices');
- document.getElementById('summary').textContent=hint;
+ document.getElementById('summary').innerHTML=labSymbols.html(hint);
  const s={};
  let previous='';
  return (on,o,k)=>{
@@ -302,13 +357,13 @@ window.drawCircuit=function(host,id){
   s.stage=o.extra?o.stage[k]:id==='sc'?(on?'φ1 · 串联充电':'φ2 · 并联放电'):(on?'S1 导通':'S2 导通');
   const key=s.stage+'/'+s.bits+'/'+Math.sign(s.v)+'/'+(s.t>=20);
   if(key===previous)return;
-  previous=key;badge.textContent=s.stage;
+  previous=key;badge.innerHTML=labSymbols.html(s.stage);
   const names=[];
   nodes.forEach((node,j)=>{
    const active=rules[j](s);
    node.classList.toggle('live',active);
    if(active)names.push(node.dataset.device);
   });
-  status.textContent=names.length?names.join(' · '):'无';
+  status.innerHTML=names.length?labSymbols.html(names.join(' · ')):'无';
  };
 };

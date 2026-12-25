@@ -2,6 +2,7 @@
 
 'use strict';
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const symbols=window.labSymbols, math=symbols.html;
 const solve=PowerModel.solveAll(),plans=PowerModel.plans;
 const cfg=[
  ['输入电压','Vin','V',3,48,0.1],
@@ -34,6 +35,7 @@ function render(){
   $('.results').style.visibility='';
 
   pos=Math.min(pos,data.time.length*cycles-1);
+  updateAdvanced();
   if(order)feedbackMetrics(data);else{
   $('#ripI').style.color='';
   const ac=data.model==='ac',tank=data.model==='tank',event=data.model==='event';
@@ -60,8 +62,8 @@ function tune(keep){
  $('#fields').replaceChildren();
  (plans[kind].fields||(kind==='sc'?scCfg:cfg)).forEach(([name,sym,unit,min,max,step],i)=>{
   const el=document.createElement('div');el.className='field';
-  if(i===4)sym='Co';if(kind==='fly'&&i===3){sym='Lm';name='励磁电感'}
-  el.innerHTML=`<div><label for="val${i}">${name}<i>${sym}</i></label><div class="entry"><input type="number" inputmode="decimal" id="val${i}" aria-label="${name} ${unit}"><span>${unit}</span></div></div><input type="range" aria-label="${name}滑块 ${unit}">`;
+  if(sym==='C')sym='Co';if(kind==='fly'&&i===3){sym='Lm';name='励磁电感'}
+  el.innerHTML=`<div><label for="val${i}">${math(name)}<i>${math(sym)}</i></label><div class="entry"><input type="number" inputmode="decimal" id="val${i}" aria-label="${name} ${unit}"><span>${unit}</span></div></div><input type="range" aria-label="${name}滑块 ${unit}">`;
   const [box,slider]=el.querySelectorAll('input');
   for(const input of [box,slider]){input.min=min;input.max=max;input.step=step;input.title=`${min} – ${max} ${unit}`}
   function apply(value){
@@ -95,7 +97,7 @@ function select(id){
  topology(id);updateHash();
 }
 function topology(id,keep){
- if(!loopIds.includes(id))order=0;
+ if(!loopIds.includes(id)){order=0;advanced=false}
  if(id!==kind){spanSelect.value='0';loopView.value='loop'}
  const plan=plans[id],group=plan.group;
  kind=id;lastSelected[group]=id;
@@ -170,7 +172,7 @@ function paint(time){
   }
   const py=y=>bottom-(bottom-top)*(y-min)/(max-min);
   const ty=j*bh+14;
-  text(title,11,ty,color,'left',font+1,true);
+  symbols.canvas(ctx,title,11,ty,font+1,color);
   text(shown,right+4,ty,color,'right',font+1.5,true);
   if(time){
    if(!data.extra)for(let k=0;k<cycles;k++){
@@ -252,7 +254,7 @@ function paint(time){
   if(plans[kind].wave)track(2,plans[kind].wave+' (V)','V',cyan,v,data.vmin,data.vmax,labelV(v[k])+' V');
   else track(2,'输出纹波 ΔVo ('+unit+')','V',cyan,v,data.vmin,data.vmax,readout,delta);
   highlight(pt.on,data,k);
-  $('#point').textContent=plans[kind].wave?'#'+(pos+1)+' / '+counts*cycles:'Vo '+fmt(v[k],6)+' V';
+  $('#point').innerHTML=plans[kind].wave?'#'+(pos+1)+' / '+counts*cycles:math('Vo')+' '+fmt(v[k],6)+' V';
   }
   updateDetail(pt);
   $('#time').setAttribute('aria-label',`采样点 ${pos+1}/${counts*cycles}，时间 ${fmt(pt.us,5)} 微秒，${data.closed?'占空比 '+fmt(a[k],4)+'%':'电压 '+labelV(a[k])+' V'}，电流 ${fmt(i[k],4)} A，输出 ${fmt(v[k],6)} V`);
@@ -344,20 +346,20 @@ view.onlostpointercapture=()=>{drag=null};
 function updateDetail(pt){
  if(!detail.open)return;
  const plan=plans[kind],k=pt.k;
- $('#diagramStage').textContent=$('#stage').textContent;
+ $('#diagramStage').innerHTML=$('#stage').innerHTML;
  slider.max=data.time.length*cycles-1;slider.value=pos;
  slider.style.setProperty('--pct',100*pos/Number(slider.max)+'%');
  $('#prevPoint').disabled=!pos;$('#nextPoint').disabled=pos===Number(slider.max);
  $('#instant').textContent=fmt(pt.us,5)+' µs';
- if(data.closed){$('#readings').textContent='D '+fmt(data.aux[k],4)+' %　·　I '+fmt(data.i[k],5)+' A　·　Vo '+fmt(data.v[k],5)+' V';return}
- $('#readings').textContent=[(plan.aux||(data.sc?'Vf':'Vsw'))+' '+compact(data.aux[k],5)+' V',
-  (plan.current||(data.sc?'Ifly':'iL'))+' '+compact(data.i[k],5)+' A',
-  (plan.wave||'Vo')+' '+compact(data.v[k],6)+' V'].join('　·　');
+ if(data.closed){$('#readings').innerHTML=math('D '+fmt(data.aux[k],4)+' %　·　I '+fmt(data.i[k],5)+' A　·　Vo '+fmt(data.v[k],5)+' V');return}
+ $('#readings').innerHTML=math([(plan.aux||(data.sc?'Vf':'Vsw'))+' '+compact(data.aux[k],5)+' V',
+  (plan.current||(data.sc?'If':'iL'))+' '+compact(data.i[k],5)+' A',
+  (plan.wave||'Vo')+' '+compact(data.v[k],6)+' V'].join('　·　'));
 }
 $('#inspect').onclick=$('#circuitView').onclick=()=>{
  if(!data||recompute||detail.open)return;
  $('#diagramTitle').textContent=$('#title').textContent;
- $('#diagramInfo').textContent=$('#summary').textContent;
+ $('#diagramInfo').innerHTML=$('#summary').innerHTML;
  view.style.setProperty('--size','100%');view.append($('#circuitView'));detail.showModal();
  const box=$('#circuitView svg').viewBox.baseVal;
  const zoom=Math.max(box.width/view.clientWidth,box.height/view.clientHeight);
@@ -420,11 +422,11 @@ function editPage(comp){
   drawCircuit(host,kind);
   if(kind==='fly'){
    const t=Array.from(host.querySelectorAll('text')).find(n=>n.textContent==='Np : Ns');
-   if(t)t.textContent='Lm · r   |   Np : Ns';
+   if(t)t.innerHTML=symbols.svg('Lm · r   |   Np : Ns');
   }else{
-   const t=host.querySelector('.el-L text');if(t)t.textContent='L · r';
+   const t=host.querySelector('.el-L text');if(t)t.innerHTML=symbols.svg('L · r');
   }
-  $('#summary').textContent='工作点 D · '+induct()+' 含等效串联电阻 r，Co 为输出电容';
+  $('#summary').innerHTML=math('工作点 D · '+induct()+' 含等效串联电阻 r，Co 为输出电容');
   return;
  }
  host.innerHTML=`<svg viewBox="0 0 460 214" role="img" aria-label="反相运放补偿网络"><g class="wire">
@@ -436,7 +438,8 @@ function editPage(comp){
   <text x="266" y="131">−</text><text x="266" y="174">+</text>
   <text class="port" x="16" y="151">ΔU − ΔVref</text><text class="port" x="399" y="133">ΔVc</text>
  </g></svg>`;
- $('#summary').textContent='ΔVc → PWM → ΔD → 功率级 → ΔU　·　单位负反馈';
+ host.querySelectorAll('text').forEach(t=>{t.innerHTML=symbols.svg(t.textContent)});
+ $('#summary').innerHTML=math('ΔVc → PWM → ΔD → 功率级 → ΔU　·　单位负反馈');
 }
 function buildComponents(){
  const parent=$('#feedbackFields');
@@ -444,7 +447,7 @@ function buildComponents(){
  FB.ranges.forEach(([label,unit,min,max],j)=>{
   if(order===2&&(j===4||j===5))return;
   const el=document.createElement('div');el.className='field';
-  el.innerHTML=`<div><label for="part${j}">${label}</label><div class="entry"><input type="number" id="part${j}" step="any" min="${min}" max="${max}" aria-label="${label} ${unit}"><span>${unit}</span></div></div><input type="range" min="0" max="1000" aria-label="${label} 滑块">`;
+  el.innerHTML=`<div><label for="part${j}">${math(label)}</label><div class="entry"><input type="number" id="part${j}" step="any" min="${min}" max="${max}" aria-label="${label} ${unit}"><span>${unit}</span></div></div><input type="range" min="0" max="1000" aria-label="${label} 滑块">`;
   const [input,bar]=el.querySelectorAll('input');
   function sync(x,dirty=true){
    const v=Math.max(min,Math.min(max,x));parts[j]=+v.toPrecision(5);
@@ -463,7 +466,8 @@ function buildComponents(){
 }
 function initLoop(){
  document.body.classList.toggle('feedback',!!order);
- $('#loopBar').hidden=!loopIds.includes(kind);
+ $('#levelBar').hidden=$('#loopBar').hidden=!loopIds.includes(kind);
+ showLevel();
  all('[data-loop]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.loop===order)));
  $('#waveTitle').textContent=order?'阶跃响应':'时域波形';
  $('#loopNote').textContent='切换闭环，查看参考阶跃、补偿网络和零极点';
@@ -476,17 +480,18 @@ function initLoop(){
   $('#explain').textContent='负反馈，PWM 斜坡幅值 1 V。工作点由 Vin、D 与负载确定。补偿器元件值在调节功率级时保持不变，可手动重配。';
   $('#basis').textContent='闭环小信号';
  }
+ for(const id of ['#freqHelp','#description','#explain'])symbols.format($(id));
  editPage(!!order);
 }
 function updateHash(){
- if(location.protocol!=='file:')history.replaceState(null,'','#'+kind+(order?'/'+order:''));
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+kind+(advanced?'/advanced/'+strategy:'')+(order?'/'+order:''));
 }
 all('[data-loop]').forEach(b=>b.onclick=()=>{
  const next=+b.dataset.loop;
  if(next===order)return;
- const old=params.slice(),dirty=changed;
+ const old=params.slice(),dirty=changed,oldPreset=preset.value;
  order=next;loopView.value='loop';spanSelect.value='0';
- topology(kind,old);changed=dirty;updateHash();
+ topology(kind,old);preset.value=oldPreset;changed=dirty;updateHash();
 });
 all('[data-page]').forEach(b=>b.onclick=()=>editPage(+b.dataset.page===1));
 $('#retune').onclick=()=>{
@@ -506,12 +511,14 @@ $('#marks').onclick=e=>{
  $('#freq').focus({preventScroll:true});$('#bodePlot').scrollIntoView({block:'center'});
 };
 
+symbols.format($('#analysis>p'));
 const frac=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 function equations(o){
  const g=o.g,c=o.c,L=induct(),fly=kind==='fly',up=kind==='boost',buck=kind==='buck',third=order===3;
  
  const s1=third?' (1 + s/ωz2)':'',s2=third?' (1 + s/ωp2)':'';
- const eq=t=>`<div class="eq">${t}</div>`,panel=(key,name,t)=>`<section class="${o.view===key?'selected':''}"><h3>${name}</h3>${t}</section>`;
+ const eq=t=>`<div class="eq">${t.split(/(?<=，)|　/).map(part=>'<span>'+part.trim()+'</span>').join('')}</div>`;
+ const panel=(key,name,t)=>`<section class="${o.view===key?'selected':''}"><h3>${name}</h3>${t}</section>`;
  const b=fly?'1/n':buck?'0':'1',q=fly?'(1 − D)/n':buck?'1':'1 − D';
  const nr=buck?'Vin':`qE − bI (${L}s + r)`;
  const info=panel('plant','01　功率级 · 占空比至输出幅值',
@@ -520,8 +527,8 @@ function equations(o){
   eq(`I = ${frac('a Vin', 'r + Rq²')}　 U = RqI`)+
   `<p>I = ${compact(g.I)} A，U = ${compact(g.U)} V，${kind==='inv'?'Vo = −U，按输出幅值反馈。':'Vo = U。'}Co 对应输出电容，r 为串联损耗。</p>`+
   eq(`A = ${L}Co，B = ${L}/R + rCo，F = q² + r/R`)+
-  eq('sₚ = '+frac('−B ± √(B² − 4AF)','2A')+(buck?'':`　s<sub>z</sub> = ${frac('qE − bIr','bI '+L)}`))+
-  `<p>${buck?'理想 Buck 无有限零点。':'s<sub>z</sub> 为正时是右半平面零点，会增加相位滞后。'} LC 固有频率 ${frequency(g.f0)}。</p>`);
+  eq('s_p = '+frac('−B ± √(B² − 4AF)','2A')+(buck?'':`　s_z = ${frac('qE − bIr','bI '+L)}`))+
+  `<p>${buck?'理想 Buck 无有限零点。':'s_z 为正时是右半平面零点，会增加相位滞后。'} LC 固有频率 ${frequency(g.f0)}。</p>`);
  const network=panel('comp','02　'+(third?'Ⅲ':'Ⅱ')+' 型补偿器 · 运放 RC 网络',
   eq('Gc(s) = '+frac('K (1 + s/ωz1)'+s1,'s (1 + s/ωp1)'+s2))+
   eq('K = '+frac('1','R1 (C1 + C2)')+` = ${compact(c.K,5)} s⁻¹`)+
@@ -530,17 +537,19 @@ function equations(o){
   `<p>积分极点 s = 0。其余零点 s = −ωz，极点 s = −ωp。${third?'R3 和 C3 串联后与 R1 并联。':''}电路输入 ΔU − ΔVref 经反相放大，ΔVc = Gc (ΔVref − ΔU)。</p>`);
  const loop=panel('loop','03　环路增益 · 负反馈',eq('T(s) = Gc(s) Gd(s) / Vm')+`<p>Vm = 1 V，ΔD = ΔVc / Vm。交越频率 fc 满足 |T(j2πfc)| = 1，PM = 180° + ∠T(j2πfc)。${o.crossings>1?'本次有 '+o.crossings+' 次穿越。':''}</p>`);
  const servo=panel('servo','04　闭环跟踪 · 参考到输出幅值',eq('H(s) = '+frac('ΔU','ΔVref')+' = '+frac('T(s)','1 + T(s)'))+`<p>若 T = N / P，则闭环极点满足 P(s) + N(s) = 0。最右极点实部 ${compact(o.alpha,5)} s⁻¹。阶跃后目标 Vo = ${compact(o.out*(1+parts[6]/100),6)} V。</p>`);
- $('#formula').innerHTML=info+network+loop+servo;
+ // Typeset only text inside the equation templates, never tag names or attributes.
+ $('#formula').innerHTML=(info+network+loop+servo).replace(/>([^<>]+)</g,(_,plain)=>'>'+math(plain)+'<');
  $('#marks').innerHTML=o.points.map(m=>{
   const unavailable=m.f<o.fmin||m.f>o.fmax;
   const freq=m.f?frequency(m.f):'原点';
   return `<button class="${m.pole?'pole':'zero'}" data-index="${m.index??0}" ${unavailable?'disabled':''}>
    ${m.pole?'×':'○'} ${m.src}${m.pole?'极点':'零点'} ${m.pair?'×2 ':''}${m.rhp?'右半平面 ':''}${freq}${unavailable&&m.f?' · 图外':''}
-   <small>s = ${compact(m.re,4)}${m.pair?' ± j'+compact(m.im,4):''} s⁻¹</small></button>`;
+   <small><var>s</var> = ${compact(m.re,4)}${m.pair?' ± j'+compact(m.im,4):''} s⁻¹</small></button>`;
  }).join('');
 }
 function feedbackMetrics(o){
- all('.metrics span').forEach((el,j)=>el.textContent=['工作点 Vo','交越频率 fc','相位裕度 PM','闭环极点判据'][j]);
+ all('.metrics span').forEach((el,j)=>el.innerHTML=math(['工作点 Vo','交越频率 fc','相位裕度 PM','闭环极点判据'][j]));
+ $('#responseSymbol').innerHTML=math(({loop:'T',servo:'H',comp:'Gc',plant:'Gd'})[o.view]+'(s)');
  $('#meanV').innerHTML=qty(o.out,'V');
  $('#meanI').textContent=o.fc?frequency(o.fc):'未交越';
  $('#ripV').textContent=o.fc?fmt(o.pm,1)+'°':'—';
@@ -599,7 +608,7 @@ function labelMark(o,xFor,w,h){
  }
  if(!near)return;
  const m=near;
- tag.innerHTML=`<b class="${m.pole?'pole':'zero'}">${m.pole?'×':'○'} ${m.src}${m.pole?'极点':'零点'}${m.rhp?' · 右半平面':''} ${frequency(m.f)}</b><br>${rootLabel(m,o)}`;
+ tag.innerHTML=`<b class="${m.pole?'pole':'zero'}">${m.pole?'×':'○'} ${m.src}${m.pole?'极点':'零点'}${m.rhp?' · 右半平面':''} ${frequency(m.f)}</b><br>${math(rootLabel(m,o))}`;
  tag.hidden=false;tag.style.left=x>w/2?'7px':'auto';tag.style.right=x>w/2?'auto':'7px';
  tag.style.top=Math.max(28,(h-25)*.5-66)+'px';
 }
@@ -618,7 +627,48 @@ function feedbackCSV(){
  download(lines,`Deane-${kind}-type${order}-${data.view}.csv`);
 }
 
-function fromHash(){const [key,mode]=location.hash.slice(1).split('/');order=loopIds.includes(key)&&['2','3'].includes(mode)?+mode:0;topology(keys.includes(key)?key:'buck')}
+
+let advanced=false,strategy='peak',loading=false,labUI;
+function showLevel(){
+ $('#advanced').hidden=$('#benchmark').hidden=!advanced;
+ $('#basicLevel').setAttribute('aria-pressed',String(!advanced));
+ $('#proLevel').setAttribute('aria-pressed',String(advanced));
+ $('#levelHint').textContent=advanced?'切换控制方式，沿信号路径观察输出响应':'切换进阶，查看系统框图、斜坡补偿与边带扫频';
+}
+function updateAdvanced(){
+ if(!advanced||loading)return;
+ if(!window.createAdvanced||!PowerModel.sweep){
+  loading=true;
+  const el=$('#advanced');el.textContent='正在载入扫频模型…';
+  const load=name=>new Promise((ok,fail)=>{
+   const tag=document.createElement('script');tag.src='./'+name+'.js?v=system1';tag.onload=ok;tag.onerror=fail;document.head.append(tag);
+  });
+  Promise.all(['sweep','advanced'].map(load)).then(()=>{loading=false;updateAdvanced()}).catch(()=>{
+   loading=false;el.innerHTML='<button>载入失败，点此重试</button>';el.firstChild.onclick=updateAdvanced;
+  });
+  return;
+ }
+ if(!labUI)labUI=window.createAdvanced($('#advanced'),{
+  choose(v){strategy=v;updateHash();updateAdvanced()},
+  setOrder(v){$('[data-loop="'+v+'"]').click()},
+  power() {if(order)editPage(false);$('.workspace').scrollIntoView({block:'start'})},
+  comp(){if(!order)$('[data-loop="2"]').click();editPage(true);$('.workspace').scrollIntoView({block:'start'})},
+  download
+ });
+ labUI({kind,params,order,parts,strategy});
+}
+$('#basicLevel').onclick=$('#proLevel').onclick=e=>{
+ advanced=e.currentTarget.id==='proLevel';showLevel();updateHash();updateAdvanced();
+};
+$('#backAdvanced').onclick=()=>$('#levelBar').scrollIntoView({block:'start'});
+function fromHash(){
+ const [key,mode,control,comp]=location.hash.slice(1).split('/');
+ advanced=loopIds.includes(key)&&mode==='advanced';
+ if(advanced)strategy=['voltage','avg','peak','cot','hys','v2'].includes(control)?control:'peak';
+ const type=advanced?comp:mode;
+ order=loopIds.includes(key)&&['2','3'].includes(type)?+type:0;
+ topology(keys.includes(key)?key:'buck');
+}
 window.addEventListener('hashchange',fromHash);
 fromHash();
 
