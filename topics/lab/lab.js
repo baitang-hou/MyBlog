@@ -633,7 +633,7 @@ function showLevel(){
  $('#advanced').hidden=$('#benchmark').hidden=!advanced;
  $('#basicLevel').setAttribute('aria-pressed',String(!advanced));
  $('#proLevel').setAttribute('aria-pressed',String(advanced));
- $('#levelHint').textContent=advanced?'切换控制方式，沿信号路径观察输出响应':'切换进阶，查看系统框图、斜坡补偿与边带扫频';
+ $('#levelHint').textContent=advanced?'切换控制方式，沿信号路径观察输出响应':'切换进阶，查看模拟电路、Bode 图与控制策略';
 }
 function updateAdvanced(){
  if(!advanced||loading)return;
@@ -641,7 +641,7 @@ function updateAdvanced(){
   loading=true;
   const el=$('#advanced');el.textContent='正在载入扫频模型…';
   const load=name=>new Promise((ok,fail)=>{
-   const tag=document.createElement('script');tag.src='./'+name+'.js?v=system1';tag.onload=ok;tag.onerror=fail;document.head.append(tag);
+   const tag=document.createElement('script');tag.src='./'+name+'.js?v=analog3';tag.onload=ok;tag.onerror=fail;document.head.append(tag);
   });
   Promise.all(['sweep','advanced'].map(load)).then(()=>{loading=false;updateAdvanced()}).catch(()=>{
    loading=false;el.innerHTML='<button>载入失败，点此重试</button>';el.firstChild.onclick=updateAdvanced;

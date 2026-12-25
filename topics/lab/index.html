@@ -8,12 +8,12 @@
 <title>仿真实验室 · Deane</title>
 <link rel="icon" href="data:,">
 <style>@view-transition{navigation:auto}</style>
-<link rel="stylesheet" href="./lab.css?v=system1">
+<link rel="stylesheet" href="./lab.css?v=analog3">
 <script defer src="./model.js"></script>
 <script defer src="./library.js?v=loop1"></script>
 <script defer src="./feedback.js?v=loop1"></script>
-<script defer src="./schematic.js?v=system1"></script>
-<script defer src="./lab.js?v=system1"></script>
+<script defer src="./schematic.js?v=analog3"></script>
+<script defer src="./lab.js?v=analog3"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +43,7 @@
  </div>
  <div id="levelBar" hidden>
   <div class="switcher" aria-label="仿真层级"><button id="basicLevel" aria-pressed="true">基础</button><button id="proLevel" aria-pressed="false">进阶 · 控制系统</button></div>
-  <span id="levelHint">切换进阶，查看系统框图、斜坡补偿与边带扫频</span>
+  <span id="levelHint">切换进阶，查看模拟电路、Bode 图与控制策略</span>
  </div>
  <section id="advanced" hidden></section>
  <div id="benchmark" hidden><h2>基础模型对照</h2><span>功率参数与补偿元件同步至进阶模型。下方闭环波形、零极点和裕度采用连续电压模式平均模型。</span><button id="backAdvanced">返回系统 ↑</button></div>

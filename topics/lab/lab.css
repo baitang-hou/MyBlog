@@ -387,3 +387,11 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 #edgePreview:empty{display:none}
 #principle>div{margin-top:4px}
 @media(max-width:740px){#signalRow{display:block}#edgePreview{width:220px;max-width:100%;margin:12px auto}}
+
+#advanced.analog #systemMap{max-height:none;min-width:850px}
+#advanced.analog #sweepKey b:nth-child(2){color:#c6a6ff} #advanced.analog #sweepKey b:nth-child(3){color:#ffc478}
+#advanced.analog #scan,#advanced.analog #edgePreview{display:none}
+#advanced.analog #signalRow{display:block}
+#advanced.analog #proMath math{font-size:18px;color:#c1e0ff;overflow:auto;padding:12px 0}
+#advanced.analog #proValues button{color:#ffca80;border:1px solid #39506b;border-radius:6px;padding:5px}
+#advanced.analog #proValues div:last-child{display:flex;justify-content:space-between;gap:3px}

@@ -40,8 +40,156 @@ $('#strategies').onclick=e=>{if(e.target.dataset.mode)actions.choose(e.target.da
 $('#powerLink').onclick=actions.power;$('#compLink').onclick=actions.comp;
 $('#compType').onchange=e=>actions.setOrder(+e.target.value);
 $('#restart').onclick=()=>{Object.assign(set,defaults);fields();calculate()};
+/* Natural trailing-edge PWM. Fixed-frequency Buck, ideal error amplifier.
+   At each moving edge the duty impulse samples every translated harmonic.
+   The periodic control ripple slope cancels the unshifted non-DC sum. */
+function analogBuck(p,parts,order,Vm,N=40){
+ const {fs,P,D,U,f0}=PowerModel.feedback.plant('buck',p);
+ const c=PowerModel.feedback.compensation(parts,order);
+ const mul=([a,b],[x,y])=>[a*x-b*y,a*y+b*x];
+ const div=([a,b],[x,y])=>[(a*x+b*y)/(x*x+y*y),(b*x-a*y)/(x*x+y*y)];
+ function at(f){
+  const w=2*Math.PI*f;
+  const g=div([p[0],0],[P[0]-P[2]*w*w,P[1]*w]);
+  let h=[0,-c.K/w];
+  c.z.forEach((z,i)=>h=mul(h,div([1,w/z],[1,w/c.p[i]])));
+  return [g,h,mul(g,h)];
+ }
+ let slope=Vm;
+ for(let k=1;k<=N;k++)slope-=2*at(k*fs)[2][0];
+ if(!(slope>0))throw Error('关断时净斜率非正，请提高载波幅值或降低补偿增益。');
+ const grid=new Set(Array.from({length:1201},(_,i)=>10*(5*fs/10)**(i/1200)));
+ for(let k=0;k<=5;k++){
+  if(k)grid.add(k*fs);
+  for(let j=-120;j<=120;j++){
+   const f=k*fs+j*f0/40;
+   if(f>=10&&f<=5*fs)grid.add(f);
+  }
+  for(const sign of [-1,1])for(let j=1;j<=55;j++){
+   const f=k*fs+sign*fs*10**(-j/10);
+   if(f>=10&&f<=5*fs)grid.add(f);
+  }
+ }
+ const rows=[];
+ for(const f of [...grid].sort((a,b)=>a-b)){
+  if(rows.length&&f-rows.at(-1).f<1e-9*fs&&f%fs!==0)continue;
+  const [g,h,t]=at(f),a=[slope,0];
+  const zero=f%fs===0;
+  if(!zero)for(let k=-N;k<=N;k++)if(k){
+   const term=at(f+k*fs)[2];a[0]+=term[0];a[1]+=term[1];
+  }
+  const z=[a[0]+t[0],a[1]+t[1]],r={f};
+  const channels={loop:div(t,a),servo:div(mul(g,[1+h[0],h[1]]),z),plant:div(g,[slope,0]),inject:div(g,z)};
+  for(const [key,v] of Object.entries(channels)){
+   const nullPoint=zero&&key!=='plant';
+   r[key]=nullPoint?null:20*Math.log10(Math.hypot(...v));
+   r[key+'Phase']=nullPoint?null:Math.atan2(v[1],v[0])*180/Math.PI;
+  }
+  rows.push(r);
+ }
+ return {rows,fs,D,U,slope,f0};
+}
+if(typeof module!=='undefined')module.exports=analogBuck;
+function analogMap(){
+ const [vin,fs,d,L,C,R,r]=config.params,[r1,r2,c1,c2,r3,c3]=parts.map(short);
+ const wire=(p,s='#78befe')=>'<path stroke="'+s+'" d="'+p+'"/>';
+ const label=(x,y,t)=>'<text class="minor" x="'+x+'" y="'+y+'">'+t+'</text>';
+ const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#83d8ff"/>';
+ const res=(x,y)=>'M'+x+' '+y+'h12l5 -8 10 16 10 -16 10 16 10 -16 5 8h12';
+ const cap=(x,y)=>'M'+x+' '+y+'h20m0 -14v28m10 0v-28m0 14h20';
+ const ground=(x,y)=>'M'+x+' '+y+'h-14h28m-24 5h20m-16 5h12';
+ const teal='#54e3cc',violet='#c4a6ff';
+ $('#systemName').textContent='同步 Buck · 模拟电压模式 / '+(order===2?'Ⅱ':'Ⅲ')+' 型补偿';
+ const el=$('#systemMap');el.setAttribute('viewBox','0 0 1000 440');
+ el.setAttribute('aria-label','同步半桥、LC 滤波、反相误差放大器与锯齿 PWM 比较器');
+ el.innerHTML=wire('M53 43H210V63M210 103V145M210 185V208H53V146M53 106V43M210 103l-16 -35M210 185l-16 -35M210 124H300'+
+ 'a14 14 0 0 1 28 0a14 14 0 0 1 28 0a14 14 0 0 1 28 0a14 14 0 0 1 28 0H460'+res(460,124)+'M534 124H952M669 124V160M652 160H686M652 170H686M669 170V208H842V195l-8 -5 16 -8 -16 -8 16 -8 -16 -8 8 -5V124'+ground(669,208)+ground(53,208))+
+ '<circle cx="53" cy="126" r="20" stroke="#78befe" stroke-width="2" fill="none"/>'+
+ label(53,122,'+')+label(53,139,'−')+label(116,119,vin+' V')+label(240,84,'Q₁')+label(240,169,'Q₂')+
+ label(356,90,'L = '+L+' µH')+label(497,90,'r = '+r+' mΩ')+label(733,173,C+' µF')+label(890,178,R+' Ω')+
+ label(935,100,'Vₒ')+label(660,44,'fₛ = '+fs+' kHz     D = '+short(d)+'%')+
+ wire('M952 124V330H861'+res(787,330)+'M787 330H595M660 330V247H534'+cap(484,247)+'M484 247H455V350H510M660 288H609'+res(535,288)+'M535 288H520'+cap(470,288)+'M470 288H455',violet)+
+ (order===3?wire('M920 330V394H883'+cap(833,394)+'M833 394H818'+res(744,394)+'M744 394H715V330',violet)+label(818,425,'R₃ '+r3+' kΩ   C₃ '+c3+' nF')+dot(920,330)+dot(715,330):'')+
+ label(824,305,'R₁ '+r1+' kΩ')+label(585,233,'C₂ '+c2+' nF')+label(563,275,'R₂ '+r2+' kΩ')+label(393,290,'C₁ '+c1+' nF')+
+ wire('M595 304V396L510 350Z M595 370H674M455 350H440V330H330M330 304V396L245 350Z M330 370H375M375 370v26h65M384 388l14 -12v12l14 -12v12l14 -12v12M245 350H135V305M115 245V165H177M155 245V178a13 13 0 0 0 0 -26V83H177',teal)+
+ '<rect x="69" y="245" width="132" height="60" rx="8" stroke="#54e3cc" fill="#112c40"/>'+
+ label(135,271,'互补驱动')+label(135,292,'Q₁ / Q₂')+label(580,335,'−')+label(580,376,'+')+label(316,337,'+')+label(316,377,'−')+
+ label(643,394,'Vref '+short(model.U)+' V')+label(548,417,'误差放大器')+label(282,417,'PWM')+label(393,317,'Vc')+label(410,420,set.Vm+' V')+
+ [[210,124],[669,124],[842,124],[660,330],[660,288],[455,288],[455,350]].map(a=>dot(...a)).join('');
+ $('#edgePreview').innerHTML='';
+ $('#principle').textContent='理想互补开关，Q₁ 在载波低于控制电压时导通。下方补偿元件与电路同步，参考电压取稳态输出均值。';
+}
+function analogPlot(){
+ const {rows,fs}=model,w=chart.clientWidth;
+ if(!w)return;
+ const end=w-18,start=50,span=end-start;
+ const x=f=>start+span*Math.log(f/10)/Math.log(fs/2);
+ const txt=(x,y,v,a='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+v+'</text>';
+ let s='';
+ for(let j=0;j<2;j++){
+  const key=view+(j?'Phase':''),values=rows.map(r=>r[key]).filter(v=>v!==null);
+  const step=j?90:Math.max(10,10*Math.ceil((Math.max(...values)-Math.min(...values))/60));
+  const min=j?-180:step*Math.floor(Math.min(...values)/step),max=j?180:step*Math.ceil(Math.max(...values)/step);
+  const top=j?239:38,bottom=top+156,y=v=>bottom-156*(v-min)/(max-min);
+  s+=txt(start-7,top-15,j?'°':'dB');
+  for(let v=min;v<=max;v+=step)s+='<path stroke="'+(v?'#243c55':'#496581')+'" d="M50 '+y(v)+'H'+end+'"/>'+txt(43,y(v)+4,v);
+  let prev=-90;
+  for(let f=10;f<5*fs;f*=10)for(let i=1;i<=9&&f*i<=5*fs;i++){
+   const X=x(f*i);
+   s+='<path stroke="'+(i===1?'#34526e':'#162e46')+'" d="M'+X+' '+top+'v156"/>';
+   if(j&&i===1&&X-prev>48&&end-X>32){s+=txt(X,417,f<1000?f:f/1000+'k','middle');prev=X}
+  }
+  if(j)s+=txt(end,417,'Hz');
+  let d='',last=null;
+  for(const r of rows){
+   const v=r[key];
+   if(v!==null)d+=(last===null||j&&Math.abs(v-last)>180?'M':'L')+x(r.f).toFixed(3)+' '+y(v).toFixed(3);
+   last=v;
+  }
+  s+='<path stroke="'+color[j?3:0]+'" stroke-width="1.8" d="'+d+'"/>';
+  for(let k=1;k<=5;k++){
+   const X=x(k*fs);
+   s+='<path stroke="#ffc478" opacity=".65" stroke-dasharray="4 4" d="M'+X+' '+top+'v156"/>';
+   if(!j&&(k===1||k===5||w>720||w>580&&k===2))s+=txt(X,k%2?17:33,(k===1?'':k)+'fₛ','middle');
+  }
+ }
+ chart.innerHTML='<svg viewBox="0 0 '+w+' 430">'+s+'<path id="proCursor" stroke="#fff" stroke-dasharray="3 4"/></svg>';
+ $('#sweepKey').innerHTML='<b>幅值 / dB</b><b class="phaseLabel">相位 / °</b><b>开关频率 '+hz(fs)+'</b>';
+ analogRead(current);
+}
+function analogRead(i){
+ const {rows,fs}=model;
+ current=Math.max(0,Math.min(rows.length-1,i));
+ const r=rows[current],X=48+(chart.clientWidth-66)*Math.log(r.f/10)/Math.log(fs/2);
+ $('#proCursor')?.setAttribute('d','M'+(X+2)+' 38v357');
+ bar.max=rows.length-1;bar.value=current;bar.style.setProperty('--pct',100*current/bar.max+'%');
+ chart.setAttribute('aria-valuemax',bar.max);chart.setAttribute('aria-valuenow',current);chart.setAttribute('aria-valuetext',hz(r.f));
+ $('#proFreq').textContent=hz(r.f)+(locked?' · 已固定':'');
+ const line=(t,v)=>'<div><span>'+t+'</span><strong>'+v+'</strong></div>';
+ $('#proValues').innerHTML=line('增益',r[view]===null?'−∞ dB':r[view].toFixed(2)+' dB')+line('相位',r[view]===null?'未定义':r[view+'Phase'].toFixed(2)+'°')+line('归一化频率',short(r.f/fs)+' × fₛ')+
+ '<div>'+[1,2,3,4,5].map(k=>'<button data-h="'+k+'">'+k+'fₛ</button>').join('')+'</div>';
+ $('#proInfo').textContent=({loop:'保留其他边带反馈的同频返回比。',plant:'断开增量反馈，在 PWM 比较端注入。',servo:'在运放同相输入端注入参考扰动。',inject:'闭环下在 PWM 比较端叠加微扰。'})[view]+'相位按 ±180° 显示。理想积分器在整倍频处产生直流混频，闭环同频增益趋零，零点相位无定义。';
+}
+function analogMath(){
+ const m=t=>'<math display="block">'+t+'</math>',f=(a,b)=>'<mfrac><mrow>'+a+'</mrow><mrow>'+b+'</mrow></mfrac>',v=t=>'<mi>'+t+'</mi>',sub=(a,b)=>'<msub>'+v(a)+v(b)+'</msub>';
+ const section=(title,formula,desc)=>'<section><h3>'+title+'</h3>'+m(formula)+'<p>'+desc+'</p></section>';
+ const eq='<mo>=</mo>',plus='<mo>+</mo>',minus='<mo>−</mo>',s=v('s'),one='<mn>1</mn>',F=sub('f','s'),H=v('H'),A=v('A'),P=v('P'),G=sub('G','c');
+ $('#proMath').innerHTML=section('功率级与模拟补偿',P+eq+f(sub('V','in'),one+plus+'<mo>(</mo>'+v('r')+plus+s+v('L')+'<mo>)(</mo>'+f(one,v('R'))+plus+s+v('C')+'<mo>)</mo>')+'<mspace width="1em"/>'+G+eq+f(sub('Z','f'),sub('Z','i')),
+ '反馈阻抗为 C₂ 与 R₂、C₁ 串联支路并联。输入阻抗为 R₁，Ⅲ 型另并联 R₃、C₃ 串联支路。补偿增益取反相通道的负值。')+
+ section('边带反馈',H+eq+P+G+'<mspace width="1em"/>'+A+eq+sub('V','m')+plus+'<munder><mo>∑</mo><mrow><mi>k</mi><mo>≠</mo><mn>0</mn></mrow></munder><mo>[</mo>'+sub('H','k')+'<mo stretchy="false">(</mo>'+v('f')+'<mo stretchy="false">)</mo>'+minus+sub('H','k')+'<mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>]</mo>',
+ 'Hₖ(f) 在 s = j2π(f + kfₛ) 处求值。取 ±40 阶，减去稳态开关纹波斜率项。')+
+ section('同频返回比与参考响应',v('T')+eq+f(H,A)+'<mspace width="1em"/>'+f(sub('v','o'),sub('v','ref'))+eq+f(P+'<mo>(</mo>'+one+plus+G+'<mo>)</mo>',A+plus+H),
+ '固定频率、后沿 PWM、强制连续导通、理想运放。频域小信号仿真仅表示指定周期轨道的同频响应，不是纹波频谱。未计寄生、死区和运放带宽，不能单独据此判稳。');
+}
+
+let analog=false;
+const select=$('#measurement'),normal=select.innerHTML,heading=$('#harmonics h2');
+const oldHeading=heading.innerHTML;
+$('#proValues').onclick=e=>{
+ if(analog&&e.target.dataset.h){locked=true;move(model.rows.findIndex(r=>r.f===model.fs*Number(e.target.dataset.h)))}
+};
 function fields(){
- const group=[...keys[mode],'delay'];
+ const group=analog?['Vm']:[...keys[mode],'delay'];
  $('#advKnobs').innerHTML=group.map(k=>{
   const [label,unit,min,max,step]=knobs[k];
   return `<div class="field"><div><label for="pro${k}">${label} ${html(k==='delay'?'m':k)}</label><div class="entry"><input type="number" min="${min}" max="${max}" step="${step}" id="pro${k}"><span>${unit}</span></div></div><input type="range" aria-label="${label}滑块" min="${min}" max="${max}" step="${step}"></div>`;
@@ -105,7 +253,7 @@ function diagram(){
 
 const chart=$('#sweepChart'),bar=$('#freqRange');
 const side=()=>view==='plant'||view==='servo',band=(r,key)=>r[key]+(view==='servo'?r.gain:0);
-function plot(){
+function plot(){if(analog)return model&&analogPlot();
  if(!model||!chart.clientWidth)return;
  const {rows,fs}=model,w=chart.clientWidth,h=316,right=w-15,left=48,wide=right-left;
  const X=i=>left+wide*i/240,x=f=>left+wide*Math.log(f/10)/Math.log(.049*fs);
@@ -133,7 +281,7 @@ function plot(){
  chart.innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${drawing}<path id="proCursor" stroke="#d8ebff" stroke-dasharray="4 3"/></svg>`;
  read(current);
 }
-function read(k){
+function read(k){if(analog)return model&&analogRead(k);
  if(!model)return;
  current=Math.min(240,Math.max(k,0));
  const r=model.rows[current],{fs}=model;
@@ -168,7 +316,12 @@ $('#scan').onclick=()=>{
  }
  raf=requestAnimationFrame(animate);
 };
-function locate(e){return Math.round(240*(e.clientX-chart.getBoundingClientRect().left-48)/(chart.clientWidth-63))}
+function locate(e){
+ if(analog){
+ const f=10*(model.fs/2)**((e.clientX-chart.getBoundingClientRect().left-50)/(chart.clientWidth-68));
+ let l=0,h=model.rows.length-1;while(l<h){const m=(l+h)>>1;if(model.rows[m].f<f)l=m+1;else h=m}
+ return l&&f-model.rows[l-1].f<model.rows[l].f-f?l-1:l;
+ }return Math.round(240*(e.clientX-chart.getBoundingClientRect().left-48)/(chart.clientWidth-63))}
 chart.onpointermove=e=>{if(!locked&&!raf&&e.pointerType==='mouse')read(locate(e))};
 chart.onclick=e=>{locked=!locked;move(locate(e))};
 chart.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(current+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1))}};
@@ -177,6 +330,10 @@ bar.oninput=()=>move(+bar.value);
 $('#measurement').onchange=e=>{view=e.target.value;plot()};
 new ResizeObserver(plot).observe(chart);
 $('#sweepCSV').onclick=()=>{
+ if(analog){
+ const keys=['f','loop','loopPhase','servo','servoPhase','inject','injectPhase','plant','plantPhase'];
+ return actions.download(['Vin_V,fs_kHz,D_pct,L_uH,C_uF,R_ohm,r_mohm,Vm_V,order,R1_kohm,R2_kohm,C1_nF,C2_nF,R3_kohm,C3_nF',[...config.params.slice(0,7),set.Vm,order,...parts.slice(0,6)].join(','),'','f_Hz,loop_dB,loop_deg,servo_dB,servo_deg,inject_dB,inject_deg,plant_dB,plant_deg',...model.rows.map(r=>keys.map(k=>r[k]??(k.endsWith('Phase')?'':'-Inf')).join(','))],'Buck-analog.csv')
+ }
  const headers=['f_Hz','plant_dB','plant_deg','loop_dB','loop_deg','servo_dB','servo_deg','lower_Hz','upper_Hz','plant_lower_dB','plant_upper_dB','servo_lower_dB','servo_upper_dB','hold_dB','hold_deg'];
  const {fs,rows}=model;
  actions.download(['topology,mode,order,Vin_V,fs_kHz,D_pct,L_uH,Co_uF,R_ohm,r_mOhm,n,Vm_V,Ki,Rs_ohm,Ri_ohm,Ma_V_us,delay_cycles,R1_kohm,R2_kohm,C1_nF,C2_nF,R3_kohm,C3_nF',
@@ -230,6 +387,14 @@ function edgePreview(){
  $('#principle').insertAdjacentHTML('beforeend',`<div>${ramp?'<b style="color:#52e3cd">原始采样</b>　':''}<b style="color:#74baff">${ramp?'叠加斜坡后':rise?'反馈信号':'载波'}</b>　<b style="color:#ffcc87">${rise?'开通':'关断'}阈值 ${short(trip)} V</b></div>`);
 }
 function calculate(){
+ if(analog){
+  try{
+   model=analogBuck(config.params,parts,order,set.Vm);
+   analogMap();analogMath();$('#sweepAlert').textContent='';
+   $('#harmonics').hidden=$('#derivation').hidden=false;plot();
+  }catch(err){model=null;$('#systemMap').replaceChildren();$('#principle').textContent='';$('#sweepAlert').textContent=err.message;$('#harmonics').hidden=$('#derivation').hidden=true}
+  return;
+ }
  diagram();
  try{
   model=PowerModel.sweep(config.kind,config.params,order,parts,mode,set);
@@ -242,6 +407,16 @@ function calculate(){
 }
 return cfg=>{
  config=cfg;order=cfg.order||2;parts=cfg.order?cfg.parts:PowerModel.feedback.preset(cfg.kind,cfg.params,order);
+ const next=config.kind==='buck'&&cfg.strategy==='voltage';
+ if(next!==analog){
+  stop();locked=false;analog=next;current=analog?600:202;
+  root.classList.toggle('analog',analog);
+  $('#systemMap').setAttribute('viewBox','0 0 1000 290');
+  $('#systemScroll').setAttribute('aria-label',analog?'模拟闭环电路':'系统框图');
+  heading.innerHTML=analog?'<svg><use href="#bode"/></svg>Bode 图 · 开关小信号':oldHeading;
+  select.innerHTML=analog?'<option value="loop">环路增益</option><option value="servo">参考 → 输出</option><option value="inject">PWM 注入 → 输出</option><option value="plant">开环 PWM → 输出</option>':normal;
+  view=select.value;bar.max=240;chart.setAttribute('aria-valuemax',240);mode=null;
+ }
  if(mode!==cfg.strategy){mode=cfg.strategy;fields()}
  $('#compType').value=order;
  root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
