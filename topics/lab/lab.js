@@ -18,7 +18,7 @@ scCfg[2]=['φ1 占比','D','%',15,85,0.1];
 scCfg[3]=['飞跨电容','Cf','µF',1,100,0.1];
 scCfg[6]=['通路电阻','r','mΩ',20,500,1];
 let kind='buck',params=[],data,highlight,changed=false,frame=0,recompute=true;
-let pos=136,fpos=330,cycles=3,dirtyTime=true,dirtyBode=true;
+let cursorMoved=false,pos=136,fpos=330,cycles=3,dirtyTime=true,dirtyBode=true;
 const tf=$('#response'),preset=$('#preset');
 const fmt=(v,n=3)=>Number(v).toFixed(n);
 const compact=(v,n=4)=>Number(v.toPrecision(n)).toString();
@@ -58,7 +58,7 @@ function render(){
 }
 function tune(keep){
  params=Array.isArray(keep)?keep:plans[kind].sets[+preset.value].slice(1);
- changed=false;pos=136;fpos=330;
+ changed=false;cursorMoved=false;pos=136;fpos=330;
  $('#fields').replaceChildren();
  (plans[kind].fields||(kind==='sc'?scCfg:cfg)).forEach(([name,sym,unit,min,max,step],i)=>{
   const el=document.createElement('div');el.className='field';
@@ -132,7 +132,7 @@ const axis='#92a9c5',grid='#233a53';
 const ticks=(v,precision=3)=>Math.abs(v)<1e-9?'0':Math.abs(v)>=1000?compact(v/1000,precision)+'k':compact(v,precision);
 const labelV=v=>Math.abs(v)>=100?fmt(v,2):fmt(v,4);
 const labelF=f=>f>=1000?fmt(f/1000,3)+' kHz':fmt(f,2)+' Hz';
-const leftPad=w=>w<350?51:60;
+const leftPad=w=>w<390?71:80;
 function readPoint(index){
  const n=data.time.length,k=index%n;
  return {k,on:data.closed?false:data.extra?!!data.gate[k]:k<=data.N,us:data.t*Math.floor(index/n)+data.time[k]};
@@ -146,7 +146,7 @@ function paint(time){
  const W=Math.round(w*scale),H=Math.round(h*scale);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  ctx.setTransform(W/w,0,0,H/h,0,0);ctx.clearRect(0,0,w,h);
- const l=leftPad(w),right=w-17,width=right-l,font=w<390?10.5:11.5;
+ const l=leftPad(w),right=w-17,width=right-l,font=w<390?13:14;
  const rows=time?3:2,bh=(h-25)/rows,counts=data.time.length;
  const pt=readPoint(pos);
  const cx=l+width*(time?pt.us/(data.t*cycles):fpos/data.B);
@@ -156,11 +156,13 @@ function paint(time){
  }
  function text(str,x,y,color,align='left',size=font,heavy=false){
   ctx.fillStyle=color;ctx.font=(heavy?'600 ':'')+size+'px Consolas,"Microsoft YaHei",monospace';
-  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(str,x,y);
+  ctx.textAlign=align;ctx.textBaseline='middle';
+  if(align==='right'&&x<l)ctx.fillText(str,x,y,x-3);
+  else ctx.fillText(str,x,y);
  }
  const freqX=f=>l+width*Math.log(f/data.fmin)/Math.log(data.fmax/data.fmin);
  function track(j,title,unit,color,arr,lo,hi,shown,formatAxis){
-  const top=bh*j+29,bottom=bh*(j+1)-6;
+  const top=bh*j+33,bottom=bh*(j+1)-8;
   if(time&&hi-lo<1e-10){
    const pad=Math.max(Math.abs(lo)*.1,.1);lo-=pad;hi+=pad;
   }
@@ -171,7 +173,7 @@ function paint(time){
    min=Math.floor((lo-.001)/inc)*inc;max=Math.ceil((hi+.001)/inc)*inc;
   }
   const py=y=>bottom-(bottom-top)*(y-min)/(max-min);
-  const ty=j*bh+14;
+  const ty=j*bh+15;
   symbols.canvas(ctx,title,11,ty,font+1,color);
   text(shown,right+4,ty,color,'right',font+1.5,true);
   if(time){
@@ -183,7 +185,7 @@ function paint(time){
    for(let k=0;k<=divisions;k++){
     const x=l+width*k/divisions;
     line(x,top,x,bottom,grid);
-    if(j===2 && (k===0||k===divisions||(right-x>63&&(w>=480||k%2===0)))){
+    if(j===2 && (k===0||k===divisions||(right-x>83&&(w>=510||k%2===0)))){
      const ms=data.t*cycles>=1000,t=data.t*cycles*k/divisions/(ms?1000:1);
      text(k===divisions?compact(t,3)+(ms?' ms':' µs'):compact(t,3),x,h-13,axis,k===divisions?'right':'center');
     }
@@ -196,7 +198,7 @@ function paint(time){
      if(f>data.fmax)break;
      const x=freqX(f);
      line(x,top,x,bottom,m===1?'#354d69':'#1a3049');
-     if(j===1&&m===1&&right-x>53)text(ticks(f),x,h-13,axis,'center');
+     if(j===1&&m===1&&right-x>78)text(ticks(f),x,h-13,axis,'center');
     }
    }
    if(j===1)text(ticks(data.fmax)+' Hz',right+6,h-13,axis,'right');
@@ -206,7 +208,7 @@ function paint(time){
    const val=time?lo+(hi-lo)*k/nTicks:min+(max-min)*k/nTicks;
    const y=py(val);
    line(l,y,right,y,Math.abs(val)<1e-8?'#3b5574':grid);
-   if(!(time&&k===1&&bottom-top<58))text(formatAxis?formatAxis(val):ticks(val,4),l-6,y,axis,'right',font-.5);
+   if(!(time&&k===1&&bottom-top<58))text(formatAxis?formatAxis(val):ticks(val,4),l-6,y,axis,'right',font);
   }
   if(!time&&data.closed&&data.view==='loop'){
    const guide=j===0?0:-180;
@@ -272,7 +274,7 @@ const clamp=(v,max)=>Math.min(max,Math.max(v,0));
 for(const cv of all('canvas')){
  const time=cv.id==='time';
  const set=n=>{
-  if(time)pos=clamp(n,data.time.length*cycles-1);else fpos=clamp(n,data.B);
+  if(time)pos=clamp(n,data.time.length*cycles-1);else {cursorMoved=true;fpos=clamp(n,data.B)}
   schedule(false,cv.id);
  };
  function point(e){
@@ -507,7 +509,7 @@ $('#toPlots').onclick=()=>$('.plots').scrollIntoView({block:'center'});
 $('#marks').onclick=e=>{
  const button=e.target.closest('button');
  if(!button||button.disabled)return;
- fpos=+button.dataset.index;schedule(false,'freq');
+ cursorMoved=true;fpos=+button.dataset.index;schedule(false,'freq');
  $('#freq').focus({preventScroll:true});$('#bodePlot').scrollIntoView({block:'center'});
 };
 
@@ -598,7 +600,7 @@ function rootLabel(m,o){
 function labelMark(o,xFor,w,h){
  const tag=$('#markerTip');
  tag.hidden=true;
- if(!o.closed)return;
+ if(!o.closed||!cursorMoved)return;
  const x=xFor(o.hz[fpos]);
  let near=null,dist=3.5;
  for(const m of o.points){
@@ -641,7 +643,7 @@ function updateAdvanced(){
   loading=true;
   const el=$('#advanced');el.textContent='正在载入扫频模型…';
   const load=name=>new Promise((ok,fail)=>{
-   const tag=document.createElement('script');tag.src='./'+name+'.js?v=analog3';tag.onload=ok;tag.onerror=fail;document.head.append(tag);
+   const tag=document.createElement('script');tag.src='./'+name+'.js?v=read1';tag.onload=ok;tag.onerror=fail;document.head.append(tag);
   });
   Promise.all(['sweep','advanced'].map(load)).then(()=>{loading=false;updateAdvanced()}).catch(()=>{
    loading=false;el.innerHTML='<button>载入失败，点此重试</button>';el.firstChild.onclick=updateAdvanced;

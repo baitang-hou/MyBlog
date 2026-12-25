@@ -1,6 +1,6 @@
 :root{color-scheme:dark;--fg:#edf4ff;--muted:#9eafca;--blue:#71baff;--cyan:#42e2d0;--edge:#273d58;--panel:#101f35;--gold:#ffc16f;--violet:#ba9cff;--mono:Consolas,'SFMono-Regular',monospace}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 30% -35%,#1d3f68,transparent 64%),#081426;color:var(--fg);font:500 14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse at 30% -35%,#1d3f68,transparent 64%),#081426;color:var(--fg);font:500 1rem/1.5 "Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh}
 button,a,select,input{font:inherit;color:inherit;touch-action:manipulation}
 button,select,a{cursor:pointer}
 a{text-decoration:none}
@@ -20,51 +20,51 @@ header{background:#09172bc9;border-bottom:1px solid #243a54}
 .brand{gap:22px}
 #brand{font:700 30px/1 Arial;letter-spacing:-1.6px;gap:4px;align-items:start}
 sup{font-size:11px;letter-spacing:0;margin-top:2px}
-h1{font-size:18px;padding-left:22px;border-left:1px solid #385171;letter-spacing:1px}
-.topbuttons{gap:24px;color:#c0d0e5;font-size:13px}
+h1{font-size:1.25rem;padding-left:22px;border-left:1px solid #385171;letter-spacing:1px}
+.topbuttons{gap:24px;color:#c0d0e5;font-size:0.9375rem}
 #export{border-radius:10px;color:#c4e1ff;background:#163456;border:1px solid #31547b;padding:9px 15px}
 #export:hover{background:#224a77}
 .tools{margin:19px 0}
 nav{gap:5px;background:#09172b;padding:4px;border:1px solid var(--edge);border-radius:14px}
-nav button{border-radius:10px;min-height:36px;padding:0 clamp(12px,1.6vw,29px);color:#afc1d9;font-size:15px}
-nav b{font-size:12px;font-weight:600}
+nav button{border-radius:10px;min-height:36px;padding:0 clamp(12px,1.6vw,29px);color:#afc1d9;font-size:1.0625rem}
+nav b{font-size:0.875rem;font-weight:600}
 nav button[aria-pressed=true]{background:linear-gradient(125deg,#376fdb,#245dbd);color:white;box-shadow:0 2px 8px #02081752,inset 0 1px #a0ccff66}
-.preset{color:var(--muted);gap:12px;font-size:13px}
-select{background-color:#142842;border:1px solid #314966;border-radius:9px;padding:7px 8px;color:#d4e4fb;font-size:13px}
-.preset select{padding:9px 13px;min-width:202px;font-size:14px}
+.preset{color:var(--muted);gap:12px;font-size:0.9375rem}
+select{background-color:#142842;border:1px solid #314966;border-radius:9px;padding:7px 8px;color:#d4e4fb;font-size:0.9375rem}
+.preset select{padding:9px 13px;min-width:202px;font-size:1rem}
 .workspace,.results,.plots,.overview,.metrics{display:grid;min-width:0}
 .workspace{grid-template-columns:clamp(260px,21.5vw,324px) minmax(0,1fr);gap:16px}
 .panel,dialog{border:1px solid var(--edge);border-radius:18px;background:linear-gradient(130deg,#14263e,#101e32 65%);box-shadow:0 8px 23px #020b1717;min-width:0}
 .controls,.plot{display:flex;flex-direction:column}
 .controls{padding:19px 21px 15px}
-h2{font-size:16px;letter-spacing:.25px}
+h2{font-size:1.125rem;letter-spacing:.25px}
 .headline{min-height:32px}
-#resetBtn{color:var(--muted);font-size:13px;font-weight:500;gap:5px}
+#resetBtn{color:var(--muted);font-size:0.9375rem;font-weight:500;gap:5px}
 #resetBtn:hover{color:var(--fg)}
 #resetBtn svg{width:15px}
 #fields{flex:1;display:grid;grid-template-rows:repeat(7,1fr);margin:8px 0 5px}
 .field{display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:72px}
 .field>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.field label{color:#c9d9ed;font-weight:600;font-size:13px}
-.field label i{font:italic 13px Georgia,serif;margin-left:7px;color:#94aeca}
+.field label{color:#c9d9ed;font-weight:600;font-size:0.9375rem}
+.field label i{font:italic 0.9375rem Georgia,serif;margin-left:7px;color:#94aeca}
 .entry{display:flex;align-items:center;gap:5px;background:#0a192e;border:1px solid #2a425e;border-radius:8px;padding:4px 7px}
 .entry:focus-within{border-color:var(--blue)}
-.entry input{border:none;background:transparent;color:#ecf5ff;appearance:textfield;-moz-appearance:textfield;text-align:right;padding:0;width:50px;font:600 14px/1.35 var(--mono)}
+.entry input{border:none;background:transparent;color:#ecf5ff;appearance:textfield;-moz-appearance:textfield;text-align:right;padding:0;width:50px;font:600 1rem/1.35 var(--mono)}
 .entry input:focus{outline:0}
 .entry input::-webkit-inner-spin-button,.entry input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.entry span{font-size:12px;color:#94b7d8;min-width:24px;text-align:center}
+.entry span{font-size:0.875rem;color:#94b7d8;min-width:24px;text-align:center}
 input[type=range]{appearance:none;width:100%;margin:0;height:21px;background:transparent;cursor:pointer;accent-color:var(--blue)}
 input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#529ffd var(--pct),#2c4159 var(--pct));border-radius:6px}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:#dbedff;border:3px solid #509bff;box-shadow:0 0 0 4px #4f99ff18;border-radius:50%;margin-top:-5px}
 input[type=range]::-moz-range-track{height:4px;background:#2c4159}
 input[type=range]::-moz-range-progress{height:4px;background:#529ffd}
-.status{border-top:1px solid var(--edge);padding-top:14px;gap:7px;color:var(--cyan);font-size:12px}
+.status{border-top:1px solid var(--edge);padding-top:14px;gap:7px;color:var(--cyan);font-size:0.875rem}
 .status i{background:currentColor;width:7px;height:7px;box-shadow:0 0 10px #42e2d068;border-radius:50%}
 .status span:last-child{margin-left:auto;color:var(--muted)}
 .results{gap:16px;grid-template-rows:auto 1fr}
 .overview{grid-template-columns:1.36fr 1fr;align-items:stretch}
 .schema{padding:15px 20px 10px;min-width:0;border-right:1px solid var(--edge);display:flex;flex-direction:column}
-#stage{font-size:12px;color:var(--cyan);background:#153a45;padding:4px 9px;border-radius:7px;white-space:nowrap}
+#stage{font-size:0.875rem;color:var(--cyan);background:#153a45;padding:4px 9px;border-radius:7px;white-space:nowrap}
 #circuitView{display:flex;justify-content:center;align-items:center;flex:1;position:relative;min-height:162px;background:radial-gradient(#749abe21 1px,transparent 1px) center/15px 15px}
 #circuitView svg{width:100%;height:100%;position:absolute;max-height:225px}
 
@@ -77,40 +77,40 @@ input[type=range]::-moz-range-progress{height:4px;background:#529ffd}
 #circuitView .open,#circuitView .live .closed{display:inline}
 #circuitView .closed,#circuitView .live .open{display:none}
 .metrics{grid-template-columns:repeat(2,1fr);align-content:center;gap:24px 10px;padding:18px clamp(15px,2.2vw,36px)}
-.metrics span{font-size:12px;color:var(--muted);font-weight:600}
+.metrics span{font-size:0.9375rem;color:var(--muted);font-weight:600}
 .metrics strong{display:block;font:600 clamp(21px,1.9vw,32px)/1.25 var(--mono);letter-spacing:-1px;white-space:nowrap;margin-top:6px}
-.metrics small{font:500 13px "Microsoft YaHei",sans-serif;letter-spacing:0;margin-left:5px;color:#afc7e0}
+.metrics small{font:500 0.9375rem "Microsoft YaHei",sans-serif;letter-spacing:0;margin-left:5px;color:#afc7e0}
 #meanV{color:var(--cyan)}
 #ripI{color:var(--gold)}
 .plots{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .plot{padding:15px 17px 12px;min-height:clamp(405px,49vh,550px)}
 .plot .headline{padding:0 1px 12px;flex-wrap:wrap}
-.opts select{padding:5px 6px;font-size:12px}
+.opts select{padding:5px 6px;font-size:0.875rem}
 .zoom{color:#a7bbd6;width:28px;height:28px;border-radius:5px}
 .zoom:hover,.ruler button:hover{background:#283e5a;color:white}
-.graph{flex:1;position:relative;min-height:302px;background:#0b192d;border-radius:10px;overflow:hidden;touch-action:pan-y}
+.graph{flex:1;position:relative;min-height:338px;background:#0b192d;border-radius:10px;overflow:hidden;touch-action:pan-y}
 canvas{position:absolute;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
 canvas:focus-visible{outline-offset:-2px}
 .ruler{gap:6px;padding-top:11px}
 .ruler button{font:22px/1 Arial;width:28px;height:28px;color:#bdd3ee;background:#1a2f4a;border-radius:7px}
-.ruler output{font:600 13px var(--mono);text-align:center;min-width:99px}
+.ruler output{font:600 1rem var(--mono);text-align:center;min-width:99px}
 .fixed-point .ruler output{color:var(--gold)}
 .fixed-point .graph{outline:1px solid #ffbf6a66}
-.ruler span{margin-left:auto;color:#92a9c6;font:12px var(--mono)}
-footer{color:#93a8c2;font-size:12px;padding:15px 1px 21px;flex-wrap:wrap}
+.ruler span{margin-left:auto;color:#92a9c6;font:0.875rem var(--mono)}
+footer{color:#93a8c2;font-size:0.875rem;padding:15px 1px 21px;flex-wrap:wrap}
 em{font-style:normal}
 dialog{padding:23px 26px;max-height:88dvh;width:min(540px,94%);color:var(--fg)}
 dialog::backdrop{background:#020914ab;backdrop-filter:blur(6px)}
-dialog h3{margin:17px 0 4px;font-size:15px;color:var(--blue)}
+dialog h3{margin:17px 0 4px;font-size:1.0625rem;color:var(--blue)}
 dialog p{margin:4px 0;line-height:1.75;color:#c9d9ec}
 #dismiss{font-size:25px;width:30px}
 body:has(.expanded){overflow:hidden}
 .plot.expanded{position:fixed;inset:4%;z-index:4;box-shadow:0 0 0 200vmax #020914e6;min-height:0}
 .expanded .graph{min-height:0}
-@media(min-width:1500px){.field{gap:10px}.field label{font-size:14px}.metrics span{font-size:14px}}
+@media(min-width:1500px){.field{gap:10px}.field label{font-size:1rem}.metrics span{font-size:0.9375rem}}
 @media(max-width:1140px){
  .wrap{width:96%}.workspace,.results,.plots{gap:12px}.workspace{grid-template-columns:244px minmax(0,1fr)}
- .controls,.plot,.schema{padding:13px}.metrics{padding:12px}.metrics strong{font-size:20px}.metrics small{font-size:11px}
+ .controls,.plot,.schema{padding:13px}.metrics{padding:12px}.metrics strong{font-size:20px}.metrics small{font-size:0.875rem}
  .schema .headline{flex-wrap:wrap;gap:3px}.overview{grid-template-columns:1.18fr 1fr}
  #circuitView{min-height:135px}
 }
@@ -118,16 +118,16 @@ body:has(.expanded){overflow:hidden}
  .workspace{grid-template-columns:1fr}
  .controls{padding:12px 18px}.status{display:none}
  #fields{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:6px 16px;margin:4px 0}
- .entry{padding:4px}.entry input{width:38px}.entry span{min-width:20px}
+ .entry{padding:4px}.entry input{width:44px}.entry span{min-width:20px}
  .field{min-height:60px;gap:3px}.field label i{display:none}.tools{margin:13px 0}
- nav button{font-size:13px;padding:0 11px}.preset select{min-width:0;padding:8px}
+ nav button{font-size:0.9375rem;padding:0 11px}.preset select{min-width:0;padding:8px}
  .metrics strong{font-size:23px}.bar{height:60px}
 }
 @media(max-width:760px){
  .tools{flex-direction:column;align-items:stretch}.preset{justify-content:space-between}.preset select{flex:1}
- nav button{flex:1;font-size:13px;padding:0 4px}nav{gap:0}
- .brand{gap:10px}h1{font-size:15px;padding-left:10px}#brand{font-size:24px}
- .topbuttons{gap:12px}#export{padding:7px 10px}.topbuttons button,.topbuttons a{font-size:12px;gap:5px}
+ nav button{flex:1;font-size:0.9375rem;padding:0 4px}nav{gap:0}
+ .brand{gap:10px}h1{font-size:1.0625rem;padding-left:10px}#brand{font-size:24px}
+ .topbuttons{gap:12px}#export{padding:7px 10px}.topbuttons button,.topbuttons a{font-size:0.875rem;gap:5px}
  #fields{grid-template-columns:repeat(3,minmax(0,1fr))}
  .overview{grid-template-columns:1fr}.schema{border:0;border-bottom:1px solid var(--edge)}#circuitView{min-height:147px}
  .metrics{grid-template-columns:repeat(4,1fr);padding:14px}.metrics strong{font-size:19px}
@@ -136,28 +136,28 @@ body:has(.expanded){overflow:hidden}
 @media(max-width:590px){
  .wrap{width:94%}.bar{min-height:60px}.topbuttons{gap:9px}.brand h1{display:none}.topbuttons svg{width:15px}
  #fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 17px}
- .controls{padding:12px}.field>div{gap:4px}.field label{font-size:12px}.entry input{font-size:13px;width:38px}.entry span{font-size:11px}
+ .controls{padding:12px}.field>div{gap:4px}.field label{font-size:0.875rem}.entry input{font-size:1rem;width:38px}.entry span{font-size:0.875rem}
  .metrics{grid-template-columns:1fr 1fr;gap:14px 22px;padding:16px 21px}.metrics strong{font-size:23px}
  .panel{border-radius:14px}.plot{padding:12px}.schema{padding-bottom:2px}nav b{display:none}
  .plot.expanded{inset:1.5%}.ruler button{width:34px;height:32px}
  nav button{min-height:38px}input[type=range]{height:28px}
- .topbuttons a{font-size:0;gap:0}#stage{font-size:11px}h2{font-size:15px}
+ .topbuttons a{font-size:0;gap:0}#stage{font-size:0.875rem}h2{font-size:1.0625rem}
 }
 @media(max-width:380px){
  .field>div{align-items:flex-start;flex-direction:column}.entry{width:100%;justify-content:space-between}.entry input{width:70%;text-align:left;padding-left:6px}
- .field label i{display:inline}.topbuttons{gap:8px}.topbuttons svg{display:none}.topbuttons a{font-size:12px}
- nav button{font-size:12px}#stage{padding:4px}.ruler span{font-size:11px}
+ .field label i{display:inline}.topbuttons{gap:8px}.topbuttons svg{display:none}.topbuttons a{font-size:0.875rem}
+ nav button{font-size:0.875rem}#stage{padding:4px}.ruler span{font-size:0.875rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .categories{display:flex;align-items:stretch;gap:clamp(14px,2.2vw,44px);border-bottom:1px solid var(--edge);padding-top:5px;flex-wrap:wrap}
-.categories button{font-size:14px;color:#acbed7;position:relative;min-height:48px}
+.categories button{font-size:1rem;color:#acbed7;position:relative;min-height:48px}
 .categories button[aria-pressed=true],.categories button:hover{color:#88c9ff}
 .categories button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:5px;background:#62b1ff}
 .tools{margin:14px 0}
 nav{flex-wrap:wrap}
-nav button{font-size:14px;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
+nav button{font-size:1rem;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
 .preset{white-space:nowrap}
-#summary{font-size:12px;color:#a8bed8;line-height:1.6;padding-bottom:2px}
+#summary{font-size:0.875rem;color:#a8bed8;line-height:1.6;padding-bottom:2px}
 #fields{grid-template-rows:none;grid-auto-rows:1fr}
 .field{min-height:60px}
 #fields:has(>:nth-child(9)) .field{min-height:53px;gap:4px}
@@ -167,10 +167,10 @@ nav button{font-size:14px;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
 #basis{font-weight:500}
 .plot .headline{gap:5px}
 .entry input{width:46px}
-@media(max-width:1100px){.categories{gap:12px;justify-content:space-between}.categories button{font-size:13px}.field label i{display:none}.opts select{max-width:120px}}
-@media(max-width:980px){.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.categories button{min-height:36px}.entry input{width:40px}.preset select{max-width:165px}.tools{gap:8px}nav button{padding:0 8px;font-size:13px}}
-@media(max-width:760px){.preset select{max-width:none}.categories button{font-size:12px}.tools{margin:12px 0}nav button{font-size:12px;min-height:34px}#circuitView{min-height:135px}#stage{font-size:11px}.field label i{display:none}}
-@media(max-height:770px) and (min-width:981px){.bar{height:55px}.categories button{min-height:38px}.tools{margin:10px 0}.panel.plot{min-height:360px}.graph{min-height:265px}#circuitView{min-height:111px}.field{min-height:52px;gap:4px}.controls,.schema,.plot{padding:12px}}
+@media(max-width:1100px){.categories{gap:12px;justify-content:space-between}.categories button{font-size:0.9375rem}.field label i{display:none}.opts select{max-width:120px}}
+@media(max-width:980px){.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.categories button{min-height:36px}.entry input{width:40px}.preset select{max-width:165px}.tools{gap:8px}nav button{padding:0 8px;font-size:0.9375rem}}
+@media(max-width:760px){.preset select{max-width:none}.categories button{font-size:0.875rem}.tools{margin:12px 0}nav button{font-size:0.875rem;min-height:34px}#circuitView{min-height:135px}#stage{font-size:0.875rem}.field label i{display:none}}
+@media(max-height:770px) and (min-width:981px){.bar{height:55px}.categories button{min-height:38px}.tools{margin:10px 0}.panel.plot{min-height:360px}.graph{min-height:310px}#circuitView{min-height:111px}.field{min-height:52px;gap:4px}.controls,.schema,.plot{padding:12px}}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:no-preference){
  header{view-transition-name:masthead}
@@ -193,32 +193,32 @@ nav button{font-size:14px;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
 #circuitView .port{fill:#80c3ff}
 #circuitView .el-L text{fill:#ffcc81}
 #circuitView .el-C text{fill:#c1adff}
-#summary{font-size:12px;line-height:1.5}
+#summary{font-size:0.875rem;line-height:1.5}
 body:has(#detail[open]){overflow:hidden}
 #detail[open]{width:min(1360px,95vw);height:min(820px,92dvh);max-height:none;display:flex;flex-direction:column;gap:10px}
 #detail .opts{gap:6px}
 #detail .opts button{font-size:21px;height:34px;min-width:34px;color:#cfdef4;background:#203b59;border-radius:9px}
 #detail button:disabled{opacity:.36}
-#detail .opts #fit{font-size:13px;padding:0 10px}
+#detail .opts #fit{font-size:0.9375rem;padding:0 10px}
 #detail .opts #closeDiagram{margin-left:7px}
 #detail .headline{flex-wrap:wrap}
 #viewport{overflow:auto;flex:1;min-height:170px;background:#0b192c;border:1px solid var(--edge);border-radius:12px;overscroll-behavior:contain}
 #viewport #circuitView{width:var(--size,100%);height:var(--size,100%);min-height:0}
 #viewport.movable{cursor:grab;user-select:none}#viewport.movable:active{cursor:grabbing}
 #viewport #circuitView svg{max-height:none;width:96%;height:96%}
-#detail .legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#a2b8d2}
+#detail .legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;font-size:1rem;color:#a2b8d2}
 #detail .legend strong{padding:4px 9px;border-radius:6px;background:#153a45;color:var(--cyan)}
 #devices{color:var(--cyan);font-family:var(--mono)}
 #detail .ruler{padding-top:0;gap:12px}
 #sample{flex:1;min-width:42px}
 #instant{min-width:118px;color:var(--gold)}
-#diagramInfo{font-size:13px;color:var(--muted)}
-#readings{font:600 14px/1.7 var(--mono),"Microsoft YaHei",sans-serif;color:#bddcff}
+#diagramInfo{font-size:0.9375rem;color:var(--muted)}
+#readings{font:600 1rem/1.7 var(--mono),"Microsoft YaHei",sans-serif;color:#bddcff}
 @media(max-width:980px){#drawing{min-height:150px}}
 @media(max-width:600px){
  #detail[open]{padding:12px;gap:8px;width:97vw;height:94dvh}
- #detail .ruler{gap:5px}#instant{font-size:12px;min-width:94px}
- #readings,#diagramInfo,#detail .legend{font-size:12px}
+ #detail .ruler{gap:5px}#instant{font-size:0.875rem;min-width:94px}
+ #readings,#diagramInfo,#detail .legend{font-size:0.875rem}
  .schema .headline{gap:2px}.schema .opts{gap:3px}
 }
 @media(max-height:560px){#detail[open]{padding:9px 15px;gap:5px}#viewport{min-height:135px}#diagramInfo{display:none}}
@@ -234,13 +234,13 @@ body:has(#detail[open]){overflow:hidden}
 }
 /* Voltage-mode feedback */
 [hidden],body:not(.feedback) .closedOnly,.feedback #periods,.feedback #response,.feedback #logLabel,.feedback #detail .legend{display:none!important}
-#loopBar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 14px;color:#a6bed7;font-size:13px}
+#loopBar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 14px;color:#a6bed7;font-size:0.9375rem}
 .switcher{display:flex;gap:3px;border-radius:11px;padding:3px;background:#08182b;border:1px solid #2b435c}
-.switcher button{font-size:13px;border-radius:8px;color:#aec3dc;padding:7px 17px}
+.switcher button{font-size:0.9375rem;border-radius:8px;color:#aec3dc;padding:7px 17px}
 .switcher button[aria-pressed=true]{background:#23579f;color:#f2f9ff;box-shadow:inset 0 1px #ffffff27}
 #loopNote{flex:1;min-width:150px}
 #loopNote.warn{color:#ffbf78}
-.formulaJump,#toPlots,#retune{color:#91caff;font-size:13px}
+.formulaJump,#toPlots,#retune{color:#91caff;font-size:0.9375rem}
 #editor{margin:9px 0 5px}
 #editor button{flex:1}
 #feedbackFields{display:grid;flex:1;grid-auto-rows:1fr}
@@ -249,18 +249,18 @@ body:has(#detail[open]){overflow:hidden}
 #retune{margin:10px 0 4px;border:1px solid #355a80;border-radius:9px;min-height:35px;background:#173454}
 .feedback .metrics strong{font-size:clamp(18px,1.55vw,26px);letter-spacing:0}
 .feedback #circuitView svg{max-height:245px}
-#key{margin-left:auto;width:auto;height:auto;background:none;font:600 12px var(--mono),"Microsoft YaHei",sans-serif}
+#key{margin-left:auto;width:auto;height:auto;background:none;font:600 0.875rem var(--mono),"Microsoft YaHei",sans-serif}
 #key b:first-child,.zero{color:#50e6c7}
 #key b:last-child,.pole{color:#ffbd76}
 #analysis{margin-top:16px;padding:18px 22px;scroll-margin:16px}
 #marks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
-#marks button{background:#0c1b2e;border:1px solid #2e4965;border-radius:10px;font-size:13px;display:grid;text-align:left;padding:8px 12px;gap:2px;justify-content:start}
+#marks button{background:#0c1b2e;border:1px solid #2e4965;border-radius:10px;font-size:0.9375rem;display:grid;text-align:left;padding:8px 12px;gap:2px;justify-content:start}
 #marks button:not(:disabled):hover{background:#203e5d;border-color:currentColor}
 #marks button:disabled{cursor:default}
-#marks small{font:12px var(--mono),"Microsoft YaHei",sans-serif;color:#a4bcd4}
+#marks small{font:0.875rem var(--mono),"Microsoft YaHei",sans-serif;color:#a4bcd4}
 #formula{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 #formula section{padding:15px 18px;background:#09192b99;border:1px solid #29415d;border-radius:13px;min-width:0}
-#formula h3{color:#a6d5ff;font-size:14px;margin:0 0 8px}
+#formula h3{color:#a6d5ff;font-size:1.0625rem;margin:0 0 8px}
 /* Scientific notation: italic quantities, smaller upright indices. */
 :root{--math:"Times New Roman",Cambria,"Liberation Serif",serif}
 var{font-family:var(--math);font-style:italic;font-size:1.1em;white-space:nowrap;letter-spacing:normal}
@@ -272,15 +272,15 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 #circuitView .index{font-family:var(--math);font-size:13.5px;font-style:normal;baseline-shift:-4px}
 #responseSymbol{font:normal 16px var(--math);white-space:nowrap;color:#a8d7ff}
 #responseSymbol var{font-size:1.06em}
-#feedbackFields label var{font-size:17px}
+#feedbackFields label var{font-size:1.1875rem}
 .field label i{font-style:normal}
 #markerTip var,#marks small var,#readings var{font-size:1.22em}
 #markerTip{line-height:1.65}
-@media(max-width:430px){#responseSymbol{font-size:14px}.feedback #bodePlot .opts{gap:3px}}
-#formula .eq{display:flex;align-items:center;flex-wrap:wrap;gap:.28em 1em;font:17px/1.75 Cambria,Georgia,serif;margin:7px 0;color:#e0ebfc;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+@media(max-width:430px){#responseSymbol{font-size:1rem}.feedback #bodePlot .opts{gap:3px}}
+#formula .eq{display:flex;align-items:center;flex-wrap:wrap;gap:.28em 1em;font:1.25rem/1.75 Cambria,Georgia,serif;margin:7px 0;color:#e0ebfc;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;line-height:1.5}
 .frac>span:first-child{border-bottom:1px solid currentColor}
-#analysis p{font-size:13px;line-height:1.75;color:#afc4da;margin:7px 0}
+#analysis p{font-size:1rem;line-height:1.75;color:#afc4da;margin:7px 0}
 #analysis a{display:inline;color:#8acaff}
 #analysis .selected{border-color:#478fda}
 @media(max-width:980px){
@@ -290,15 +290,15 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
  #analysis{padding:14px}
 }
 @media(max-width:760px){
- #loopBar{gap:8px;font-size:12px}
+ #loopBar{gap:8px;font-size:0.875rem}
  #loopBar .switcher{flex:1}
  #loopBar .switcher button{padding:7px 8px;flex:1}
  #loopNote{order:3;flex-basis:100%}
  #feedbackFields{grid-template-columns:repeat(2,minmax(0,1fr))}
  #feedbackFields .entry input{width:60px}
- #analysis #formula .eq{font-size:15px}
+ #analysis #formula .eq{font-size:1.125rem}
  #formula section{padding:11px}
- .formulaJump{font-size:12px}
+ .formulaJump{font-size:0.875rem}
 }
 @media(max-width:430px){
  #loopBar .switcher{flex-basis:100%}
@@ -306,30 +306,30 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
  #feedbackFields{gap:4px 12px}
  #feedbackFields .entry input{width:54px}
  .feedback #stage{display:none}
- #key{gap:5px;font-size:11px}
+ #key{gap:5px;font-size:0.875rem}
 }
-#markerTip{position:absolute;pointer-events:none;background:#0a1b31f5;border:1px solid #42617e;box-shadow:0 5px 18px #0003;max-width:78%;padding:7px 10px;border-radius:9px;color:#d5e7ff;font:12px/1.55 var(--mono),"Microsoft YaHei",sans-serif}
+#markerTip{position:absolute;pointer-events:none;background:#0a1b31f5;border:1px solid #42617e;box-shadow:0 5px 18px #0003;max-width:78%;padding:7px 10px;border-radius:9px;color:#d5e7ff;font:0.875rem/1.55 var(--mono),"Microsoft YaHei",sans-serif}
 #marks button{scroll-margin:15px}
-@media(max-width:440px){#markerTip{font-size:11px;padding:5px 7px}}
+@media(max-width:440px){#markerTip{font-size:0.875rem;padding:5px 7px}}
 @media(max-height:830px) and (min-width:981px){
  .feedback #drawing{min-height:137px}.feedback #circuitView svg{max-height:172px}
  .feedback #loopBar{margin-bottom:10px}
- .feedback .plot{min-height:350px}.feedback .graph{min-height:255px}
+ .feedback .plot{min-height:350px}.feedback .graph{min-height:310px}
 }
 /* Control system and sampled frequency response */
 #levelBar,#benchmark,#strategies,#sweepKey{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 13px}
-#levelHint,#benchmark span,#principle,#proInfo,#proMath p{color:#a8bed8;font-size:13px;line-height:1.8}
+#levelHint,#benchmark span,#principle,#proInfo,#proMath p{color:#a8bed8;font-size:1rem;line-height:1.8}
 #levelBar .switcher button[aria-pressed=true]{background:#2467bb}
 #benchmark{margin:25px 0 13px;border-top:1px solid #2a425e;padding-top:20px}
 #benchmark button{margin-left:auto}
 #strategies{gap:6px}
-#strategies button{padding:7px 15px;border-radius:20px;color:#bbcee6;border:1px solid #2a425e;font-size:14px}
+#strategies button{padding:7px 15px;border-radius:20px;color:#bbcee6;border:1px solid #2a425e;font-size:1rem}
 #strategies button[aria-pressed=true]{background:#103c48;color:#81f7df;border-color:#348c8b}
 .proGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,23vw,342px);gap:14px;margin-bottom:14px}
 #advanced .panel{padding:16px 19px}
-#advanced .headline button,#benchmark button,#scan{color:#91cdff;font-size:13px}
+#advanced .headline button,#benchmark button,#scan{color:#91cdff;font-size:0.9375rem}
 #systemScroll{overflow:auto;margin:13px 0 8px;background-color:#09182c;background-image:radial-gradient(#23395588 .9px,transparent 1px);background-size:17px 17px;border-radius:12px;padding:6px}
-#systemMap{display:block;width:100%;min-width:790px;max-height:320px}
+#systemMap{display:block;width:100%;min-width:895px;max-height:320px}
 #systemMap path[stroke]{fill:none;stroke-width:2}
 #systemMap text{font:700 18px "Microsoft YaHei",sans-serif;fill:#edf5ff;text-anchor:middle;white-space:pre}
 #systemMap .minor,#systemMap .aqua{font-size:16px;fill:#b7d4f3;font-weight:500}
@@ -339,29 +339,29 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 .proTune .headline+.headline{margin:12px 0 7px}
 #advKnobs .field{gap:3px;min-height:60px}
 #advKnobs .field>div,#proValues>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#advKnobs label var{font-size:16px;color:#abd4ff}
+#advKnobs label var{font-size:1.125rem;color:#abd4ff}
 #advKnobs .entry input{width:49px}
 #sweepAlert:not(:empty){padding:11px 15px;margin-bottom:14px;border:1px solid #885d32;color:#ffca84;border-radius:10px;background:#2b2521}
-#sweepKey{font-size:12px;margin:10px 0;gap:12px;color:var(--blue)}
+#sweepKey{font-size:0.875rem;margin:10px 0;gap:12px;color:var(--blue)}
 #sweepKey b:before{content:'';display:inline-block;width:13px;height:3px;margin:0 5px 3px 0;border-radius:4px;background:currentColor}
 #sweepKey b:nth-child(2){color:var(--gold)}
 #sweepKey b:nth-child(3){color:var(--cyan)}
 #sweepKey b:last-child{color:var(--violet)}
 #sweepChart{background:#0a192e;border-radius:10px;cursor:crosshair;touch-action:pan-y}
 #sweepChart svg{display:block;width:100%;fill:none}
-#sweepChart text{font:12px var(--mono);fill:#a9c3df}
+#sweepChart text{font:14px var(--mono);fill:#a9c3df}
 #harmonics .ruler{display:flex;gap:8px}
 #freqRange{flex:1;min-width:30px}
-#harmonics #scan{width:74px;font-size:13px}
+#harmonics #scan{width:74px;font-size:0.9375rem}
 #proFreq{display:block;font:600 23px var(--mono);margin:18px 0 10px;color:var(--blue)}
-#proValues>div{border-bottom:1px solid var(--edge);color:#c7d9ed;min-height:42px;font-size:13px}
-#proValues strong{font:600 15px var(--mono)}
+#proValues>div{border-bottom:1px solid var(--edge);color:#c7d9ed;min-height:42px;font-size:0.9375rem}
+#proValues strong{font:600 1.0625rem var(--mono)}
 #proInfo,#proMath p{margin:12px 0 0}
-#derivation summary{cursor:pointer;font-weight:700;font-size:16px}
+#derivation summary{cursor:pointer;font-weight:700;font-size:1.125rem}
 #proMath{margin-top:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,388px),1fr));gap:12px}
 #proMath section{background:#0a192e;border:1px solid #29415d;border-radius:12px;min-width:0;padding:15px}
-#proMath h3{color:#a6d5ff;font-size:14px;margin-bottom:8px}
-#proMath section>div{font:17px/1.9 var(--math);color:#ebf4ff}
+#proMath h3{color:#a6d5ff;font-size:1.0625rem;margin-bottom:8px}
+#proMath section>div{font:1.25rem/1.9 var(--math);color:#ebf4ff}
 #proMath var{margin-right:.04em}
 @media(max-width:1120px){
  .proGrid{grid-template-columns:1fr}
@@ -370,16 +370,16 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 }
 @media(max-width:740px){
  #levelBar,#benchmark{gap:6px}#strategies{display:grid;grid-template-columns:repeat(3,1fr)}
- #strategies button{padding:8px 2px;font-size:12px}
+ #strategies button{padding:8px 2px;font-size:0.875rem}
  #advanced .panel{padding:12px}
- #advanced h2{font-size:14px}
+ #advanced h2{font-size:1rem}
  #advanced .headline{flex-wrap:wrap;gap:5px}
- #systemScroll:after{content:'左右滑动查看完整信号路径';position:sticky;left:4px;font-size:11px;color:var(--muted)}
+ #systemScroll:after{content:'左右滑动查看完整信号路径';position:sticky;left:4px;font-size:0.875rem;color:var(--muted)}
  #advKnobs,#proValues{grid-template-columns:1fr}
- #sweepKey{gap:7px;font-size:11px}
+ #sweepKey{gap:7px;font-size:0.875rem}
  #proMath section{padding:11px}
- #proMath section>div{font-size:16px}
- #levelHint{font-size:12px}
+ #proMath section>div{font-size:1.1875rem}
+ #levelHint{font-size:0.875rem}
 }
 #signalRow{display:flex;align-items:center;gap:18px}
 #edgePreview{flex:0 0 23%;min-width:150px;border-radius:9px;background:#08192e;padding:5px}
@@ -388,10 +388,77 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 #principle>div{margin-top:4px}
 @media(max-width:740px){#signalRow{display:block}#edgePreview{width:220px;max-width:100%;margin:12px auto}}
 
-#advanced.analog #systemMap{max-height:none;min-width:850px}
+#advanced.analog #systemMap{max-height:none;min-width:920px}
 #advanced.analog #sweepKey b:nth-child(2){color:#c6a6ff} #advanced.analog #sweepKey b:nth-child(3){color:#ffc478}
 #advanced.analog #scan,#advanced.analog #edgePreview{display:none}
 #advanced.analog #signalRow{display:block}
-#advanced.analog #proMath math{font-size:18px;color:#c1e0ff;overflow:auto;padding:12px 0}
+#advanced.analog #proMath math{font-size:1.25rem;color:#c1e0ff;overflow:auto;padding:12px 0}
 #advanced.analog #proValues button{color:#ffca80;border:1px solid #39506b;border-radius:6px;padding:5px}
 #advanced.analog #proValues div:last-child{display:flex;justify-content:space-between;gap:3px}
+/* Keep large text and values legible at tablet and phone widths. */
+#loopBar,.categories,nav,.headline,.ruler,#sweepKey,.topbuttons{flex-wrap:wrap}
+.bar{height:auto;min-height:66px;padding-block:9px}
+.topbuttons{row-gap:6px;justify-content:flex-end}
+.categories button{white-space:normal;line-height:1.35;padding:7px 2px}
+.tools nav{min-width:0}
+#drawing{min-height:clamp(195px,23vh,265px)}
+#drawing #circuitView svg{max-height:265px}
+#drawing #circuitView text{font-size:19px}
+#drawing #circuitView .symbol{font-size:21px}
+#drawing #circuitView .index{font-size:15px}
+.entry input{width:4em}
+#feedbackFields .entry input{width:5.5em}
+#marks button,#proValues>div{white-space:normal;overflow-wrap:anywhere}
+#proValues strong{white-space:nowrap}
+#proFreq{font-size:1.375rem}
+#proMath section>div,#analysis p,.field label{line-height:1.75}
+#proMath section>div{overflow-wrap:anywhere}
+#analysis p,#proMath p{color:#bfd1e7}
+#analysis .eq{row-gap:.55em}
+@media(min-width:981px){.workspace{grid-template-columns:clamp(282px,22vw,334px) minmax(0,1fr)}}
+@media(max-width:1170px){.plots{grid-template-columns:minmax(0,1fr)}.overview{grid-template-columns:1fr}.schema{border-right:0}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:980px){.plots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){
+ .field>div{flex-wrap:wrap}
+ #fields .field>div,#feedbackFields .field>div{flex-direction:column;align-items:flex-start;gap:3px}
+ #fields .entry,#feedbackFields .entry{width:100%}
+ #fields .entry input,#feedbackFields .entry input{min-width:0;flex:1;text-align:left;padding-left:5px}
+ #fields .field label i{display:inline}
+ .field{justify-content:flex-end}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #drawing{min-height:180px}
+}
+@media(max-width:590px){
+ .brand{flex:none}.bar{flex-wrap:wrap;gap:6px}
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px}
+ .categories button{min-height:45px}
+ .topbuttons a{font-size:.875rem}
+ .topbuttons svg{display:none}
+ #strategies{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #strategies button{min-height:42px}
+ .switcher button{white-space:normal}
+ #loopBar .switcher button{padding-inline:4px}
+ #drawing{min-height:150px}
+ .plot .ruler{gap:6px}
+ #advKnobs .field>div{flex-direction:row;align-items:center}
+ #advKnobs .entry{width:auto}
+ #advKnobs .entry input{width:4em;text-align:right}
+ #analysis #formula .eq{font-size:1.125rem}
+}
+@media(max-width:430px){
+ .topbuttons{width:100%;justify-content:space-between}
+ .topbuttons button,.topbuttons a{font-size:.9375rem;min-height:36px}
+ .bar{justify-content:center;padding-block:12px 6px}
+ #fields,#feedbackFields{column-gap:10px}
+ #formula section{padding-inline:10px}
+ #proValues strong{font-size:1rem}
+}
+@media(min-width:981px) and (max-width:1170px){
+ .controls{align-self:start}
+ .field,#feedbackFields .field,.feedback #fields .field{min-height:72px}
+}
+@media(max-width:350px){
+ #analysis{padding-inline:6px}
+ #formula section{padding-inline:7px}
+ #sweepKey{row-gap:6px}
+}

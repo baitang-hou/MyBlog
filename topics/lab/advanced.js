@@ -137,7 +137,7 @@ function analogPlot(){
   for(let f=10;f<5*fs;f*=10)for(let i=1;i<=9&&f*i<=5*fs;i++){
    const X=x(f*i);
    s+='<path stroke="'+(i===1?'#34526e':'#162e46')+'" d="M'+X+' '+top+'v156"/>';
-   if(j&&i===1&&X-prev>48&&end-X>32){s+=txt(X,417,f<1000?f:f/1000+'k','middle');prev=X}
+   if(j&&i===1&&X-prev>52&&end-X>38){s+=txt(X,417,f<1000?f:f/1000+'k','middle');prev=X}
   }
   if(j)s+=txt(end,417,'Hz');
   let d='',last=null;
@@ -160,7 +160,7 @@ function analogPlot(){
 function analogRead(i){
  const {rows,fs}=model;
  current=Math.max(0,Math.min(rows.length-1,i));
- const r=rows[current],X=48+(chart.clientWidth-66)*Math.log(r.f/10)/Math.log(fs/2);
+ const r=rows[current],X=50+(chart.clientWidth-68)*Math.log(r.f/10)/Math.log(fs/2);
  $('#proCursor')?.setAttribute('d','M'+(X+2)+' 38v357');
  bar.max=rows.length-1;bar.value=current;bar.style.setProperty('--pct',100*current/bar.max+'%');
  chart.setAttribute('aria-valuemax',bar.max);chart.setAttribute('aria-valuenow',current);chart.setAttribute('aria-valuetext',hz(r.f));
@@ -273,7 +273,7 @@ function plot(){if(analog)return model&&analogPlot();
   let last=-60;
   for(let f=10;f<=.49*fs;f*=10){
    drawing+=line(x(f),y0,x(f),y0+H);
-   if(j&&x(f)-last>38&&right-x(f)>40){drawing+=label(x(f),309,f<1000?f:f/1000+'k','middle');last=x(f)}
+   if(j&&x(f)-last>48&&right-x(f)>43){drawing+=label(x(f),309,f<1000?f:f/1000+'k','middle');last=x(f)}
   }
   if(j)drawing+=label(right,309,'Hz');
   for(const [fn,k] of traces)drawing+=`<path d="${rows.map((r,i)=>(i?'L':'M')+X(i).toFixed(2)+' '+y(fn(r)).toFixed(2)).join('')}" stroke="${color[k]}" stroke-width="2" stroke-linejoin="round"/>`;
