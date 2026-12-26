@@ -78,3 +78,7 @@
 @media(min-width:876px) and (min-height:780px){.bc-knobs:has(#kr1),.bc-knobs:has(#kramp),.bc-knobs:has(#kprobe){position:sticky;top:14px}}
 @media(max-width:680px){.bc-lesson .bc-eq{scrollbar-width:thin}.bc-table table{font-size:15px}.bc td,.bc th{padding:6px 9px}}
 .bc-network{background:white;padding:12px;border-radius:15px}.bc-network svg{display:block;max-width:580px;width:100%;margin:auto}
+.bc-cover .iv-entry{display:inline-block;border-radius:24px;background:#ffe4bd;padding:7px 19px;color:#103153;font-size:16px;margin:18px 14px 0 0}
+.bc-cover .iv-entry:hover{background:#fff0da;text-decoration:none}
+@media(max-width:1120px){.bc-cover #ph{display:block;margin-top:9px}}
+.bc-lesson .iv-back{display:inline-block;margin:16px 0 0;padding:10px 16px;background:#e2f2f5;border-radius:12px;color:#126d70;font-size:17px}
