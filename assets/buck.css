@@ -1,0 +1,80 @@
+.buck-page{background:#f3f7fc;color:#103153}
+.bc{font-size:17px;line-height:1.7;--accent:#135da0;--edge:#d9e4f0}
+.bc-width{width:min(1280px,92%);margin:auto}
+.bc-cover{background:radial-gradient(ellipse at 80% 120%,#185c7c,transparent 63%),linear-gradient(112deg,#0a2443,#10355d 80%);color:white}
+.bc-flex,.bc-line,.bc-caption,.bc-knobs label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.bc-flex{padding:35px 0}.bc-tag{font:bold 15px/1.5 Arial,sans-serif;letter-spacing:.16em;color:#70ead2}
+.bc h1,.bc h2,.bc h3,.bc p{margin:0}
+.bc h1{font-size:clamp(40px,4.4vw,66px);line-height:1.25;margin:10px 0 14px;letter-spacing:-.035em}
+.bc-cover p{color:#d2e4f7;font-size:clamp(17px,1.4vw,20px)}
+.bc button{border:0;background:transparent;padding:0;transition:color .18s,background .18s,box-shadow .18s}
+.bc button:disabled{cursor:default;opacity:.5}
+.bc #motion{font-size:15px;border:1px solid #ffffff57;border-radius:24px;padding:6px 16px;margin:20px 10px 0 0}
+#ph{font-size:15px;color:#b6eddc}
+#circuit{width:51%;max-width:610px}
+#current{animation:conduction .78s linear infinite}
+@keyframes conduction{to{stroke-dashoffset:-44}}
+.bc-path{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:white;border-radius:18px;padding:7px;box-shadow:0 7px 30px #0e346309;border:1px solid var(--edge);margin:24px 0 32px;scroll-margin-top:20px}
+.bc-path button{padding:13px 1px;border-radius:12px;font-size:18px}
+.bc-path small{font:bold 15px Arial;color:#607c99;margin-right:10px}
+.bc-path button.done small:before{content:'✓ '}
+.bc-path button:hover,.bc-opts button:hover,#quiz button:hover{background:#edf6ff}
+.bc-path [aria-pressed=true],.bc-path [aria-pressed=true]:hover,#play,#next{color:white;background:#123e6b}
+.bc-path [aria-pressed=true] small{color:#7de4d4}
+.bc h2{font-size:clamp(25px,2.6vw,36px);letter-spacing:-.035em;line-height:1.4}
+.bc a,#reset{color:var(--accent)}
+.bc a:hover,#reset:hover{text-decoration:underline}
+#hint{margin:8px 0 24px;color:#52708e}
+.bc-desk{display:grid;grid-template-columns:minmax(285px,30%) minmax(0,1fr);gap:18px;align-items:start}
+.bc-knobs,.bc-scope,.bc-result,.bc aside section{border-radius:22px;padding:26px;background:white;border:1px solid var(--edge);box-shadow:0 10px 36px #1b497007;min-width:0}
+.bc-knobs b{font-size:21px}#reset,#cond,#saved,#snapshot{font-size:15px}
+#cond{color:#557492;margin-top:16px}
+.bc-opts,#views,.bc-tools{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.bc-opts button,#views button,.bc-tools button,#quiz button{font-size:16px;line-height:1.45;border-radius:11px;padding:8px 12px}
+.bc-opts button,#quiz button{color:#205381;background:#f1f6fb;border:1px solid #dbe7f2;padding:8px 10px}
+.bc-opts [aria-pressed=true]{background:#d3ecff;color:#104b7a;border-color:#87badf}
+.bc-knobs label{margin:19px 0 0;gap:3px}
+.bc-knobs output{color:#1366ad;font-variant-numeric:tabular-nums}
+.bc input{width:100%;height:24px;margin:4px 0 0;accent-color:#1369ab;cursor:pointer}
+#play,#next{width:100%;padding:12px;border-radius:13px;margin-top:22px}
+#play:hover,#next:hover{background:#1c619d}
+.bc-scope{background:linear-gradient(130deg,#102f50,#091f37);color:white;border:0;overflow:hidden}
+#views{margin:0 0 20px}#views button,.bc-tools button{background:#ffffff0d;color:#d4e3f6}
+#views button:hover,.bc-tools button:hover,#motion:hover{background:#ffffff28}
+#views button[aria-pressed=true]{background:#b6f4e7;color:#073840}
+#meters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;color:#b4cce5;font-size:15px;line-height:1.45}
+#meters b{display:block;font-size:clamp(18px,1.5vw,23px);color:#fff;font-family:Arial,"Microsoft YaHei",sans-serif}
+.bc-caption{margin:20px 0 6px;font-size:16px}.bc-caption span{display:flex;flex-wrap:wrap;gap:13px}
+.bc-caption i{font-style:normal;font-size:15px}.bc-plot{position:relative}.bc-plot span{position:absolute;width:10px;height:10px;transform:translate(-50%,-50%);background:#fff;border-radius:50%;box-shadow:0 0 0 4px #e0fff740;pointer-events:none}
+.bc canvas{display:block;cursor:crosshair;width:100%;height:315px;touch-action:pan-y}.bc canvas.short{height:176px}
+.bc-read,#snapshot{font-size:15px;color:#b7cde5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.bc-read{min-height:26px}
+.bc-tools{justify-content:start;margin:18px 0 0;border-top:1px solid #ffffff21;padding-top:16px}#csv{margin-left:auto}
+#snapshot:not(:empty){padding-top:12px}
+.bc-empty{padding:50px 0}.bc-empty b{font-size:24px;color:#ffcd93}.bc-empty p{margin:15px 0}
+.bc-result{margin:18px 0 52px;color:#315670}
+.bc h3{font-size:23px;line-height:1.5;margin-bottom:12px;color:#103c61}
+#details p,.bc-foot p{margin-top:10px}
+.bc-table{overflow:auto;margin-top:14px}.bc table{border-collapse:collapse;min-width:65%;white-space:nowrap;text-align:left}
+.bc td,.bc th{padding:7px 16px;border-bottom:1px solid var(--edge)}.bc th{background:#eff6fd}
+#derive{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:6%;align-items:start}
+#derive .bc-tag{color:#13766c}#derive>div,.bc-lesson{min-width:0}
+.bc-lesson{font-size:18px;line-height:2.02;color:#284b68}.bc-lesson h3{display:flex;gap:13px;font-size:26px;margin:38px 0 15px}
+.bc-lesson h3:first-child{margin-top:20px}.bc-lesson h3:before{content:'';border-left:5px solid #36ad9f;border-radius:4px}
+.bc-lesson p{margin:14px 0}
+.bc-eq{overflow:auto;background:#fff;border:1px solid var(--edge);border-radius:15px;margin:14px 0;padding:20px;color:#0d3761;font-weight:400}
+.bc-eq math{font:normal 23px "Cambria Math","STIX Two Math",math;display:block math;width:max-content;min-width:100%;line-height:1.55}
+.bc-eq annotation{display:none}.bc-eq msub>:nth-child(2){font-style:normal}
+.bc aside{position:sticky;top:22px}.bc aside section+section{margin-top:16px}
+#quiz button{margin:12px 7px 0 0}#answer:not(:empty){color:#107060;margin-top:13px}
+#notes{width:100%;min-height:110px;resize:vertical;border:1px solid var(--edge);color:inherit;background:#f7faff;font:inherit;border-radius:12px;margin:10px 0 0;padding:10px}
+.bc-foot{font-size:16px;color:#516b85;border-top:1px solid #cfdeed;padding:32px 0;margin-top:40px}
+@media(max-width:1040px){.bc-path button{font-size:16px}.bc-path small{margin-right:5px}.bc-knobs,.bc-scope,.bc-result{padding:18px}#derive{gap:25px;grid-template-columns:minmax(0,1fr) 255px}.bc-path{gap:2px}.bc-opts button{font-size:15px;padding:7px}}
+@media(max-width:875px){.bc-path{grid-template-columns:repeat(3,1fr)}.bc-desk,#derive{grid-template-columns:100%}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#controls label{margin:0}#controls .bc-opts{grid-column:1/-1;margin:5px 0}#circuit{width:46%}.bc-flex p{max-width:340px}.bc-flex br{display:none}.bc aside{position:static}#meters b{font-size:19px}}
+@media(max-width:740px){.bc-width{width:93%}.bc-flex{justify-content:center;padding:24px 0 14px;gap:14px}.bc-flex>div{width:100%}.bc-flex p{max-width:100%}#circuit{width:100%;max-width:440px}.bc-path{padding:4px;margin:16px 0 22px}.bc-path button{padding:9px 0;font-size:15px}.bc-path small{display:block;font-size:13px;margin:0}.bc-knobs,.bc-scope,.bc-result{padding:16px;border-radius:17px}.bc-line a{font-size:16px}#meters{grid-template-columns:repeat(2,1fr)}.bc-tools button,#views button{font-size:15px;padding:7px 9px}#csv{margin-left:0}.bc-lesson{font-size:17px}.bc-lesson h3{font-size:22px}.bc-eq{padding:14px}.bc-eq math{font-size:21px}.bc canvas.short{height:170px}#hint{margin-bottom:16px}.bc-caption span{gap:9px}}
+@media(max-width:550px){#controls{grid-template-columns:100%}#ph{font-size:14px}.bc-knobs label{font-size:16px}.bc #motion{padding:6px 10px}.bc h1{font-size:36px}.bc-tag{font-size:13px}}
+
+#cue{border-top:1px solid var(--edge);margin-top:18px;padding-top:16px;font-size:16px;color:#395f80}
+#cue b{display:block;color:#0b796e;font-size:18px;margin-bottom:5px}
+@media(min-width:876px) and (min-height:780px){.bc-knobs:has(#kr1),.bc-knobs:has(#kramp),.bc-knobs:has(#kprobe){position:sticky;top:14px}}
+@media(max-width:680px){.bc-lesson .bc-eq{scrollbar-width:thin}.bc-table table{font-size:15px}.bc td,.bc th{padding:6px 9px}}
+.bc-network{background:white;padding:12px;border-radius:15px}.bc-network svg{display:block;max-width:580px;width:100%;margin:auto}
