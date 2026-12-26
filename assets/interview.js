@@ -49,7 +49,7 @@ function update(scroll=false,keep=false){
   txt('where',`第 ${number(q.id)} 题　/　${chapters[q.section]}`);txt('title',q.q);
   txt('star',stars.has(q.id)?'★ 已收藏':'☆ 收藏');$('star').setAttribute('aria-pressed',stars.has(q.id));txt('done',done.has(q.id)?'✓ 已掌握':'标为掌握');$('done').setAttribute('aria-pressed',done.has(q.id));
   if(!keep){txt('summary',q.short);draw(q);$('bodycopy').replaceChildren(...Array.from(q.body.children,c=>c.cloneNode(true)));txt('ask',q.ask);txt('answer',q.answer);$('explain').open=false;
-  show('related',q.lab);$('related').href='/buck/#'+q.lab;txt('related','去 Buck 第 0'+q.lab+' 课验证 ↗');show('oral',mode===2);show('reading',mode===0)}
+  show('related',q.lab);$('related').href='/buck/#'+q.lab;txt('related','实战课堂 · Buck 实验 0'+q.lab+' ↗');show('oral',mode===2);show('reading',mode===0)}
   for(const id of ['next','prev','shuffle'])$(id).disabled=pool.length<2;
   history.replaceState(null,'','#'+(mode===2?'oral':'q')+q.id);
  }

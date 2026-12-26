@@ -43,3 +43,6 @@
 .iv [data-stage="0"] .s2,.iv [data-stage="1"] .s2,.iv [data-stage="2"] :is(.s0,.s1,.classic){display:none}
 @media(max-width:850px){#qmenu{display:none}#jump:not([hidden]){display:block;width:100%;margin-top:8px;background:#edf7f6;color:#0c6659;border:0;text-overflow:ellipsis}}
 @media(max-width:480px){#drawing{overflow:auto}#drawing svg{min-width:430px}.iv figure figcaption:before{content:'可横滑或放大查看。 ';color:#146a71}}
+#bodycopy .iv-assumption{padding:14px 18px;border-radius:13px;background:#edf7f5;color:#264e56;font-size:17px;line-height:1.8}
+.iv-assumption strong{color:#066958;margin-right:14px}
+@media(max-width:480px){.iv-modes button{font-size:15px;padding-inline:1px}.iv-head p{font-size:15px}}

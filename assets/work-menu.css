@@ -40,8 +40,8 @@
  .site-header nav :is(nav>a,summary){padding-inline:1px}
  .site-header nav{padding-inline:2px}
 }
-/* Six destinations. Compact the secondary labels first. */
-@media(max-width:1599px){
+/* Four destinations. Compact the secondary labels first. */
+@media(max-width:1399px){
  body .site-header nav :is(nav>a,summary)>span{display:none}
  body .site-header nav :is(nav>a,summary){padding-inline:clamp(8px,1vw,16px)}
 }
@@ -55,9 +55,9 @@
  body .site-header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;height:auto;width:100%;padding:12px 4%;gap:8px}
  body .site-header .header-note{display:block;grid-area:1/2;justify-self:end;letter-spacing:0;font-size:.875rem;padding:0}
  body .site-header .wordmark{font-size:25px}
- body .site-header nav{display:grid;grid-column:1/-1;grid-template-columns:.85fr 1.2fr 1fr;width:100%;max-width:none;gap:2px;padding:4px;border-radius:21px;position:relative;inset:auto;transform:none}
- body .site-header nav :is(nav>a,summary){padding:8px 1px;min-height:36px;font-size:clamp(.9rem,3.85vw,1.05rem);justify-content:center;gap:4px;white-space:nowrap}
+ body .site-header nav{display:grid;grid-column:1/-1;grid-template-columns:.64fr 1.18fr 1fr 1fr;width:100%;max-width:none;gap:2px;padding:4px;border-radius:21px;position:relative;inset:auto;transform:none}
+ body .site-header nav :is(nav>a,summary){padding:8px 1px;min-height:36px;font-size:clamp(.875rem,4.05vw,1.0625rem);justify-content:center;gap:4px;white-space:nowrap}
  body .site-header .lab-link svg{display:none}
- .home-page .hero-content{padding-top:174px}
+ .home-page .hero-content{padding-top:134px}
  .work-menu[open]{z-index:4}
 }
