@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e59">
+  <title>MOSFET 双脉冲测试 · 工程案例 · 麦克斯韦爱上我</title>
+  <meta name="description" content="探头延迟几纳秒，损耗会差多少？">
+  <link rel="canonical" href="https://lovemaxwell.top/buck/interview/cases/pulse/index.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <style>@view-transition{navigation:auto}</style>
+  <link rel="stylesheet" href="/assets/site.css?v=menu1">
+  <link rel="stylesheet" href="/assets/work-menu.css?v=map1">
+  <script defer src="/assets/textbook.js?v=2"></script>
+  
+  <link rel="stylesheet" href="/assets/study.css?v=1">
+  
+  <script defer src="/assets/study-model.js?v=1"></script>
+  <script defer src="/assets/study.js?v=2"></script>
+  
+  
+  <link rel="stylesheet" href="/assets/textbook.css?v=2">
+  
+  
+  
+  
+  
+  
+  <script defer src="/assets/site.js?v=menu1"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="inner-page buck-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header">
+  <a class="wordmark" href="/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <nav aria-label="主导航">
+    <a href="/" >首页<span>HOME</span></a>
+    
+    <details class="work-menu">
+      <summary>内容导航<span>EXPLORE</span></summary>
+      <div class="work-links">
+        <a href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>博客</a>
+        <a href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>项目</a>
+        <a href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人简介</a>
+        <a href="/topics/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>专题</a>
+      </div>
+    </details>
+    <a class="lab-link" href="/topics/lab/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h4l4-9 5 18 4-9h5"/></svg>在线仿真<span>LAB</span></a>
+    <a class="buck-link" href="/buck/" >实战课堂<span>CLASS</span></a>
+    <a class="review-link" href="/buck/interview/" aria-current="page">面试复习<span>REVIEW</span></a>
+  </nav>
+  <span class="header-note">保持好奇，持续生长。</span>
+</header>
+
+  
+<main id="main" class="cs" data-study="pulse" style="--tone:#7055a0">
+<div class="cs-wrap">
+<div class="cs-nav">
+<a href="/buck/interview/#map" id="csBack">←　总思维导图</a>
+<nav aria-label="工程案例"><a href="/buck/interview/cases/buck/" ><span>01</span>Buck 环路</a><a href="/buck/interview/cases/opto/" ><span>02</span>隔离反馈</a><a href="/buck/interview/cases/pulse/" aria-current="page"><span>03</span>双脉冲</a></nav></div>
+<header class="cs-heading"><div><div class="cs-tag">工程案例　/　03</div>
+<h1>MOSFET 双脉冲测试</h1><p>探头延迟几纳秒，损耗会差多少？</p></div><div class="cs-anchors"><a href="#principle">原理图解 ↓</a><a href="#challenge">面试自测 ↓</a></div></header>
+<div class="cs-work">
+<section class="scope" aria-label="交互波形">
+<div class="cs-tabs"><div id="views"><button data-view="0" aria-pressed="true">第二次开通</button><button data-view="1" aria-pressed="false">第一次关断</button></div>
+<span>合成波形 · 非实测</span></div>
+<div id="readings"></div>
+<div class="cs-chart"><svg id="trace" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="波形图"></svg>
+<input id="pointer" type="range" aria-label="逐点读数" min="0" max="460" value="230"></div>
+<div id="sample" aria-live="off"></div>
+</section>
+<section class="controls"><div class="cs-tops"><h2>实验参数</h2><button id="reset">↺ 恢复默认</button></div>
+<div id="options"><button data-option="0">延迟 10 ns</button><button data-option="1">截短积分窗</button></div>
+<div id="sliders"></div>
+<div class="cs-observe"><b id="judgement"></b><p id="advice"></p></div>
+</section></div>
+<section id="principle" class="cs-block">
+<div class="cs-tag">01　/　读图</div>
+<h2>用两个脉冲定位换流过程</h2>
+<div class="cs-principle">
+<div><button class="cs-art" id="expand" aria-label="放大原理图">
+<svg viewBox="0 0 560 355" role="img" aria-label="MOSFET 双脉冲测试原理示意" fill="none" stroke="#244b6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="ar" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7z" fill="#244b6a" stroke="none"/></marker></defs>
+
+<path d="M79 97V25H433V54M79 143V212H433V177M335 25V41q-36 10 0 20q-36 10 0 20q-36 10 0 20V117H433V81M418 54H448M433 54L418 81H448Z"/>
+<circle cx="79" cy="120" r="23"/><text x="79" y="115">+</text><text x="79" y="137">−</text><text x="152" y="126">400 V</text>
+<path d="M433 117V129M433 177L409 133M433 177V212M433 117H483V140M472 140H494M483 140L472 163H494ZM483 163V197H433"/>
+<g fill="#244b6a"><circle cx="335" cy="25" r="3"/><circle cx="433" cy="117" r="3"/><circle cx="433" cy="129" r="3"/><circle cx="433" cy="177" r="3"/></g>
+<path d="M352 152H409" marker-end="url(#ar)" stroke-dasharray="4 5"/><text x="276" y="82">L</text><text x="475" y="80"><tspan font-style="italic">D</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">F</tspan></text><text x="523" y="186">DUT</text><text x="310" y="158">驱动</text>
+<path marker-end="url(#ar)" d="M293 50V100"/><path marker-end="url(#ar)" d="M451 129V154"/><text x="463" y="177"><tspan font-style="italic">i</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">D</tspan></text>
+<path d="M36 298H77V254H265V298H380V254H462V298H523" stroke-width="3.5" class="cs-signal"/>
+<path d="M265 241V309M380 241V309" stroke-dasharray="3 6"/>
+<text x="165" y="242">建立电流</text><text x="315" y="282">续流</text><text x="248" y="333">关断</text><text x="394" y="333">开通</text>
+</svg>
+<span>放大图 ↗</span></button><small>上图为低侧器件测试回路。下图门极指令仅表示事件顺序，时间未按比例绘制。</small></div>
+<div class="cs-steps">
+
+<h3>第一次关断</h3><p>第一脉冲建立电感电流。关断后电流转移至续流二极管，漏源电压上升。窗口内对漏极电压与电流的乘积积分。示意图中 DUT 以受控开关表示。</p>
+<h3>第二次开通</h3><p>电流从续流支路换回被测管。合成波形用三角脉冲表示额外换流电流。图中 0 ns 为各自换流事件的起点。</p>
+<div class="cs-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mn>1</mn></msub><msub><mi>t</mi><mn>2</mn></msub></msubsup><msub><mi>v</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>i</mi><mi>D</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">E=\int_{t_1}^{t_2}v_{DS}(t)\,i_D(t-\Delta t)\,\mathrm{d}t</annotation></semantics></math></span></div>
+<p>正延迟使电流波形右移。阴影是积分区间，1 kW × 1 ns = 1 µJ。</p>
+</div></div>
+</section>
+<section class="cs-block">
+<div class="cs-tag">02　/　验证</div>
+
+<h2>把通道延迟与积分窗口分开检查</h2>
+<p>先将延迟设为 0 ns，记录基准能量。保留同一窗口，把电流通道延迟设为 10 ns，分别观察开通和关断。恢复同步后缩短积分窗口，判断漏掉了哪段功率。</p>
+<div class="cs-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ε</mi><mo>=</mo><mfrac><mrow><mi>E</mi><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mi>E</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><mrow><mi>E</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\varepsilon=\frac{E(\Delta t)-E(0)}{E(0)}\times 100\%</annotation></semantics></math></span></div>
+<p>误差只反映同一窗口下的通道时差。窗口截短造成的遗漏需与完整窗口比较。器件间对比还需统一母线电压、换流电流、结温、驱动与续流条件。</p>
+<details><summary>查看合成波形与积分方法</summary><p>母线电压取 400 V。开通时电流在 18 ns 内升至设定值，额外峰值为设定值的 25%，电压在 14–48 ns 内线性下降。关断时电压在 34 ns 内上升，电流在 26–54 ns 内下降。每 0.25 ns 用辛普森法积分。模型忽略寄生振铃、导通压降和探头带宽，仅用于理解测量误差。</p><a href="https://map-assets.tek.com/map-assets/amr/pdf/AMR_PR_PDF_48W-74157-0_DoublePulseTesting-poster.pdf" target="_blank" rel="noopener noreferrer">Tektronix · 双脉冲测试时序 ↗</a></details>
+</section>
+<section id="challenge" class="cs-block"><div class="cs-tag">03　/　面试自测</div>
+<h2>电流通道延迟 10 ns，为什么开通能量和关断能量的偏差方向相反？</h2>
+<div class="cs-answers"><button data-answer="0">换流期间电压、电流重叠面积改变</button><button data-answer="1">电感储能发生变化</button><button data-answer="2">母线电压发生变化</button></div>
+<p id="verdict" role="status"></p></section>
+<div class="cs-foot"><div>关联知识　<a href="/buck/interview/#q23">米勒平台</a><a href="/buck/interview/#q24">MOSFET 选型</a><a href="/buck/interview/#q25">同步整流</a><a href="/buck/interview/#q26">SOA 与热应力</a></div><a href="/buck/interview/cases/buck/">下一例　Buck 环路 →</a></div>
+</div><dialog id="diagramView"><form method="dialog"><button>关闭 ×</button></form><div></div></dialog></main>
+
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
+
+</body>
+</html>

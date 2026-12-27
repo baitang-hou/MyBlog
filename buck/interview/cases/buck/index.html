@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e59">
+  <title>Buck 扫频与负载阶跃 · 工程案例 · 麦克斯韦爱上我</title>
+  <meta name="description" content="同一套补偿，频域与时域如何核对？">
+  <link rel="canonical" href="https://lovemaxwell.top/buck/interview/cases/buck/index.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <style>@view-transition{navigation:auto}</style>
+  <link rel="stylesheet" href="/assets/site.css?v=menu1">
+  <link rel="stylesheet" href="/assets/work-menu.css?v=map1">
+  <script defer src="/assets/textbook.js?v=2"></script>
+  
+  <link rel="stylesheet" href="/assets/study.css?v=1">
+  <script defer src="/assets/buck-engine.js?v=1"></script>
+  <script defer src="/assets/study-model.js?v=1"></script>
+  <script defer src="/assets/study.js?v=2"></script>
+  
+  
+  <link rel="stylesheet" href="/assets/textbook.css?v=2">
+  
+  
+  
+  
+  
+  
+  <script defer src="/assets/site.js?v=menu1"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="inner-page buck-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header">
+  <a class="wordmark" href="/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <nav aria-label="主导航">
+    <a href="/" >首页<span>HOME</span></a>
+    
+    <details class="work-menu">
+      <summary>内容导航<span>EXPLORE</span></summary>
+      <div class="work-links">
+        <a href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>博客</a>
+        <a href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>项目</a>
+        <a href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人简介</a>
+        <a href="/topics/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>专题</a>
+      </div>
+    </details>
+    <a class="lab-link" href="/topics/lab/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h4l4-9 5 18 4-9h5"/></svg>在线仿真<span>LAB</span></a>
+    <a class="buck-link" href="/buck/" >实战课堂<span>CLASS</span></a>
+    <a class="review-link" href="/buck/interview/" aria-current="page">面试复习<span>REVIEW</span></a>
+  </nav>
+  <span class="header-note">保持好奇，持续生长。</span>
+</header>
+
+  
+<main id="main" class="cs" data-study="buck" style="--tone:#165da8">
+<div class="cs-wrap">
+<div class="cs-nav">
+<a href="/buck/interview/#map" id="csBack">←　总思维导图</a>
+<nav aria-label="工程案例"><a href="/buck/interview/cases/buck/" aria-current="page"><span>01</span>Buck 环路</a><a href="/buck/interview/cases/opto/" ><span>02</span>隔离反馈</a><a href="/buck/interview/cases/pulse/" ><span>03</span>双脉冲</a></nav></div>
+<header class="cs-heading"><div><div class="cs-tag">工程案例　/　01</div>
+<h1>Buck 扫频与负载阶跃</h1><p>同一套补偿，频域与时域如何核对？</p></div><div class="cs-anchors"><a href="#principle">原理图解 ↓</a><a href="#challenge">面试自测 ↓</a></div></header>
+<div class="cs-work">
+<section class="scope" aria-label="交互波形">
+<div class="cs-tabs"><div id="views"><button data-view="0" aria-pressed="true">环路增益</button><button data-view="1" aria-pressed="false">负载阶跃</button></div>
+<span>CCM 平均模型</span></div>
+<div id="readings"></div>
+<div class="cs-chart"><svg id="trace" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="波形图"></svg>
+<input id="pointer" type="range" aria-label="逐点读数" min="0" max="460" value="230"></div>
+<div id="sample" aria-live="off"></div>
+</section>
+<section class="controls"><div class="cs-tops"><h2>实验参数</h2><button id="reset">↺ 恢复默认</button></div>
+<div id="options"><button data-option="0">低 ESR</button><button data-option="1">慢阶跃</button></div>
+<div id="sliders"></div>
+<div class="cs-observe"><b id="judgement"></b><p id="advice"></p></div>
+</section></div>
+<section id="principle" class="cs-block">
+<div class="cs-tag">01　/　读图</div>
+<h2>区分环路注入和负载扰动</h2>
+<div id="studyBuck"></div><details><summary>补充图解 · 小信号框图与注入端口</summary><div class="cs-principle">
+<div><button class="cs-art" id="expand" aria-label="放大原理图">
+<svg viewBox="0 0 560 355" role="img" aria-label="Buck 扫频与负载阶跃原理示意" fill="none" stroke="#244b6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="ar" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7z" fill="#244b6a" stroke="none"/></marker></defs>
+
+<circle cx="86" cy="102" r="20"/><circle cx="489" cy="102" r="20"/>
+<rect x="140" y="69" width="84" height="66" rx="9"/><rect x="254" y="69" width="74" height="66" rx="9"/><rect x="360" y="69" width="80" height="66" rx="9"/>
+<g marker-end="url(#ar)"><path d="M14 102H65"/><path d="M106 102H139"/><path d="M224 102H253"/><path d="M328 102H359"/><path d="M440 102H468"/><path d="M509 102H550"/><path d="M529 102V253H441"/><path d="M348 253H251"/><path d="M209 253H86V123"/><path stroke-dasharray="5 6" d="M489 36V81"/></g>
+<rect x="348" y="223" width="92" height="60" rx="9"/><circle cx="230" cy="253" r="21" stroke-dasharray="4 4"/><path d="M215 253q7 -18 15 0t15 0"/>
+<g fill="#244b6a" stroke="none"><circle cx="529" cy="102" r="4"/></g>
+<text x="33" y="86"><tspan font-style="italic">V</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">ref</tspan></text><text x="86" y="109">Σ</text><text x="60" y="83">+</text><text x="68" y="143">−</text>
+<text x="182" y="95">补偿器</text><text x="182" y="120"><tspan font-style="italic">G</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">c</tspan></text><text x="291" y="95">PWM</text><text x="291" y="120"><tspan font-style="italic">F</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">m</tspan></text><text x="400" y="95">功率级</text><text x="400" y="120"><tspan font-style="italic">G</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">vd</tspan></text>
+<text x="489" y="109">Σ</text><text x="463" y="80">+</text><text x="507" y="71">−</text><text x="473" y="24"><tspan font-style="italic">Z</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">o</tspan> Δ<tspan font-style="italic">I</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">o</tspan></text><text x="536" y="83"><tspan font-style="italic">V</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">o</tspan></text>
+<text x="394" y="258">采样 H</text><text x="176" y="229"><tspan font-style="italic">V</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">a</tspan></text><text x="286" y="229"><tspan font-style="italic">V</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">b</tspan></text><text x="230" y="310">交流注入点</text>
+</svg>
+<span>放大图 ↗</span></button><small>虚线标出测试端口。负载电流取流出电源为正。</small></div>
+<div class="cs-steps">
+
+<h3>扫频测量</h3><p>在反馈回路串入小扰动，保持直流通路。按图中极性取返回比，0 dB 处读取相位裕度。网页曲线来自连续平均模型。</p>
+<div class="cs-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>V</mi><mi>b</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>V</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><msub><mi>G</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><msub><mi>F</mi><mi>m</mi></msub><msub><mi>G</mi><mrow><mi>v</mi><mi>d</mi></mrow></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(s)=-\frac{V_{b}(s)}{V_{a}(s)}=G_c(s)F_m G_{vd}(s)H(s)</annotation></semantics></math></span></div>
+<h3>负载阶跃</h3><p>保持参考电压不变，负载电流线性增加。输出电压的跌落由闭环输出阻抗和负载频谱共同决定。切换「慢阶跃」后比较两种视图。</p>
+<div class="cs-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>Z</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>T</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></mfrac><mi mathvariant="normal">Δ</mi><msub><mi>I</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta V_o(s)=-\frac{Z_o(s)}{1+T(s)}\Delta I_o(s)</annotation></semantics></math></span></div>
+</div></div></details>
+</section>
+<section class="cs-block">
+<div class="cs-tag">02　/　验证</div>
+
+<h2>核对两份 LTspice 工程</h2>
+<p>输入 12 V、输出 5 V、开关频率 100 kHz、电感 100 µH。两份工程均以 5 kHz 和 70° 为设计目标。下表列出补偿计算的输入与推算值。</p>
+<div class="cs-table"><table><thead><tr><th>工程</th><th>增益输入</th><th>相位输入</th><th>所需幅值系数</th><th>相位提升</th></tr></thead><tbody><tr><td>开关模型 FRA</td><td>−20 dB</td><td>−153°</td><td>10.00</td><td>133°</td></tr><tr><td>负载阶跃</td><td>−18.4 dB</td><td>−130°</td><td>8.32</td><td>110°</td></tr></tbody></table></div>
+<div class="cs-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mfrac><msub><mi>G</mi><mrow><mi>f</mi><mi>c</mi></mrow></msub><mn>20</mn></mfrac></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><msub><mi>ϕ</mi><mrow><mi>b</mi><mi>o</mi><mi>o</mi><mi>s</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>P</mi><mi>M</mi><mo>−</mo><mi>P</mi><mi>S</mi><mo>−</mo><msup><mn>90</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">G=10^{-\frac{G_{fc}}{20}},\qquad \phi_{boost}=PM-PS-90^\circ</annotation></semantics></math></span></div>
+<p>先统一补偿阻容、调制增益、采样比和工作点，再比较扫频与阶跃。表中的参数来自工程指令，两份工程未在网页中运行。</p>
+<details><summary>查看网页模型与误差范围</summary><p>网页另取 220 µF、20 mΩ、3 A 静态负载和 40 mΩ 电感串联电阻。标称点按相同目标设计Ⅲ型补偿并锁定元件，调制与采样增益归一化。只改变 ESR、阶跃幅值或上升时间。</p><p>恢复时间取曲线最后一次进入 ±25 mV 并保持到 600 µs 的时刻。模型忽略限流、占空比饱和与离散开关效应。频率接近开关频率时需用开关模型复核。</p><p>圆圈表示补偿零点和 ESR 零点，叉号表示补偿极点和 LC 极点对的固有频率。相同频率的标记合并，原点积分极点与图外零极点省略。</p><p id="frequencies"></p></details>
+</section>
+<section id="challenge" class="cs-block"><div class="cs-tag">03　/　面试自测</div>
+<h2>两份工程的目标频率和裕度相同，可以直接用阶跃验证扫频结果吗？</h2>
+<div class="cs-answers"><button data-answer="0">可以，两个目标值已相同</button><button data-answer="1">先核对补偿元件与工作点</button><button data-answer="2">仅核对开关频率</button></div>
+<p id="verdict" role="status"></p></section>
+<div class="cs-foot"><div>关联知识　<a href="/buck/interview/#q8">电容选型</a><a href="/buck/interview/#q12">小信号线性化</a><a href="/buck/interview/#q13">闭环传递函数</a><a href="/buck/interview/#q14">补偿器设计</a></div><a href="/buck/interview/cases/opto/">下一例　隔离反馈 →</a></div>
+</div><dialog id="diagramView"><form method="dialog"><button>关闭 ×</button></form><div></div></dialog></main>
+
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
+
+</body>
+</html>

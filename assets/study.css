@@ -1,0 +1,90 @@
+body.buck-page{background:#f2f6fb}.cs{--hair:#d7e4ee;--soft:color-mix(in srgb,var(--tone) 8%,white);background:radial-gradient(ellipse 85% 550px at 83% 3%,var(--soft),transparent),linear-gradient(#f8fbfd 0,#f2f6fb 650px);padding:0 0 32px;font-size:17px;line-height:1.65}
+.cs-wrap{max-width:1280px;width:90%;margin:auto}
+.cs button{border:0;background:transparent;padding:0;font:inherit}
+.cs h1,.cs h2,.cs h3,.cs p{margin:0}
+.cs h1{font-size:clamp(32px,3.65vw,52px);line-height:1.32;letter-spacing:-.04em;margin:7px 0}
+.cs h2{font-size:clamp(22px,2vw,29px);line-height:1.5}
+.cs h3{font-size:20px}.cs p{font-weight:500;color:#395672;line-height:1.88}
+.cs-nav,.cs-heading,.cs-tabs,.cs-tops,.cs-foot,.controls label>span,.controls label small{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cs-nav{padding:16px 0;border-bottom:1px solid var(--hair)}
+.cs-nav>a,.cs-anchors a,.cs-foot a,.cs-block a{color:var(--tone)}
+.cs-nav nav,.cs-anchors,#views,#options,#sample{display:flex;gap:8px;align-items:center}
+.cs-nav nav a,.cs-anchors a,#views button,#options button{padding:8px 17px;border-radius:12px;font-size:16px;transition:.18s}
+.cs-nav nav span{font-size:14px;margin-right:8px;opacity:.75}
+.cs-nav nav a:hover,.cs-anchors a:hover,#views button:hover,#options button:hover{background:#e5eef7}
+.cs-nav nav [aria-current],.cs-nav nav [aria-current]:hover,#views button[aria-pressed=true]{background:var(--tone);color:#fff}
+.cs-heading{margin:30px 0 25px;align-items:end}
+.cs-heading p{font-size:19px}.cs-tag{font-size:15px;letter-spacing:2px;color:var(--tone)}
+.cs-anchors a,#options button{background:#ffffffb8;border:1px solid var(--hair)}
+.cs-work{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(318px,1fr);gap:20px}
+.scope,.controls,.cs-block{padding:26px;background:#fff;border:1px solid var(--hair);border-radius:24px;box-shadow:0 10px 35px #16375a06;min-width:0}
+.scope{display:flex;flex-direction:column;justify-content:space-between}
+.cs-tabs>span{font-size:15px;color:#56718b}
+#views{background:#eef4f8;border-radius:15px;padding:4px;gap:3px}
+#views button{padding:7px 15px}#views button:disabled{opacity:.45;cursor:not-allowed}
+#readings{margin:21px 0 15px;display:grid;grid-template-columns:repeat(3,1fr)}
+#readings>div{display:grid;align-content:start;line-height:1.4;padding-left:12%;border-left:1px solid var(--hair)}
+#readings>div:first-child{padding:0;border:0}
+#readings small{font-size:16px;color:#536d86}
+#readings b{font-size:clamp(21px,2.1vw,30px);letter-spacing:-.03em}
+.cs-chart,#readings,#sample,.controls{font-variant-numeric:tabular-nums}
+#trace{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+#trace text{font:600 14px var(--site-font)}
+.cs input{margin:0;display:block;width:100%;accent-color:var(--tone);cursor:pointer;height:24px}
+.cs #pointer{width:calc(100% - 65px);margin:0 0 0 46px}
+#sample{padding:12px;margin-top:10px;gap:10px 22px;justify-content:center;background:#f5f8fc;border-radius:12px;flex-wrap:wrap}
+#sample span{font-size:16px}
+.cs-tops h2{font-size:22px}
+.cs-tops button{font-size:15px;color:var(--tone)}
+#options{margin:18px 0;flex-wrap:wrap}
+#options button{padding:6px 12px;font-size:15px;border-radius:10px;color:var(--tone)}
+#sliders{display:grid;gap:19px;padding:6px 0 21px}
+.controls label small{font-size:13px;color:#647d91;font-weight:500}.controls label i{font-style:normal}
+.controls label output{color:var(--tone);white-space:nowrap}
+.controls label>span{margin-bottom:6px}
+.cs-observe{background:var(--soft);border-radius:15px;padding:16px 18px}
+.cs-observe b{font-size:17px;color:var(--tone)}
+.cs-observe p{font-size:16px;margin-top:5px;line-height:1.75}
+.cs-block{margin:22px 0;padding:clamp(22px,3.1vw,46px);scroll-margin-top:12px}
+.cs-block h2{margin:8px 0 24px}
+.cs-block p{margin:8px 0 16px;max-width:62em;font-size:18px}
+.cs-principle{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+.cs-principle>div{min-width:0}
+.cs .cs-art{display:block;width:100%;cursor:zoom-in;border:1px solid var(--hair);border-radius:18px;background:radial-gradient(#dce9f0 .9px,transparent 1px) 0 0 / 18px 18px,#fbfdff;padding:13px}
+.cs-art svg{display:block;width:100%}
+.cs-art text,#diagramView text{fill:#183c5a;stroke:none;font-family:Cambria,Georgia,var(--site-font);font-weight:600;font-size:19px;text-anchor:middle;font-style:normal}
+.cs-signal{stroke:var(--tone)}.cs-art+small{display:block;margin:13px 3px;color:#4d6a84;font-size:15px;font-weight:500}
+.cs-math{overflow:auto;text-align:center;margin:16px 0;padding:16px 8px;border-radius:12px;background:#f4f8fb;font:21px Cambria,serif}
+.cs-math math{margin:0 auto}
+.cs-math mi{font-style:normal;math-style:normal;text-transform:none}
+.cs-math msub>:nth-child(2),.cs-math msub>:nth-child(2) mi{font-style:italic}
+.cs-table{overflow:auto} .cs-table table{border-collapse:collapse;width:100%;min-width:575px;text-align:left}
+.cs-table th,.cs-table td{padding:13px 16px;border-bottom:1px solid var(--hair)}
+.cs-table th{background:#f2f7fc} .cs-table td{font-weight:500}
+.cs-block details{border-top:1px solid var(--hair);padding-top:14px}
+.cs-block summary{color:var(--tone);cursor:pointer}
+.cs-answers{display:flex;gap:12px;flex-wrap:wrap}
+.cs-answers button{border:1px solid var(--hair);border-radius:14px;padding:13px 20px;text-align:left}
+.cs-answers button:hover{background:var(--soft)}
+.cs-answers button[data-correct=true]{color:#00654d;background:#ddf6ed}
+.cs-answers button[data-correct=false]{color:#8c3c24;background:#fff1e9}
+#verdict:empty{display:none}#verdict{margin:17px 0 0}
+.cs-foot{flex-wrap:wrap;margin:25px 0}.cs-foot div{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:1080px){.cs-wrap{width:95%}.cs-work{gap:12px}.scope,.controls{padding:19px}.cs-principle{grid-template-columns:1fr;gap:20px}.cs-art{max-width:670px;margin:auto}.cs-anchors{display:none}#sample{gap:12px}}
+@media(max-width:860px){.cs-work{grid-template-columns:1fr}#sliders{grid-template-columns:repeat(2,1fr);gap:18px}.cs-heading{margin:21px 0}.cs-nav nav a{padding:7px 10px}.cs-wrap{width:94%}}
+@media(max-width:600px){
+.cs{font-size:16px}.cs-nav{align-items:start;flex-direction:column;padding:11px 0;gap:8px}
+.cs-nav nav{width:100%;justify-content:space-between;gap:4px}.cs-nav nav a{font-size:14px;padding:7px 6px;flex:1;text-align:center;white-space:nowrap}
+.cs-nav nav span{display:none}.cs-heading{margin:16px 0}.cs-heading p{font-size:16px}.cs h1{font-size:clamp(24px,6.9vw,34px)}
+.cs-tag{font-size:13px}.scope{padding:13px 10px}.cs-tabs{gap:5px;flex-wrap:wrap}.cs-tabs>span{font-size:12px}
+#views button{font-size:14px;padding:6px 8px}#readings{margin:16px 0}#readings small{font-size:13px}
+#readings b{font-size:clamp(15px,4.35vw,22px);white-space:nowrap}#readings>div{padding-left:7%}
+#trace text{font-size:12px}.cs #pointer{width:calc(100% - 39px);margin-left:32px}
+#sample{padding:8px 3px;gap:4px 10px;font-size:14px}#sample span{font-size:13px}
+#sliders{grid-template-columns:1fr;gap:14px}#options{margin:10px 0}#options button{padding:6px 10px}
+.cs-block{padding:20px 15px}.cs-block p{font-size:17px}.cs-block h2{margin-bottom:16px}.cs-art{padding:0}.cs-answers button{width:100%}.cs-math{font-size:18px}.cs-foot{font-size:15px}
+}
+.cs-art span{display:block;font-size:14px;color:var(--tone);text-align:right;padding:0 12px 6px}
+#diagramView{border:none;border-radius:20px;color:#143451;width:min(1080px,96vw);padding:14px}
+#diagramView::backdrop{background:#0c2842c9}#diagramView form{text-align:right;margin-bottom:6px}#diagramView div{overflow:auto}#diagramView svg{min-width:650px;width:100%;display:block}
+@media(max-width:600px){.cs .cs-art{padding:0}}

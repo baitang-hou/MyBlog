@@ -19,21 +19,25 @@ function draw(q){
  txt('caption',d.title);txt('desc',d.desc);$('drawing').replaceChildren(t.content.cloneNode(true));
  $('stages').replaceChildren();
  if(d.steps)d.steps.split('|').forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>changeStage(i);$('stages').append(b)});
- changeStage(0)
+ changeStage(0);Textbook.mount(q,changeStage)
 }
-$('zoom').onclick=()=>{txt('bigTitle',$('caption').textContent);txt('bigDesc',$('desc').textContent);$('magnify').replaceChildren($('drawing').cloneNode(true));$('magnify').firstChild.removeAttribute('id');$('big').showModal()};
+$('zoom').onclick=Textbook.zoom;
 $('close').onclick=()=>$('big').close();
 $('big').onclick=e=>{if(e.target===$('big'))$('big').close()};
 const match=q=>{const f=$('filter').value;return (f==='all'||f==='star'&&stars.has(q.id)||f==='done'&&done.has(q.id)||f==='todo'&&!done.has(q.id))&&q.search.includes(normalize($('query').value))};
 function update(scroll=false,keep=false){
  const filtered=qs.filter(match);
+ const tiles=all('.study-tile');
+ for(const t of tiles)t.hidden=$('filter').value!=='all'||!normalize(t.dataset.tags+t.textContent).includes(normalize($('query').value));
+ const casesMatch=tiles.some(t=>!t.hidden);
+ show('studyShelf',mode===3&&casesMatch);
  pool=filtered.filter(q=>section===-1||q.section===section);
  if(mode!==3&&pool.length&&!pool.some(q=>q.id===current))current=pool[0].id;
  all('[data-mode]').forEach((b,i)=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
  $('pick').value=section;
  all('#topics > button').forEach((b,i)=>{b.setAttribute('aria-pressed',section===i||section===-1&&mode!==1&&pool.length>0&&qs[current-1].section===i);b.querySelector('em').textContent=filtered.filter(q=>q.section===i).length});
  txt('count',done.size+' / '+qs.length);$('main').querySelector('progress').value=done.size;
- show('board',mode!==3);show('atlas',mode===3);
+ show('board',mode!==3);show('atlas',mode===3&&(!casesMatch||filtered.length));
  $('main').dataset.mode=mode;
  show('card',pool.length&&mode!==1);show('brief',pool.length&&mode===1);show('empty',!pool.length);
  txt('scope',(section<0?'所有主题':chapters[section])+' · '+pool.length+' 题');
@@ -48,7 +52,7 @@ function update(scroll=false,keep=false){
   if(scroll){
    const node=state.last&&visible.has(current)&&$('atlas').querySelector('[data-card="'+current+'"]');
    if(node){node.scrollIntoView({block:'center'});node.focus({preventScroll:true})}
-   else $('atlas').scrollIntoView({block:'start'});
+   else $(casesMatch?'studyShelf':'atlas').scrollIntoView({block:'start'});
   }
   return
  }
@@ -75,13 +79,16 @@ function update(scroll=false,keep=false){
   txt('where',`第 ${number(q.id)} 题　/　${chapters[q.section]}`);txt('title',q.q);
   txt('star',stars.has(q.id)?'★ 已收藏':'☆ 收藏');$('star').setAttribute('aria-pressed',stars.has(q.id));txt('done',done.has(q.id)?'✓ 已掌握':'标为掌握');$('done').setAttribute('aria-pressed',done.has(q.id));
   if(!keep){txt('summary',q.short);draw(q);
+  $('caseLinks').replaceChildren(...tiles.filter(t=>t.dataset.qs.split(',').includes(String(current))).map(t=>{
+   const a=document.createElement('a');a.href=t.href+'?q='+current;a.textContent='工程案例 · '+t.querySelector('strong').textContent;return a
+  }));
   const [, , , , ,topic,problem,hint,solution]=q.source.children;
   txt('practiceTitle',topic.textContent);txt('problem',problem.textContent);txt('solution',solution.textContent);
   $('unfold').open=false;$('revealResult').open=false;
   $('calc').replaceChildren(...Array.from(hint.children,n=>n.cloneNode(true)));
   txt('companion','关联知识 · '+qs[q.pair-1].label+' →');$('companion').href='#q'+q.pair;
   txtLocal(q);
-  state.last=current;$('bodycopy').replaceChildren(...Array.from(q.body.children,c=>c.cloneNode(true)));txt('ask',q.ask);txt('answer',q.answer);$('explain').open=false;
+  state.last=current;$('bodycopy').replaceChildren(...Array.from(q.body.children,c=>c.cloneNode(true)));txt('ask',q.ask);txt('answer',q.answer);$('explain').open=false;Textbook.renderText(q.id);
   show('related',q.lab);$('related').href='/buck/#'+q.lab;txt('related','实战课堂 · Buck 实验 0'+q.lab+' ↗');show('oral',mode===2);show('reading',mode===0)}
   for(const id of ['next','prev','shuffle'])$(id).disabled=pool.length<2;
   history.replaceState(null,'','#'+(mode===2?'oral':'q')+q.id);

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e59">
+  <title>TL431 与光耦反馈 · 工程案例 · 麦克斯韦爱上我</title>
+  <meta name="description" content="更换光耦后，原补偿还能用吗？">
+  <link rel="canonical" href="https://lovemaxwell.top/buck/interview/cases/opto/index.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <style>@view-transition{navigation:auto}</style>
+  <link rel="stylesheet" href="/assets/site.css?v=menu1">
+  <link rel="stylesheet" href="/assets/work-menu.css?v=map1">
+  <script defer src="/assets/textbook.js?v=2"></script>
+  
+  <link rel="stylesheet" href="/assets/study.css?v=1">
+  
+  <script defer src="/assets/study-model.js?v=1"></script>
+  <script defer src="/assets/study.js?v=2"></script>
+  
+  
+  <link rel="stylesheet" href="/assets/textbook.css?v=2">
+  
+  
+  
+  
+  
+  
+  <script defer src="/assets/site.js?v=menu1"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="inner-page buck-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header">
+  <a class="wordmark" href="/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <nav aria-label="主导航">
+    <a href="/" >首页<span>HOME</span></a>
+    
+    <details class="work-menu">
+      <summary>内容导航<span>EXPLORE</span></summary>
+      <div class="work-links">
+        <a href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>博客</a>
+        <a href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>项目</a>
+        <a href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人简介</a>
+        <a href="/topics/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>专题</a>
+      </div>
+    </details>
+    <a class="lab-link" href="/topics/lab/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h4l4-9 5 18 4-9h5"/></svg>在线仿真<span>LAB</span></a>
+    <a class="buck-link" href="/buck/" >实战课堂<span>CLASS</span></a>
+    <a class="review-link" href="/buck/interview/" aria-current="page">面试复习<span>REVIEW</span></a>
+  </nav>
+  <span class="header-note">保持好奇，持续生长。</span>
+</header>
+
+  
+<main id="main" class="cs" data-study="opto" style="--tone:#007d70">
+<div class="cs-wrap">
+<div class="cs-nav">
+<a href="/buck/interview/#map" id="csBack">←　总思维导图</a>
+<nav aria-label="工程案例"><a href="/buck/interview/cases/buck/" ><span>01</span>Buck 环路</a><a href="/buck/interview/cases/opto/" aria-current="page"><span>02</span>隔离反馈</a><a href="/buck/interview/cases/pulse/" ><span>03</span>双脉冲</a></nav></div>
+<header class="cs-heading"><div><div class="cs-tag">工程案例　/　02</div>
+<h1>TL431 与光耦反馈</h1><p>更换光耦后，原补偿还能用吗？</p></div><div class="cs-anchors"><a href="#principle">原理图解 ↓</a><a href="#challenge">面试自测 ↓</a></div></header>
+<div class="cs-work">
+<section class="scope" aria-label="交互波形">
+<div class="cs-tabs"><div id="views"><button data-view="0" aria-pressed="true">直流偏置</button><button data-view="1" aria-pressed="false">环路增益</button></div>
+<span>简化反馈模型</span></div>
+<div id="readings"></div>
+<div class="cs-chart"><svg id="trace" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="波形图"></svg>
+<input id="pointer" type="range" aria-label="逐点读数" min="0" max="460" value="230"></div>
+<div id="sample" aria-live="off"></div>
+</section>
+<section class="controls"><div class="cs-tops"><h2>实验参数</h2><button id="reset">↺ 恢复默认</button></div>
+<div id="options"><button data-option="0">低 CTR</button><button data-option="1">高 CTR</button><button data-option="2">慢光耦</button></div>
+<div id="sliders"></div>
+<div class="cs-observe"><b id="judgement"></b><p id="advice"></p></div>
+</section></div>
+<section id="principle" class="cs-block">
+<div class="cs-tag">01　/　读图</div>
+<h2>沿隔离边界核对反馈极性</h2>
+<div class="cs-principle">
+<div><button class="cs-art" id="expand" aria-label="放大原理图">
+<svg viewBox="0 0 560 355" role="img" aria-label="TL431 与光耦反馈原理示意" fill="none" stroke="#244b6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="ar" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7z" fill="#244b6a" stroke="none"/></marker></defs>
+
+<path d="M246 18V330" stroke-dasharray="5 7" stroke="#87a2b0"/>
+<text x="74" y="35">初级</text><text x="495" y="35">次级</text>
+<path d="M135 48V66l-9 6 18 12 -18 12 18 12 -9 6V164L105 184M105 164V224M105 205L135 226V293" />
+<path marker-end="url(#ar)" d="M114 211L134 225"/><path d="M135 141H40M117 293h36m-30 7h24m-18 7h12"/>
+<circle cx="135" cy="141" r="4" fill="#244b6a"/>
+<text x="135" y="33">5 V</text><text x="81" y="95">1.5 kΩ</text><text x="52" y="126"><tspan font-style="italic">V</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">FB</tspan></text>
+<path d="M325 48H456V67l-9 6 18 12 -18 12 18 12 -9 6V220l-9 6 18 12 -18 12 18 12 -9 6V293H325V254M325 48V66l-9 6 18 12 -18 12 18 12 -9 6V150M309 150H341L325 179Z M309 179H341 M325 179V237M309 237H341M309 254H341L325 237Z" />
+<path d="M309 237v-6M341 237v6M333 250L379 202H456"/>
+<circle cx="456" cy="202" r="4" fill="#244b6a"/>
+<path d="M372 293h36m-30 7h24m-18 7h12"/>
+<g marker-end="url(#ar)" stroke-dasharray="4 5"><path d="M295 149L176 186"/><path d="M295 174L176 211"/></g>
+<text x="389" y="33">12 V</text><text x="383" y="93"><tspan font-style="italic">R</tspan><tspan font-style="normal" baseline-shift="-22%" font-size="75%">LED</tspan></text><text x="383" y="171">LED</text><text x="397" y="190">REF</text><text x="285" y="269">TL431</text><text x="222" y="134">CTR</text>
+<text x="120" y="337">初级地</text><text x="391" y="337">次级地</text>
+</svg>
+<span>放大图 ↗</span></button><small>虚线为隔离边界。只画直流偏置通路，省略交流补偿网络。</small></div>
+<div class="cs-steps">
+
+<h3>先求所需的光耦电流</h3><p>初级上拉电源 5 V，电阻 1.5 kΩ，目标反馈电压 2 V。集电极需吸收 2 mA。CTR 代入比值，例如 80% 取 0.8。</p>
+<div class="cs-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>1.5</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><msub><mi>I</mi><mi>F</mi></msub><mo>=</mo><mfrac><msub><mi>I</mi><mi>C</mi></msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_C=\frac{(5-2)\,\mathrm{V}}{1.5\,\mathrm{k\Omega}},\quad I_F=\frac{I_C}{\mathrm{CTR}}</annotation></semantics></math></span></div>
+<h3>再检查次级余量</h3><p>输出 12 V，LED 正向压降取 1.2 V。示例要求阴极电流至少 1 mA，阴极电压至少 2.5 V。无旁路支路时，阴极电流等于 LED 电流。</p>
+<div class="cs-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>K</mi><mi>A</mi></mrow></msub><mo>=</mo><mn>10.8</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><msub><mi>R</mi><mrow><mi>L</mi><mi>E</mi><mi>D</mi></mrow></msub><msub><mi>I</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">V_{KA}=10.8\,\mathrm{V}-R_{LED}I_F</annotation></semantics></math></span></div>
+</div></div>
+</section>
+<section class="cs-block">
+<div class="cs-tag">02　/　验证</div>
+
+<h2>偏置成立后再分析环路</h2>
+<p>输出电压升高时，TL431 增大阴极电流，LED 变亮，初级反馈电压降低。此处假设控制器的反馈电压越低，占空比越小。</p>
+<div class="cs-math" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>K</mi><mo>⋅</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">R</mi></mrow></mrow><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mfrac><mi>s</mi><msub><mi>ω</mi><mi>p</mi></msub></mfrac><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mfrac><mi>s</mi><msub><mi>ω</mi><mrow><mi>o</mi><mi>p</mi></mrow></msub></mfrac><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">T(s)=\frac{K\cdot \mathrm{CTR}}{s(1+\frac{s}{\omega_p})(1+\frac{s}{\omega_{op}})}</annotation></semantics></math></span></div>
+<p>示例用Ⅱ型补偿的零点抵消功率级的单极点，剩余高频极点为 20 kHz。取 K ≈ 2.036 × 10⁴ s⁻¹，标称 CTR 为 100%，光耦极点为 8 kHz，对应穿越频率 3 kHz。</p>
+<details><summary>模型适用条件与器件选型</summary><p>假设小信号电流增益等于直流 CTR，使用固定的归一化环路增益。限流电阻只用于核对偏置。实际设计还要考虑电阻对动态增益的影响、偏置及温度下的增量 CTR、光耦饱和及 TL431 的具体型号。若偏置不成立，不显示相位裕度。</p><a href="https://www.ti.com/document-viewer/lit/html/SSZTCW5/GUID-176CD139-5619-4F61-9C64-F032884185A1" target="_blank" rel="noopener noreferrer">TI · 隔离反馈与 CTR 容差 ↗</a></details>
+</section>
+<section id="challenge" class="cs-block"><div class="cs-tag">03　/　面试自测</div>
+<h2>CTR 降至 30%，限流电阻为 1.8 kΩ。应先检查什么？</h2>
+<div class="cs-answers"><button data-answer="0">直接提高穿越频率</button><button data-answer="1">先移动补偿零点</button><button data-answer="2">检查 LED 电流与阴极电压余量</button></div>
+<p id="verdict" role="status"></p></section>
+<div class="cs-foot"><div>关联知识　<a href="/buck/interview/#q14">补偿器设计</a><a href="/buck/interview/#q22">控制器读图</a><a href="/buck/interview/#q32">正激与反激</a><a href="/buck/interview/#q38">运放闭环增益</a></div><a href="/buck/interview/cases/pulse/">下一例　双脉冲 →</a></div>
+</div><dialog id="diagramView"><form method="dialog"><button>关闭 ×</button></form><div></div></dialog></main>
+
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
+
+</body>
+</html>
