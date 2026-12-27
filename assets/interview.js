@@ -14,12 +14,16 @@ function clock(){const seconds=Math.floor((elapsed+(timer?Date.now()-start:0))/1
 $('timer').onclick=()=>{if(timer)return stop();start=Date.now();timer=setInterval(clock,250);txt('timer','暂停计时')};
 $('reveal').onclick=()=>{stop();show('reading',true);show('oral',false);$('summary').scrollIntoView({block:'nearest'})};
 const changeStage=n=>{ $('drawing').dataset.stage=n;all('#stages button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i)) };
+const wide=matchMedia('screen and (min-width:1180px)');
+function dock(){if(wide.matches)$('board').append($('diagram'));else $('bodycopy').before($('diagram'))}
+dock();wide.addEventListener('change',dock);
 function draw(q){
+ $('diagram').scrollTop=0;
  const t=$('pic-'+q.fig),d=t.dataset;
  txt('caption',d.title);txt('desc',d.desc);$('drawing').replaceChildren(t.content.cloneNode(true));
  $('stages').replaceChildren();
  if(d.steps)d.steps.split('|').forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>changeStage(i);$('stages').append(b)});
- changeStage(0);Textbook.mount(q,changeStage)
+ changeStage(0);Textbook.mount(q,changeStage);window.ReviewCurves?.mount(q.id)
 }
 $('zoom').onclick=Textbook.zoom;
 $('close').onclick=()=>$('big').close();
@@ -112,7 +116,7 @@ all('[data-check]').forEach(b=>{b.checked=checks.has(b.dataset.check);b.onchange
 all('#topics > button').forEach((b,i)=>b.onclick=()=>{setSection(i);$('board').scrollIntoView({block:'start'})});
 all('[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;if(mode===3)section=-1;update(true)});
 function txtLocal(q){all('[data-to="bodycopy"]')[0].textContent=q.section===0?'准备要点':'原理与推导'}
-all('[data-to]').forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView({block:'start'}));
+all('[data-to]').forEach(b=>b.onclick=()=>{if(wide.matches&&b.dataset.to==='diagram'){$('diagram').scrollTop=0;$('zoom').focus({preventScroll:true})}else $(b.dataset.to).scrollIntoView({block:'start'})});
 $('resume').onclick=()=>choose(current);
 $('resetMap').onclick=()=>$('clear').click();
 all('[data-group]').forEach(b=>b.onclick=()=>{setSection(+b.dataset.group);$('board').scrollIntoView({block:'start'})});

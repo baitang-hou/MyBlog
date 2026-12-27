@@ -75,3 +75,154 @@ body.buck-page{--site-font:var(--roman);font-family:var(--roman)}
 .iv-quot>span+span{border-top:1.3px solid currentColor}
 .iv-quot var{font-size:1.04em!important;line-height:1.15}
 .eqnote>div{margin:.32em 0}
+/* Keep the circuit visible while reading the derivation. */
+.iv .iv-wrap{width:min(2080px,95%)}
+.iv #card{padding:clamp(18px,1.6vw,34px);font-size:18px;line-height:1.65}
+.iv #card :is(.iv-assumption,#summary,.iv-example,#problem,#calc,#solution,#answer,.iv-follow p){font-size:inherit;line-height:inherit}
+.iv #card var,.iv #plate var,.iv .iv-quot var,.iv .iv-quot{font-size:1em!important;line-height:1.15}
+.iv .iv-math math{font-size:20px}
+.iv .iv-math{padding:11px 8px;margin:9px 0;scrollbar-width:thin}
+.iv .worked-plot{display:block;width:100%;max-width:600px;margin:12px auto;font:16px var(--roman)}
+.iv .iv-example:has(.workthrough){padding:0;border:none}
+.iv .work-check{background:#eaf6f3;border-left:3px solid #15867b;border-radius:3px 10px 10px 3px;padding:10px 14px}
+.iv .workthrough p{margin:8px 0}
+.iv #diagram .cyHead{font-size:17px}
+.iv #diagram .note{line-height:1.52;font-size:17px}
+.iv #diagram .note:empty{display:none}
+.iv #diagram .bookView .switchRow button{padding:5px 12px}
+.iv #diagram .bookView .switchRow{margin:5px 0}
+.iv #diagram .bookView .cycles{margin-top:8px;padding-top:7px}
+.iv #diagram .bookView .note{margin:6px 0}
+@media screen and (min-width:1180px){
+ .iv .iv-grid{grid-template-columns:clamp(220px,15vw,288px) minmax(0,1fr);gap:clamp(12px,1.1vw,23px)}
+ .iv .iv-grid:has(#card:not([hidden]) #reading:not([hidden])){grid-template-columns:clamp(220px,15vw,288px) minmax(0,1fr) minmax(0,1.04fr)}
+ .iv #board>#diagram{margin:0;padding:14px 16px;position:sticky;top:90px;max-height:calc(100dvh - 103px);overflow:auto;scrollbar-width:thin;min-width:0;background:white}
+ .iv #board:not(:has(#card:not([hidden]) #reading:not([hidden])))>#diagram{display:none}
+ .iv #diagram .bookView svg.book{margin:auto;max-width:clamp(510px,74vh,820px)}
+ .iv #diagram .bookView .comp-pair svg.book{max-width:100%}
+ .iv #board aside{padding:15px 9px}
+ .iv #topics>button{font-size:16px;padding:10px 8px}
+ .iv #qmenu button{font-size:16px;padding:7px 9px}
+ .iv h2#title{font-size:clamp(23px,1.48vw,29px)}
+ .iv .iv-local button{padding:6px 9px}
+ .iv #diagram .iv-between{margin-bottom:6px}
+}
+@media screen and (max-width:850px){.iv #card{font-size:17px;padding:16px}.iv .iv-math math{font-size:19px}.iv .iv-wrap{width:94%}}
+.bookView .scaleRow:not(:empty){display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 4px;background:#ecf3f9;border-radius:11px;padding:4px}
+.iv .bookView .scaleRow button,.iv .bookView [data-near]{font-size:15px;color:#21547b;border-radius:8px;padding:5px 10px}
+.iv .bookView .scaleRow button[aria-pressed=true]{background:#153c60;color:white}
+.iv .bookView [data-near]{background:#e6f2f9;margin-left:auto}
+.iv .bookView .cyHead{display:flex;flex-wrap:wrap;align-items:center;gap:5px;justify-content:space-between}
+.iv .iv-math :is(mi,mtext)[mathvariant="normal"],.iv .iv-math mtext{font-style:normal!important}
+@media(min-width:1180px) and (max-width:1560px){.iv #board>#diagram{padding:12px}.iv #diagram .note{font-size:16px}.iv #plate .bookView button{font-size:15px}.iv .iv-grid:has(#card:not([hidden]) #reading:not([hidden])){grid-template-columns:218px minmax(0,1fr) minmax(0,1.10fr)}}
+@media screen and (min-width:1180px){
+ .iv #diagram .bookView{display:flex;flex-direction:column}
+ .iv #diagram .bookView>.note{order:5}
+ .iv #diagram .bookView .cyHead{margin:0 0 2px}
+ .iv #diagram .scaleRow:not(:empty){margin:4px 0}
+ .iv #diagram .bookView .cycles{margin-top:4px;padding-top:4px}
+ .iv #diagram .circuit[data-kind]:is([data-kind="vm"],[data-kind="avg"],[data-kind="peak"],[data-kind="hys"],[data-kind="cot"],[data-kind="v2"])>svg.book{max-width:clamp(440px,66vh,820px)}
+ .iv #diagram .bookView .cycles svg.book{max-width:clamp(470px,70vh,820px)}
+ .iv #diagram .bookView .note{padding:8px 12px}
+ .iv #diagram .circuit:has(.comp-pair)~.cycles:empty{display:none}
+}
+@media screen and (max-width:700px){
+ .iv .worked-plot{font-size:18px}
+ .iv .iv-math{padding:9px 6px}
+ .iv #plate .scaleRow button{font-size:14px;padding:5px 7px}
+}
+@media screen and (min-width:1180px) and (max-height:860px){
+ .iv #board>#diagram{padding:9px 12px}
+ .iv #board>#diagram .iv-between{margin-bottom:1px}
+ .iv #diagram .bookView .cyHead{font-size:15px;line-height:1.25}
+ .iv #diagram .bookView .switchRow,.iv #diagram .bookView .scaleRow:not(:empty){margin:2px 0}
+ .iv #diagram .bookView .switchRow button,.iv #diagram .bookView .scaleRow button{padding:3px 9px}
+ .iv #diagram .bookView .cycles{margin-top:3px;padding-top:4px}
+ .iv #diagram .bookView .cycles svg.book{max-width:clamp(440px,60vh,520px)}
+}
+/* The text occupies the primary track. Prevent the diagram from growing with the viewport. */
+@media screen and (min-width:1180px){
+ .iv .iv-wrap{width:min(1960px,95%);--navWidth:clamp(220px,16.5vw,334px);--plotWidth:clamp(416px,31.7vw,614px)}
+ .iv .iv-grid{grid-template-columns:var(--navWidth) minmax(0,1fr);gap:clamp(12px,1vw,22px)}
+ .iv .iv-grid:has(#card:not([hidden]) #reading:not([hidden])){grid-template-columns:var(--navWidth) minmax(0,1fr) var(--plotWidth)}
+ .iv #card{padding:clamp(20px,1.65vw,35px) clamp(21px,2vw,46px);line-height:1.66}
+ .iv #board>#diagram{padding:14px 15px;border-radius:18px}
+ .iv #board>#diagram .iv-between{font-size:17px}
+ .iv #board>#diagram .note{font-size:16px;line-height:1.54}
+ .iv #diagram .bookView .comp-pair{grid-template-columns:1fr;gap:6px}
+ .iv #diagram .comp-pair>div:first-child{display:grid;grid-template-columns:55% minmax(0,1fr);align-items:center;gap:5px;max-width:none}
+ .iv #diagram .knobs{gap:2px;padding:3px 0}
+ .iv #diagram .knobs label{grid-template-columns:27px 1fr 65px;gap:4px;font-size:16px}
+ .iv #diagram .knobs output{font-size:15px}
+ .iv #diagram .comp-pair .bode-box{max-width:470px;width:100%;margin:auto}
+ .iv #board aside{padding:17px 12px}
+ .iv #topics>button{padding:11px 10px}
+ .iv #diagram .switchRow button,.iv #diagram .stateRow button{padding:5px 10px}
+}
+@media screen and (min-width:1180px) and (max-width:1480px){
+ .iv .iv-wrap{width:97%;--navWidth:clamp(213px,16.7vw,248px);--plotWidth:clamp(410px,33.7vw,496px)}
+ .iv #board>#diagram{padding:10px}
+ .iv #board aside{padding:12px 6px}
+ .iv #topics>button,.iv #qmenu button{font-size:15px;padding:9px 6px}
+ .iv #diagram .comp-pair>div:first-child{grid-template-columns:49% 1fr}
+ .iv #card{padding:18px}
+}
+@media screen and (min-width:1650px){
+ .iv #card{font-size:19px}
+ .iv #topics>button,.iv #qmenu button{font-size:17px}
+ .iv #diagram .bookView .note{font-size:17px}
+}
+.iv #card .iv-math,.cs .cs-math{padding-block:14px;scrollbar-width:thin;scrollbar-color:#a5bdd3 transparent}
+.iv .iv-math math,.cs .cs-math math{math-style:normal;line-height:normal;font-family:"Cambria Math","STIX Two Math",math}
+:is(.iv,.cs) math mfrac{math-style:normal}
+:is(.iv,.cs) math mfrac>*, :is(.iv,.cs) math mfrac mfrac>*{math-depth:0}
+:is(.iv,.cs) math :is(msub,msup,msubsup)>:not(:first-child){math-depth:add(1)}
+:is(.iv,.cs) math :is(msub,msup,msubsup)>:not(:first-child) mfrac>*{math-depth:1}
+.iv .iv-quot,.cs .iv-quot{line-height:1.32;vertical-align:middle;white-space:nowrap;margin:.22em .12em}
+.iv .iv-quot>span,.cs .iv-quot>span{line-height:1.33;padding:.16em .18em .21em}
+.iv .iv-quot>span+span,.cs .iv-quot>span+span{padding-top:.18em}
+.iv .eqnote>div{display:flex;flex-wrap:wrap;align-items:center;column-gap:1em}
+.iv .eqnote .factor{display:inline-block;white-space:nowrap}
+.iv .iv-math:focus-visible{outline:2px solid #387db0;outline-offset:1px}
+.iv .iv-math math + math{margin-top:12px}
+.iv #card .iv-math{border:1px solid #e7eff5}
+@media(max-width:760px){.iv #card .iv-math{padding:12px 8px}}
+:is(.iv,.cs) .formula-row{display:flex;flex-wrap:wrap;gap:12px .8em;align-items:center;justify-content:safe center}
+:is(.iv,.cs) .formula-row math{min-width:auto;flex:0 0 auto;margin:0}
+:is(.iv,.cs) .formula-row math+math{margin-top:0}
+.iv .iv-math,.cs .cs-math{scroll-padding-inline:8px}
+.iv #diagram .circuit > svg.book,.iv #diagram .cycles > svg.book{overflow:visible}
+.iv #diagram .bookView .note{overflow-wrap:anywhere}
+.iv #diagram .iv-between strong{line-height:1.4}
+.iv #zoom{white-space:nowrap}
+.iv .trace-tabs,.iv .trace-controls{display:flex;flex-wrap:wrap;gap:4px}
+.iv .trace-tabs{padding:4px;background:#eef4fa;border-radius:12px;margin:10px 0}
+.iv .trace-tabs button{flex:1 1 auto;border-radius:9px;font-size:16px;padding:6px 9px;color:#3b5772}
+.iv .trace-tabs button[aria-pressed=true]{background:#173f63;color:white}
+.iv .trace-controls{margin-bottom:12px}
+.iv .trace-controls button{padding:5px 11px;background:#eaf3f6;color:#185672;border-radius:8px;font-size:16px}
+.iv .trace-controls button[aria-pressed=true]{background:#007568;color:white}
+.iv .trace-output{color:#264865;line-height:1.56;font-size:17px}
+.iv .trace-output p,.trace-output .explanation{margin-top:12px;padding:10px 14px;background:#eff7f7;border-radius:11px}
+.trace-output svg{display:block;width:100%;height:auto;font:17px var(--roman)}
+.trace-output .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px;justify-content:center}
+.trace-output .key span:before{content:'';display:inline-block;width:20px;height:3px;background:currentColor;vertical-align:middle;margin-right:6px}
+.iv .trace-output h4{font-size:18px;color:#183f60;margin:14px 0 7px}
+.iv #diagram.in-trace>:is(#plate,#legacyBody,#legacy){display:none}
+.iv .trace-output small{display:block;font:16px/1.55 var(--roman);color:#48647e;margin:7px 0}
+.iv .trace-view[hidden],.iv .trace-tabs[hidden]{display:none}
+.iv .trace-output .trace-readout{font:18px/1.4 var(--roman);padding:8px 10px;margin:10px 0 0;background:#f2f6fa;color:#16496f;text-align:center;border-radius:10px}
+#big .trace-output{max-width:850px;margin:auto}
+@media screen and (max-width:700px){
+ .iv #diagram .iv-between strong{font-size:16px}
+ .iv .trace-tabs button,.iv .trace-controls button{font-size:15px}
+ .iv #diagram .trace-output{font-size:16px}
+}
+@media screen and (max-width:400px){
+ .iv .iv-wrap{width:97%}
+ .iv #card{padding-inline:10px}
+ .iv #card #task details{padding-inline:6px}
+ .iv #card #task .iv-math{margin-inline:-5px}
+ .iv #card .iv-math{padding-inline:4px}
+ .iv #card .iv-math math{font-size:18px}
+}
