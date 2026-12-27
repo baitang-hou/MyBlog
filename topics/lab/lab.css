@@ -462,3 +462,5 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
  #formula section{padding-inline:7px}
  #sweepKey{row-gap:6px}
 }
+#circuitView .device .n-channel{color:#93aac3;stroke-width:2.15}
+#circuitView .device.live .n-channel{color:var(--cyan)}

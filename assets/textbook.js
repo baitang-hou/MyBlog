@@ -27,10 +27,11 @@ const src=(x,y1=66,y2=170)=>{const m=(y1+y2)/2;return path(`M${x} ${y1}V${m-5}m-
 // Local axis is drain (−x) to source (+x). The body is tied to S.
 function sw(x,y,a,on,flip=-1,body=false){
  const c=on?green:ink,b=body?green:ink;
- const fet=path('M-36 0H-18V-6M18 -6V0H36M-23 -6H-13M-5 -6H5M13 -6H23',c,2.15)
-  +path('M-22 -12H19M17 -12V-28M0 3H18V0',ink,2)
-  +'<path d="M0 -5L-4.2 4H4.2Z" fill="'+ink+'"/>'
-  +path('M-24 0V17H-8M8 17H24V0M-8 8V26M8 9L-8 17L8 25ZM-8 17H8',b,1.95);
+ // 1.08:1 outline. D and S are on the same axis. The bulk is shorted to S.
+ const fet=path("M-36 0H-14V-20M14 -20V0H36M-18 -20H-10M-4 -20H4M10 -20H18",c,2.05)
+  +path("M-18 -26H16V-38M0 -19V0H14",ink,2)
+  +'<path d="M0 -19L-5 -8H5Z" fill="'+ink+'"/>'
+  +path("M-24 0V17H-9M9 17H24V0M-9 8V26M9 8L-9 17L9 26ZM-9 17H9",b,1.95);
  return group('<g class="n-channel" data-on="'+on+'" transform="scale(1 '+flip+')">'+fet+'</g>',x,y,a)
 }
 function load(x,y,z,end,top=66,bot=170){
@@ -48,7 +49,7 @@ function amp(x,tag){
 function control(type){
  // Independent voltage and current error amplifiers, with series RC feedback.
  const sense=['avg','peak','hys'].includes(type);
- let s=dash('M7 186H639V374H7Z')+path('M22 302V94H38q8 -15 16 0H146')+label(81,149,'@v_dri',green)+
+ let s=dash('M7 186H639V374H7Z')+path('M22 302V104H38q8 -15 16 0H145')+label(85,149,'@v_dri',green)+
  (type==='hys'?'':path('M539 66H603V210M603 258V296M603 344V353')+dot(539,66)+R(603,234,90)+R(603,320,90)+ground(603,353)+dot(603,282)+label(627,240,'@R_a')+label(627,325,'@R_b')+label(578,261,'@v_fb',blue));
  if(sense)s+=`<ellipse cx="257" cy="66" rx="6" ry="13" fill="none" stroke="${blue}" stroke-width="2"/>`+dash('M257 80V157q14 13 0 26V195H'+(type==='peak'?338:367),blue)+label(308,146,'@R_s @i_L',blue);
  if(type!=='hys'&&type!=='cot'){
@@ -77,12 +78,14 @@ function control(type){
 }
 function buck(type,on,dead=false,idle=false){
  let s=src(46)+path('M46 66H93M165 66H291M371 66H415M46 170H415M213 66V82M213 154V170')+sw(129,66,0,on,-1)+sw(213,118,90,!on&&!dead&&!idle,-1,dead)+
- dot(213,66)+dot(213,170)+L(331,66)+load(415,432,0,539)+label(109,32,'@Q_1')+label(166,120,'@Q_2')+label(217,48,'@v_sw',blue)+label(331,40,'@L')+label(331,92,'+　@v_L　−')+arrow(264,105,315,105)+label(339,112,'@i_L',green)+arrow(451,84,451,133)+label(471,116,'@i_C',green);
+ dot(213,66)+dot(213,170)+L(331,66)+load(415,432,0,539)+label(109,32,'@Q_1')+label(265,129,'@Q_2')+label(217,48,'@v_sw',blue)+label(331,40,'@L')+label(331,92,'+　@v_L　−')+arrow(264,105,315,105)+label(339,112,'@i_L',green)+arrow(451,84,451,133)+label(471,116,'@i_C',green);
  if(!idle){
-  const route=(on?'M46 113V66H111V72H147V66H291':dead?'M213 170V142H230V94H213V66H291':'M213 170V136H207V100H213V66H291')+'q10 -29 20 0q10 -29 20 0q10 -29 20 0q10 -29 20 0H539V94M539 142V170H'+(on?46:213);
+  const route=(on?'M46 113V66H115V86H143V66H291':dead?'M213 170V142H230V94H213V66H291':'M213 170V132H193V104H213V66H291')+'q10 -29 20 0q10 -29 20 0q10 -29 20 0q10 -29 20 0H539V94M539 142V170H'+(on?46:213);
   s+=path(route,green,3.1,'class="flow"')
  }
+ s+=arrow(162,134,181,134,ink)+label(188,156,'@V_GS2');
  if(type)s+=control(type);
+ else s+=arrow(145,155,145,98,ink)+label(116,151,'@V_GS1');
  return svg(650,type?382:191,s,'同步 Buck 功率电路'+(type?'与控制网络':''))
 }
 
@@ -90,10 +93,10 @@ function buck(type,on,dead=false,idle=false){
 function trail(d,c=green){return path(d,c,3,'class="flow"')}
 function energy(type,on){
  const coil='q10 -29 20 0q10 -29 20 0q10 -29 20 0q10 -29 20 0',down='q29 10 0 20q29 10 0 20q29 10 0 20q29 10 0 20';
- const input='M32 113V66H100'+coil+'H238',fet='V100H232V136H238V170',out='H566V94M566 142V170';
+ const input='M32 113V66H100'+coil+'H238',fet='V104H218V132H238V170',out='H566V94M566 142V170';
  const cap=trail('M469 102V66'+out+'H469V134',blue);
- if(type==='four')return trail((on?'M23 122V30H166V58H160V94H166V127':'M166 225V197H160V161H166V127')+'H244'+coil+'H401V94H395V58H401V30H574V103.5M574 151.5V225H'+(on?23:166));
- if(type==='inv')return trail((on?'M32 113V66H122V72H158V66H238':'M566 94V66H238')+'V78'+down+'V170H'+(on?'32':'566V142'))+(on?trail('M469 134V170H566V142M566 94V66H469V102',blue):'');
+ if(type==='four')return trail((on?'M23 122V30H166V62H146V90H166V127':'M166 225V193H146V165H166V127')+'H244'+coil+'H401V90H381V62H401V30H574V103.5M574 151.5V225H'+(on?23:166));
+ if(type==='inv')return trail((on?'M32 113V66H126V86H154V66H238':'M566 94V66H238')+'V78'+down+'V170H'+(on?'32':'566V142'))+(on?trail('M469 134V170H566V142M566 94V66H469V102',blue):'');
  if(type==='sepic')return on?trail(input+fet+'H32')+trail('M352 170V158q29 -10 0 -20q29 -10 0 -20q29 -10 0 -20q29 -10 0 -20V66H304M296 66H238'+fet+'H352')+cap:
  trail(input+'H296M304 66'+out+'H32')+trail('M352 170V158q29 -10 0 -20q29 -10 0 -20q29 -10 0 -20q29 -10 0 -20V66H442');
  return on?trail(input+fet+'H32')+cap:trail(input+out+'H32')
@@ -103,7 +106,7 @@ function converter(type,n){
  if(['fly','forward'].includes(type)){
   const fw=type==='forward';
   let s=src(25,44,229)+path('M25 44H190V57M190 137V148M190 220V229H25M257 44V57M257 137V229H368M217 51V144M227 51V144M257 44H286M332 44H353')+sw(190,184,90,on,-1)+L(190,97,90)+L(257,97,-90)+dot(176,55,4)+dot(271,fw?55:139,4)+label(159,98,'@N_p')+label(290,98,'@N_s')+
-  label(151,208,'@Q')+diode(309,44,0,(fw?on:off)?green:ink)+label(309,24,'@D_1')+load(368,491,0,568,44,229)+label(154,125,'@v_p')+label(157,69,'+')+label(157,146,'−')+arrow(131,31,181,31)+label(156,21,'@i_p',green);
+  label(147,181,'@Q')+diode(309,44,0,(fw?on:off)?green:ink)+label(309,24,'@D_1')+load(368,491,0,568,44,229)+label(154,125,'@v_p')+label(157,69,'+')+label(157,146,'−')+arrow(131,31,181,31)+label(156,21,'@i_p',green);
   if(fw){
    s+=path('M100 44V57M100 137V158M100 204V229M353 44V114M353 160V229H257M353 44H381M461 44H491')+dot(353,44)+dot(353,229)+dot(100,44)+dot(100,229)+L(100,97,-90)+dot(86,138,4)+diode(100,181,-90,off?green:ink)+label(68,191,'@D_r')+label(67,94,'@N_r')+label(127,161,'@i_r',green)+arrow(124,214,124,172)+L(421,44)+label(421,16,'@L')+diode(353,137,-90,on?ink:green)+label(381,144,'@D_2')+label(372,81,'@v_rect')+arrow(400,72,450,72)+label(424,95,'@i_L',green);
   }else s+=path('M353 44H491')+label(357,119,'@L_m')+label(357,143,'折算至原边',ink,16)+arrow(385,70,452,70)+label(418,96,'@i_s',green);
@@ -261,7 +264,7 @@ function tank(phase){
  const on=phase===0;
  const s=src(35,29,223)+path('M35 29H168V38M168 110V144M168 216V223H35M168 127H217M297 127H327M359 127H589V152M589 200V223H168M438 127V135M438 215V223')+
   sw(168,74,90,on)+sw(168,180,90,!on)+dot(168,127)+dot(168,223)+L(257,127)+C(343,127)+L(438,175,90)+R(589,176,90)+dot(438,127)+dot(438,223)+
-  label(217,68,'@Q_1')+label(217,179,'@Q_2')+label(253,91,'@L_r')+label(343,100,'@C_r')+label(477,180,'@L_m')+label(622,182,'@R_ac')+label(208,115,'@v_sw',blue)+arrow(250,155,300,155)+label(324,163,'@i_r',green)+arrow(406,153,406,199)+label(380,182,'@i_m',green)+
+  label(217,68,'@Q_1')+label(217,179,'@Q_2')+label(253,91,'@L_r')+label(343,100,'@C_r')+label(477,180,'@L_m')+label(622,182,'@R_ac')+label(211,116,'@v_sw',blue)+arrow(250,155,300,155)+label(324,163,'@i_r',green)+arrow(406,153,406,199)+label(380,182,'@i_m',green)+
   label(524,153,'+')+label(524,183,'@v_p')+label(524,209,'−')+label(348,43,'@f = @f_r　　　 @L_n = 5　　　 @Q = 0.5',blue);
  return svg(660,243,s,'半桥 LLC 与基波等效负载')
 }
@@ -287,8 +290,8 @@ function tankWave(phase){
 function testSwitch(on){
  return svg(640,240,src(31,27,211)+path('M31 27H341V40M341 120V130M341 202V211H31M341 27H478V58M478 104V125H341M225 164H254M31 211H478V191M478 159V125')+
  sw(341,166,90,on,-1)+dot(341,27)+dot(341,125)+dot(341,211)+L(341,80,90)+diode(478,81,-90,on?ink:green)+C(478,175,90)+dot(478,125)+label(311,85,'@L')+label(510,85,'@D_F')+label(521,182,'@C_oss')+
- label(299,199,'@Q')+label(426,150,'+')+label(426,176,'@v_DS')+label(426,205,'−')+arrow(290,47,290,114)+label(268,85,'@i_L',green)+arrow(310,130,310,154)+label(294,146,'@i_D',green)+
- R(201,164)+path('M117 164H177')+path('M254 164H286V183H313',blue)+label(201,145,'@R_g')+label(111,151,'@V_drv')+label(249,194,'@v_GS',blue)+arrow(148,127,179,127)+label(162,115,'@i_g',green)+
+ label(296,203,'@Q')+label(426,150,'+')+label(426,176,'@v_DS')+label(426,205,'−')+arrow(290,47,290,114)+label(268,85,'@i_L',green)+arrow(303,130,303,154)+label(288,146,'@i_D',green)+
+ R(201,164)+path('M117 164H177')+path('M254 164H283V182H303',blue)+label(201,145,'@R_g')+label(111,151,'@V_drv')+label(249,194,'@v_GS',blue)+arrow(148,127,179,127)+label(162,115,'@i_g',green)+
  label(175,60,'低侧硬开关测试',ink,17),'低侧开关换流电路')
 }
 function gateWave(on){
@@ -361,11 +364,11 @@ function extra(id){
   let s=sw(511,186,90,true,-1)+path('M511 41V150M511 222V257H196M196 257V203M196 171V126H308M356 126H389M435 126H511M196 126V95M196 51V31M196 126H120V155H100M100 193H128')+
   R(332,126)+C(196,187,90)+diode(412,126)+dot(511,126)+dot(196,126)+ground(511,257)+
   `<circle cx="196" cy="73" r="22" fill="none" stroke="${ink}" stroke-width="2"/>`+arrow(196,62,196,85)+triangle(28,173,'CMP','+')+path('M28 173H12')+
-  label(196,20,'@V_CC')+label(252,78,'@I_chg')+label(243,112,'@v_DESAT',blue)+label(332,107,'@R_d')+label(412,103,'@D_s')+label(234,193,'@C_b')+label(143,202,'@V_th')+label(511,28,'漏极')+label(469,211,'@Q')+label(595,193,'@v_DS')+label(61,240,'故障输出',ink,16);
+  label(196,20,'@V_CC')+label(252,78,'@I_chg')+label(243,112,'@v_DESAT',blue)+label(332,107,'@R_d')+label(412,103,'@D_s')+label(234,193,'@C_b')+label(143,202,'@V_th')+label(511,28,'漏极')+label(463,188,'@Q')+label(595,193,'@v_DS')+label(61,240,'故障输出',ink,16);
   return [svg(640,286,s,'DESAT 导通压降检测'),'DESAT · 隔离次级检测电路','功率管 @Q 导通后，检测二极管 @D_s 将 @v_DESAT 钳位在 @v_DS 与检测支路压降之和。故障时 @D_s 截止，@I_chg 给 @C_b 充电。电压越过 @V_th 后比较器翻转。省略关断放电与隔离回传支路。']
  }
  if(id===37){
-  const s=path('M50 47H186V60M186 140V150M186 222V233H50V156M50 124V47M213 48V146M223 48V146M253 47V60M253 140V233H516V145M253 47H327M373 47H516V135M500 135H532M508 145H524')+L(186,100,90)+L(253,100,-90)+dot(172,57,4)+dot(267,145,4)+C(50,140,90)+diode(350,47)+sw(186,186,90,true,-1)+label(86,147,'@C_b')+label(78,79,'+ @V_b')+label(138,105,'@N_p')+label(291,105,'@N_s')+label(145,211,'@Q_r')+label(348,26,'@D_r')+label(563,145,'@V_in')+arrow(401,47,470,47)+label(436,29,'@i_r',green);
+  const s=path('M50 47H186V60M186 140V150M186 222V233H50V156M50 124V47M213 48V146M223 48V146M253 47V60M253 140V233H516V145M253 47H327M373 47H516V135M500 135H532M508 145H524')+L(186,100,90)+L(253,100,-90)+dot(172,57,4)+dot(267,145,4)+C(50,140,90)+diode(350,47)+sw(186,186,90,true,-1)+label(86,147,'@C_b')+label(78,79,'+ @V_b')+label(138,105,'@N_p')+label(291,105,'@N_s')+label(137,189,'@Q_r')+label(348,26,'@D_r')+label(563,145,'@V_in')+arrow(401,47,470,47)+label(436,29,'@i_r',green);
   return [svg(630,253,s,'反激回收支路'),'有源吸收 · 反激回收支路','仅画回收阶段的等效电路。@Q_r 导通时缓冲电容 @C_b 向励磁电感传能，关断后 @D_r 导通，回收电流 @i_r 流向输入母线 @V_in。']
  }
  if(id===43){

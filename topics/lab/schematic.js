@@ -72,7 +72,26 @@ window.drawCircuit=function(host,id){
   ink+=`<g class="device" data-device="${name}">`;rules.push(enabled);fn();ink+='</g>';
  }
  const high=s=>s.on,low=s=>!s.on,bit=j=>s=>!!(s.bits&(1<<j));
+ // The local drain is at −36 and source at +36. Keep the shape isotropic on short bridge legs.
+ function mos(x,y,X,Y,name,gate,side,reverse){
+  const v=x===X,m=(x+X)/2,n=(y+Y)/2,k=Math.min(1,(v?Y-y:X-x)/72);
+  const angle=(v?90:0)+(reverse?180:0),r=36*k;
+  device(name,gate,()=>{
+   wire(x,y,v?x:m-r,v?n-r:y);wire(v?x:m+r,v?n+r:y,X,Y);
+   group('n-channel',()=>{
+    path('M-36 0H-14V-20M14 -20V0H36M-18 -20H-10M-4 -20H4M10 -20H18M-18 -26H16V-38M0 -19V0H14M-24 0V17H-9M9 17H24V0M-9 8V26M9 8L-9 17L9 26ZM-9 17H9');
+    ink+='<path fill="currentColor" stroke="none" d="M0 -19L-5 -8H5Z"/>';
+   },`translate(${m} ${n}) rotate(${angle}) scale(${k} ${reverse?k:-k})`);
+   const dx=v?side*(side<0?46:Math.round(26*k+16)):((id==='forward'||id==='fly')?44:-44);
+   label(m+dx,n+(v?-2:-12),name);
+  })
+ }
  function sw(x,y,X,Y,name,gate,side=1){
+  // Charge-transfer switches and the external fault contact remain ideal contacts.
+  if(id!=='sc'&&name!=='Sf'){
+   const reverse=name==='SR'||(name==='S2'&&((y===Y&&id!=='inv')||id==='cuk'))||(id==='forward'&&name==='S1');
+   return mos(x,y,X,Y,name,gate,side,reverse)
+  }
   const v=x===X,m=(x+X)/2,n=(y+Y)/2;
   device(name,gate,()=>{
    wire(x,y,v?x:m-14,v?n-14:y);wire(v?x:m+14,v?n+14:y,X,Y);
@@ -306,11 +325,8 @@ window.drawCircuit=function(host,id){
   }else if(id==='soft'){
    source(28,y,Y);wire(28,Y,371);
    // A linear pass device, not a hard-switched ideal contact.
-   device('Q1',()=>true,()=>{
-    wire(28,y,151);wire(195,y,371);
-    path('M151 45V58H195V45M150 66H196M173 66V95');
-    label(173,29,'Q1');label(173,115,'Vgs');
-   });
+   mos(137,y,209,y,'Q1',()=>true,1,false);
+   wire(28,y,137);wire(209,y,371);wire(189,83,189,95);label(189,115,'Vgs');
    parallel(371,y,Y,453);
    hint='线性调整管 Q1 · 导通程度由斜坡与限流约束';
   }else{
