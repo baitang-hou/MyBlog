@@ -1,0 +1,97 @@
+.foundation{background:#f2f6fa;color:#203f5a;font:19px/1.6 "Times New Roman","Microsoft YaHei",sans-serif;padding-bottom:32px;--gap:clamp(14px,1vw,24px)}
+@scope (.foundation){
+*{box-sizing:border-box}
+header{background:linear-gradient(120deg,#0c2849,#10516b);color:white;padding:18px max(2%,(100% - 2160px)/2)}
+header a{color:#9ef1df;font-weight:bold}
+h1,h2,h3{line-height:1.4;margin:8px 0 14px}
+h1{font-size:33px}
+a{color:#00649c;text-decoration:none}
+p{margin:8px 0}
+strong,b,summary{color:#096e67}
+summary,button{cursor:pointer}
+small{color:#516d86;font-size:17px}
+details{padding:12px 16px;margin:16px 0;border-radius:10px;border:1px solid #dce6ef}
+.hint,.ans,.formula{background:#ecf7f5;padding:12px 16px;border-radius:10px;margin:12px 0}
+.ans{background:#fff4e6}
+.formula{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:center;background:#f3f7fc;padding:14px 7px}
+.katex{display:inline-block;max-width:100%;vertical-align:middle;line-height:normal;padding:6px 2px}
+.formula .katex{flex:0 0 auto}
+math{font:normal 1.05em 'Cambria Math',math;line-height:normal;math-style:normal}
+button{border:0;border-radius:8px;font:inherit;font-size:17px;color:#123f62;background:#e6f0fb;padding:6px 10px;margin:3px}
+.sel{background:#0e7468;color:white}
+svg{width:100%;display:block;font-size:19px}
+svg .sym,.amp{font-style:italic}
+.flow{stroke-dasharray:6 5}
+label{display:grid;grid-template-columns:80px 1fr 72px;align-items:center;font-size:18px;margin:5px 0}
+input{width:94%;min-width:0;accent-color:#08776a}
+#vals{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:17px;color:#144c73}
+footer{display:flex;gap:14px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+#st{font-size:17px}
+#waves{font-size:21px}
+#waves text{font-family:'Times New Roman',serif}
+main{display:grid;grid-template-columns:clamp(248px,15vw,316px) minmax(0,1fr);gap:var(--gap);width:min(96%,2160px);margin:20px auto}
+.pages{min-width:0}
+#courseNav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;min-width:0;max-height:calc(100dvh - 32px);padding:10px;background:white;border:1px solid #d5e5f2;border-radius:16px;z-index:5}
+.bar{display:flex;align-items:center;gap:6px;padding:4px 6px 12px}
+.bar strong{color:#123557;margin-right:auto;font-size:20px}
+.bar button{font-size:19px;padding:3px 9px;margin:0}
+.bar button:disabled{opacity:.4;cursor:default}
+#pick{display:none}
+#courseList{overflow:auto;scrollbar-width:thin;position:relative}
+#courseList details{padding:0;margin:3px 0;border:0}
+#courseList summary{list-style:none;border-radius:10px;font-size:clamp(17px,.92vw,19px);padding:10px;color:#14375a;font-weight:bold}
+#courseList summary::after{content:'+';float:right}
+#courseList details[open] summary{background:#123557;color:white}
+#courseList details[open] summary::after{content:'−'}
+#courseList a{display:flex;gap:10px;padding:8px 10px;border-radius:9px;color:#173e5f;margin:3px 0;font-size:clamp(17px,.9vw,19px);line-height:1.45;text-decoration:none}
+#courseList a:hover,#courseList summary:hover{background:#eff6fb}
+#courseList a[aria-current]{background:#e1f5f0;color:#006e60;font-weight:bold}
+#zoomFig{float:right;margin:0 0 4px 5px;color:#075e9b;background:none;padding:0 4px;white-space:nowrap}
+dialog #zoomFig{display:none}
+article[hidden]{display:none}
+article{max-width:none;margin:0;padding:0;font-size:clamp(20px,1.04vw,22px);line-height:1.62;scroll-margin-top:16px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,32vw,720px);gap:var(--gap);align-items:start}
+section,aside,.intro{min-width:0}
+section,aside{border:1px solid #d5e5f2;border-radius:16px;background:white;padding:clamp(20px,1.9vw,36px)}
+aside{padding:clamp(12px,1vw,20px);font-size:19px;line-height:1.55}
+.demo aside{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:thin}
+aside small{display:block;line-height:1.55}
+aside button{font-size:17px}
+aside details{margin:10px 0 0;padding:9px}
+.labplot label{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+.labplot output{color:#065e9b}
+.reading{color:#00736c;font-size:20px;border-top:1px solid #d8e8f1;padding:9px 0}
+article footer{background:transparent;padding:14px 0;color:inherit}
+h1{color:white}h2,h3{color:#123557}a:hover{text-decoration:underline}
+h2{font-size:clamp(25px,1.55vw,33px)}
+h3{font-size:1.12em;margin:18px 0 5px}
+math,.formula math{font-size:1.06em}
+math mfrac{math-style:normal}
+math mfrac>*{math-depth:0}
+math mn,math mtext,math mi[mathvariant=normal]{font-family:"Times New Roman",serif;font-style:normal}
+dialog{border:none;border-radius:16px;width:min(95vw,960px);max-height:94dvh;padding:0 14px 14px;background:#f2f6fa;overflow:auto}
+dialog::backdrop{background:#081e39aa}
+#shutFig{position:sticky;top:4px;background:#12385b;color:white;z-index:2;display:block;margin:6px 0 6px auto}
+dialog aside{max-width:none}
+
+@media(max-width:1199px){
+main{display:block;margin:0 auto}
+#courseNav{top:0;padding:8px 0;background:#f2f6fa;border:0;border-radius:0}
+.bar{padding:0}
+.bar strong,#courseNav:not(.expanded) #courseList{display:none}
+#pick{display:block;flex:1;min-width:0;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:17px;padding:7px 10px;background:white;border:1px solid #d5e5f2}
+#courseList{position:absolute;left:0;top:100%;width:min(100%,380px);max-height:70dvh;background:white;padding:10px;border-radius:12px;box-shadow:0 12px 28px #10294728}
+.demo{grid-template-columns:minmax(0,1fr) 40%}
+.demo aside{top:66px;max-height:calc(100dvh - 80px)}
+article{scroll-margin-top:66px}
+}
+@media(max-width:959px){
+.demo{display:flex;flex-direction:column;gap:0;background:white;border:1px solid #d5e5f2;padding:16px;border-radius:14px;align-items:stretch}
+section{display:contents}
+.intro{order:-2}
+.demo aside{order:-1;max-height:none;position:static;width:100%;max-width:640px;margin:0 auto;padding:10px}
+h1{font-size:26px}article,aside{font-size:18px}
+#vals,label,aside small,#st{font-size:16px}
+.katex{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+}
+}

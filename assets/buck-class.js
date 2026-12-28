@@ -14,8 +14,8 @@ const specs={r1:['输入电阻 R₁','kΩ',18,100,.1],rise:['边沿时间','µs'
 let lesson,view,x,A,model,plots,marker,anim,phase=true,running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const key=s=>'buck-lesson-'+lesson+'-'+s,read=k=>{try{return localStorage.getItem(k)}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
 function flow(){
- $('sw1').setAttribute('d',phase?'M140 44h42':'M140 44l42-19');$('sw2').setAttribute('d',phase?'M210 182l-22-40':'M210 182v-40');
- $('current').setAttribute('d',(phase?'M47 97V44H210V104':'M210 208V104')+'H248q12-40 24 0q12-40 24 0q12-40 24 0q12-40 24 0H522v22l-9 5 18 9-18 9 18 9-18 9 9 5v36H'+(phase?'47v-72':'210'));
+ $('sw1').setAttribute('stroke',phase?'#65f2d2':'#9cbdd8');$('sw2').setAttribute('stroke',phase?'#9cbdd8':'#ffd39c');
+ $('current').setAttribute('d',(phase?'M47 97V44H147V64H175V44H210V104':'M210 208V170H190V142H210V104')+'H248q12-40 24 0q12-40 24 0q12-40 24 0q12-40 24 0H522v22l-9 5 18 9-18 9 18 9-18 9 9 5v36H'+(phase?'47v-72':'210'));
  $('current').style.stroke=phase?'#65f2d2':'#ffd39c';$('current').style.animationPlayState=running?'running':'paused';
  put('ph',phase?'上管导通 · 电流上升':'下管续流 · 电流下降');put('motion',running?'Ⅱ　暂停电流':'▷　播放电流');
 }
