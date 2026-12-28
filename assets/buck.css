@@ -82,13 +82,7 @@
 .bc-cover .iv-entry:hover{background:#fff0da;text-decoration:none}
 @media(max-width:1120px){.bc-cover #ph{display:block;margin-top:9px}}
 .bc-lesson .iv-back{display:inline-block;margin:16px 0 0;padding:10px 16px;background:#e2f2f5;border-radius:12px;color:#126d70;font-size:17px}
-.bc .class-links{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px auto}
-.bc .class-links a{border:1px solid #cfdfed;background:white;border-radius:16px;padding:15px 25px;font:bold 22px/1.6 "Times New Roman","Microsoft YaHei";color:#103456;transition:.2s}
-.bc .class-links small{display:block;font-size:15px;color:#47708d}
-.bc .class-links a:first-child{background:#0a665f;color:white;border-color:#0a665f}
-.bc .class-links a:first-child small{color:#b4efe4}
-.bc .class-links a:hover{box-shadow:0 6px 24px #15335e19;transform:translateY(-2px)}
 .bc #circuit{max-width:690px}
 .bc .bc-flex{padding-block:21px}
 @media(min-width:1450px){.bc #derive{grid-template-columns:minmax(0,1fr) minmax(330px,25%);gap:4%}.bc .bc-desk{grid-template-columns:minmax(330px,26%) minmax(0,1fr)}.bc .bc-lesson{font-size:19px}}
-@media(max-width:720px){.bc .class-links{grid-template-columns:1fr;gap:6px}.bc .class-links a{padding:10px 15px;font-size:17px}.bc .class-links small{float:right;font-size:14px}.bc #circuit{max-width:100%}}
+@media(max-width:720px){.bc #circuit{max-width:100%}}

@@ -182,3 +182,5 @@
 @media(max-width:910px){#studyShelf{grid-template-columns:1fr;gap:7px}.study-tile{display:flex;align-items:center;gap:13px;padding:12px 15px;border-radius:14px}.study-tile small{font-size:13px}.study-tile span{display:none}.study-tile svg{width:32px;top:50%;transform:translateY(-50%)}}
 @media(max-width:405px){.study-tile strong{font-size:15px}.study-tile svg{display:none}}
 @media print{#studyShelf,#caseLinks{display:none!important}}
+.iv .iv-purpose,.iv .iv-row .iv-purpose{margin:8px 0 12px;color:#125d59;font-size:clamp(17px,1vw,19px);line-height:1.55;padding:10px 14px;background:#ebf7f4;border-radius:10px}
+.iv .iv-purpose::before{content:"用途";font-weight:bold;color:#006a60;margin-right:.8em}

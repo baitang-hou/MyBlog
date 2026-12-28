@@ -2,6 +2,7 @@
 @scope (.foundation){
 *{box-sizing:border-box}
 header{background:linear-gradient(120deg,#0c2849,#10516b);color:white;padding:18px max(2%,(100% - 2160px)/2)}
+header small{color:#e2f2ff;font-size:clamp(15px,1.06vw,19px)}
 header a{color:#9ef1df;font-weight:bold}
 h1,h2,h3{line-height:1.4;margin:8px 0 14px}
 h1{font-size:33px}
@@ -90,8 +91,46 @@ article{scroll-margin-top:66px}
 section{display:contents}
 .intro{order:-2}
 .demo aside{order:-1;max-height:none;position:static;width:100%;max-width:640px;margin:0 auto;padding:10px}
+header small{display:block;font-size:clamp(13px,3.6vw,16px);word-break:keep-all}
 h1{font-size:26px}article,aside{font-size:18px}
 #vals,label,aside small,#st{font-size:16px}
 .katex{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 }
+
+#courseList details a{margin-left:clamp(14px,1.1vw,22px);position:relative;padding-inline:9px 4px}
+#courseList details a::before{content:"";position:absolute;left:-8px;top:-2px;bottom:-2px;border-left:2px solid #dbe9f5}
+#courseList details a[aria-current]::before{border-color:#109181}
+.bookRefs{padding-top:14px;margin:16px 0;border-top:1px solid #d5e5f2}
+.bookRefs>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.pageRef{margin:0;background:#edf4fb;color:#174d79}
+.pageRef:hover,.pageRef[aria-expanded=true]{background:#096e67;color:white}
+.hasBook>aside,#reader[hidden],#bookImage[hidden]{display:none}
+#reader{position:sticky;top:16px;align-self:start;min-width:0;display:flex;flex-direction:column;height:calc(100dvh - 32px);background:white;border:1px solid #d5e5f2;border-radius:16px;overflow:hidden}
+.readerTop,.readerTools{display:flex;align-items:center;padding:12px 14px 0;gap:6px}
+.readerTop{justify-content:space-between;font-size:18px;line-height:1.35}
+#bookPage{color:#53708b;font-size:16px;margin-top:4px}
+.readerTools{padding-block:10px}
+#closeBook{white-space:nowrap;background:#123557;color:white}
+#zoomBook{margin-left:auto}
+.readerTools button:disabled{opacity:.45;cursor:default}
+.sheet{overflow:auto;background:#eef4f8;min-height:0;border-top:1px solid #d5e5f2}
+.sheet img{display:block;width:100%;max-width:none;height:auto}
+.sheet.zoomed img{width:180%}
+#bookStatus:not(:empty){padding:18px}
+#bookStatus:empty{display:none}
+@media(max-width:1199px){#reader{top:66px;height:calc(100dvh - 82px)}}
+@media(max-width:959px){
+ #reader{position:fixed;inset:6px;height:calc(100dvh - 12px);z-index:30;box-shadow:0 0 0 100vmax #08203faa}
+ .hasBook>aside{display:block}
+ .readerTools button{font-size:16px}
+}
+
+#reader [hidden]{display:none}
+#localTools{padding:0 14px 10px}
+#selectPdf{background:#096e67;color:white}
+#reader.localFile .sheet{flex:1;min-height:0;overflow:hidden}
+.sheet iframe{border:none;height:100%;width:100%;display:block}
+#reader.indexOnly{height:auto}
+#reader.indexOnly .sheet{background:#f4f8fb;font-size:17px;line-height:1.6}
+@media(max-width:959px){#reader.indexOnly{bottom:auto;top:15dvh}}
 }

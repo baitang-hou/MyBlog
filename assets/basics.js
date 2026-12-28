@@ -164,7 +164,106 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&pick.getAttribute('aria-expanded')==='true'){showMenu(false);pick.focus()}
 });
 document.addEventListener('click',e=>{if(!el('courseNav').contains(e.target))showMenu(false)});
+const reader=el('reader'),sheet=reader.querySelector('.sheet');
+let currentRef=null;
+function fitReader(){
+ if(!currentRef)return;
+ const top=innerWidth<1200?66:16;
+ // Leave the close button visible even when the site footer enters the viewport.
+ reader.style.maxHeight=innerWidth<960?'':Math.max(220,reader.parentNode.getBoundingClientRect().bottom-top-1)+'px';
+}
+window.addEventListener('scroll',fitReader,{passive:true});
+window.addEventListener('resize',fitReader);
+// Only the loopback preview has a preconfigured textbook collection.
+const privatePreview=['127.0.0.1:4187','localhost:4187'].includes(location.host);
+const localFiles=new Map();
+const ownFile=el('ownFile'),status=el('bookStatus');
+function readOwnCopy(book,page){
+ const file=localFiles.get(book);
+ reader.classList.toggle('indexOnly',!file);
+ reader.classList.toggle('localFile',!!file);
+ sheet.querySelector('iframe')?.remove();
+ el('clearPdf').hidden=!file;
+ el('selectPdf').textContent=file?'更换本机 PDF':'选择本机 PDF';
+ if(!file){
+  status.textContent=navigator.pdfViewerEnabled===false?'请使用本机阅读器，按上方 PDF 页码查阅自备教材。':'本站仅提供书名与页码。选择自己设备上的同版教材，可在此对照阅读。文件仅在当前标签页打开，不会上传。';
+  el('selectPdf').hidden=navigator.pdfViewerEnabled===false;
+  return;
+ }
+ status.textContent='';
+ const frame=document.createElement('iframe');
+ frame.title=el('bookTitle').textContent+' · PDF '+page;
+ frame.src=file+'#page='+page+'&view=FitH';
+ sheet.append(frame);
+}
+el('selectPdf').onclick=()=>ownFile.click();
+ownFile.onchange=async()=>{
+ const file=ownFile.files[0],ref=currentRef;
+ ownFile.value='';
+ if(!file||!ref)return;
+ const signature=await file.slice(0,5).text();
+ if(ref!==currentRef)return;
+ if(signature!=='%PDF-'){alert('请选择有效的 PDF 文件。');return}
+ const {book,page}=ref.dataset;
+ if(localFiles.has(book))URL.revokeObjectURL(localFiles.get(book));
+ localFiles.set(book,URL.createObjectURL(file));
+ readOwnCopy(book,page);
+};
+el('clearPdf').onclick=()=>{
+ const {book,page}=currentRef.dataset;
+ URL.revokeObjectURL(localFiles.get(book));
+ localFiles.delete(book);
+ readOwnCopy(book,page);
+};
+function closePage(focus=true){
+ sheet.querySelector('iframe')?.remove();
+ if(!currentRef)return;
+ currentRef.setAttribute('aria-expanded','false');
+ reader.hidden=true;
+ reader.parentNode.classList.remove('hasBook');
+ if(focus)currentRef.focus({preventScroll:true});
+ currentRef=null;
+}
+function openPage(ref){
+ const row=ref.closest('.demo'),refs=[...row.querySelectorAll('.pageRef')],n=refs.indexOf(ref);
+ if(currentRef)currentRef.setAttribute('aria-expanded','false');
+ currentRef=ref;
+ currentRef.setAttribute('aria-expanded','true');
+ const {book,page}=ref.dataset;
+ if(reader.parentNode!==row)row.append(reader);
+ row.classList.add('hasBook');
+ reader.hidden=false;fitReader();
+ el('bookTitle').textContent=book==='cn'?'阮新波《电力电子技术》':'Fundamentals of Power Electronics · 3rd ed.';
+ el('bookPage').textContent='PDF 第 '+page+' 页　·　本节关联 '+(n+1)+' / '+refs.length;
+ el('prevBook').disabled=!n;el('nextBook').disabled=n===refs.length-1;
+ el('prevBook').onclick=()=>openPage(refs[n-1]);
+ el('nextBook').onclick=()=>openPage(refs[n+1]);
+ el('zoomBook').hidden=!privatePreview;
+ el('localTools').hidden=privatePreview;
+ if(!privatePreview){
+  readOwnCopy(book,page);
+  if(matchMedia('(max-width:959px)').matches)el('closeBook').focus({preventScroll:true});
+  return;
+ }
+ const img=el('bookImage');
+ sheet.scrollTo(0,0);
+ img.hidden=true;
+ img.alt=el('bookTitle').textContent+' PDF '+page;
+ status.textContent='正在读取书页…';
+ img.onload=()=>{img.hidden=false;status.textContent='';sheet.scrollTo(0,0)};
+ img.onerror=()=>{status.textContent='无法读取此页，请检查本机教材预览服务。'};
+ img.src='/__reader/'+book+'/'+page+'.jpg';
+ if(matchMedia('(max-width:959px)').matches) el('closeBook').focus({preventScroll:true});
+}
+document.querySelectorAll('.pageRef').forEach(b=>b.onclick=()=>b===currentRef?closePage():openPage(b));
+el('closeBook').onclick=()=>closePage();
+el('zoomBook').onclick=()=>{
+ el('zoomBook').textContent=sheet.classList.toggle('zoomed')?'适宽':'放大';
+ sheet.scrollTo(0,0);
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&currentRef)closePage()});
 function choose(n){
+ closePage(false);
  if(dialog.open){dialog.close();restore()}
  window.Textbook?.stop();
  const idx=Math.max(1,Math.min(24,Number.isInteger(n)&&n?n:1));

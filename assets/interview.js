@@ -3,7 +3,7 @@
 
 const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll('.iv '+s)),show=(id,x)=>$(id).hidden=!x,txt=(id,v)=>$(id).textContent=v,number=i=>('0'+i).slice(-2);
 const chapters=all('#pick option').slice(1).map(o=>o.textContent),normalize=v=>v.toLowerCase().replace(/[\s\-·]/g,'');
-const qs=all('#corpus article').map(n=>({label:n.dataset.label,pair:+n.dataset.pair,source:n,id:+n.dataset.id,section:+n.dataset.sec,fig:n.dataset.fig,lab:+n.dataset.lesson,q:n.children[0].textContent,short:n.children[1].textContent,body:n.children[2],ask:n.children[3].textContent,answer:n.children[4].textContent,search:normalize(n.dataset.label+n.textContent+chapters[n.dataset.sec]+n.dataset.fig+$('pic-'+n.dataset.fig).dataset.title)}));
+const qs=all('#corpus article').map(n=>({label:n.dataset.label,purpose:n.dataset.purpose,pair:+n.dataset.pair,source:n,id:+n.dataset.id,section:+n.dataset.sec,fig:n.dataset.fig,lab:+n.dataset.lesson,q:n.children[0].textContent,short:n.children[1].textContent,body:n.children[2],ask:n.children[3].textContent,answer:n.children[4].textContent,search:normalize(n.dataset.label+n.dataset.purpose+n.textContent+chapters[n.dataset.sec]+n.dataset.fig+$('pic-'+n.dataset.fig).dataset.title)}));
 const k='deane-iv-v1',get=()=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}};
 const state=get(),done=new Set(state.done||[]),stars=new Set(state.star||[]),checks=new Set(state.check||[]);
 let mode=3,current=6,section=-1,pool=[],timer=null,elapsed=0,start=0;
@@ -77,10 +77,10 @@ function update(scroll=false,keep=false){
  if(mode===1){
   history.replaceState(null,'','#quick');let group=-1;$('digest').innerHTML=pool.map(p=>{
    const title=p.section===group?'':`<h3>${chapters[p.section]}</h3>`;group=p.section;
-   return `${title}<div class="iv-row"><button data-id="${p.id}">${done.has(p.id)?'✓ ':''}${number(p.id)}　${p.q}</button><p>${p.short}</p></div>`
+   return `${title}<div class="iv-row"><button data-id="${p.id}">${done.has(p.id)?'✓ ':''}${number(p.id)}　${p.q}</button><p class="iv-purpose">${p.purpose}</p><p>${p.short}</p></div>`
   }).join('')
  }else if(pool.length){
-  txt('where',`第 ${number(q.id)} 题　/　${chapters[q.section]}`);txt('title',q.q);
+  txt('where',`第 ${number(q.id)} 题　/　${chapters[q.section]}`);txt('title',q.q);txt('purpose',q.purpose);show('purpose',mode===0);
   txt('star',stars.has(q.id)?'★ 已收藏':'☆ 收藏');$('star').setAttribute('aria-pressed',stars.has(q.id));txt('done',done.has(q.id)?'✓ 已掌握':'标为掌握');$('done').setAttribute('aria-pressed',done.has(q.id));
   if(!keep){txt('summary',q.short);draw(q);
   $('caseLinks').replaceChildren(...tiles.filter(t=>t.dataset.qs.split(',').includes(String(current))).map(t=>{

@@ -40,13 +40,13 @@
  .site-header nav :is(nav>a,summary){padding-inline:1px}
  .site-header nav{padding-inline:2px}
 }
-/* Five destinations. Compact the secondary labels first. */
+/* Six destinations. Compact the secondary labels first. */
 @media(max-width:1599px){
  body .site-header nav :is(nav>a,summary)>span{display:none}
  body .site-header nav :is(nav>a,summary){padding-inline:clamp(8px,1vw,16px)}
 }
 @media(max-width:1160px){body .site-header .header-note{display:none}}
-@media(min-width:681px) and (max-width:880px){
+@media(min-width:681px) and (max-width:980px){
  body .site-header{padding-inline:2%;width:100%;gap:8px}
  body .site-header nav :is(nav>a,summary){font-size:1rem;padding-inline:7px;gap:4px}
  body .site-header .wordmark{font-size:25px}
@@ -55,7 +55,7 @@
  body .site-header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;height:auto;width:100%;padding:12px 4%;gap:8px}
  body .site-header .header-note{display:block;grid-area:1/2;justify-self:end;letter-spacing:0;font-size:.875rem;padding:0}
  body .site-header .wordmark{font-size:25px}
- body .site-header nav{display:grid;grid-column:1/-1;grid-template-columns:.65fr 1.18fr 1fr 1fr 1fr;width:100%;max-width:none;gap:2px;padding:4px;border-radius:21px;position:relative;inset:auto;transform:none}
+ body .site-header nav{display:grid;grid-column:1/-1;grid-template-columns:.65fr 1.18fr repeat(4,1fr);width:100%;max-width:none;gap:2px;padding:4px;border-radius:21px;position:relative;inset:auto;transform:none}
  body .site-header nav :is(nav>a,summary){padding:8px 1px;min-height:36px;font-size:clamp(.875rem,3.78vw,1.0625rem);justify-content:center;gap:4px;white-space:nowrap}
  body .site-header .lab-link svg{display:none}
  .home-page .hero-content{padding-top:134px}
@@ -67,3 +67,12 @@
  body .site-header nav :is(nav>a,summary){gap:2px;padding-inline:0}
 }
 @media(min-width:1600px){body .site-header nav :is(nav>a,summary){padding-inline:14px;gap:7px}}
+@media(min-width:681px) and (max-width:805px){
+ body .site-header nav :is(nav>a,summary){padding-inline:5px;font-size:15px}
+ body .site-header .lab-link svg{display:none}
+}
+@media(max-width:470px){
+ body .site-header nav{grid-template-columns:repeat(3,1fr);border-radius:18px}
+ body .site-header nav :is(nav>a,summary){font-size:15px;padding:5px 2px;min-height:32px}
+ .home-page .hero-content{padding-top:158px}
+}
