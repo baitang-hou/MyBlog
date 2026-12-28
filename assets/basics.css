@@ -126,11 +126,6 @@ h1{font-size:26px}article,aside{font-size:18px}
 }
 
 #reader [hidden]{display:none}
-#localTools{padding:0 14px 10px}
-#selectPdf{background:#096e67;color:white}
-#reader.localFile .sheet{flex:1;min-height:0;overflow:hidden}
-.sheet iframe{border:none;height:100%;width:100%;display:block}
-#reader.indexOnly{height:auto}
-#reader.indexOnly .sheet{background:#f4f8fb;font-size:17px;line-height:1.6}
-@media(max-width:959px){#reader.indexOnly{bottom:auto;top:15dvh}}
+#reader .sheet{overscroll-behavior:contain}
+@media(max-width:959px){body:has(#reader:not([hidden])){overflow:hidden}}
 }
