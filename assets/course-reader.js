@@ -4,7 +4,7 @@ const el=id=>document.getElementById(id);
 const reader=el('reader'),sheet=reader.querySelector('.sheet'),stack=el('bookStack');
 const books=JSON.parse(el('bookSizes').textContent),pageInput=el('bookPage');
 const chapters=JSON.parse(el('chapterIndex').textContent),chapter=el('bookChapter');
-const bookNames={analog:'《实例解读模拟电子技术完全学习与应用》',cn:'阮新波《电力电子技术》',en:'Fundamentals of Power Electronics · 3rd ed.'};
+const bookNames={...JSON.parse(el('courseBookTitles')?.textContent||'{}'),analog:'《实例解读模拟电子技术完全学习与应用》',cn:'阮新波《电力电子技术》',en:'Fundamentals of Power Electronics · 3rd ed.'};
 const pageCache=new Map();
 let book='',page=1,focusRef=null,refs=[],frame=0,oldWidth=0,fraction=0;
 function reserveLastPage(){
@@ -159,7 +159,7 @@ function attachReader(row){
   refs=[...row.querySelectorAll('.pageRef')];
   el('bookLinks').replaceChildren(...refs.map(ref=>{
    const b=document.createElement('button');
-   b.textContent=ref.dataset.book==='analog'?ref.dataset.page+' '+ref.dataset.short:(ref.dataset.book==='cn'?'中':'英')+' '+ref.dataset.page;
+   b.textContent=ref.dataset.book==='analog'?ref.dataset.page+' '+ref.dataset.short:({cn:'中',en:'英',loops:'环路',spice:'SPICE',fast:'快析'}[ref.dataset.book])+' '+ref.dataset.page;
    b.title=ref.textContent;
    b.onclick=()=>openPage(ref);
    return b;
@@ -207,7 +207,7 @@ document.addEventListener('keydown',e=>{
 window.CourseReader={
  follow(row,goToReference=false){
   if(reader.hidden)return;
-  if(goToReference){openPage(row.querySelector('.pageRef'));return}
+  if(goToReference){openPage(row.querySelector('.pageRef[data-book="'+book+'"]')||row.querySelector('.pageRef'));return}
   attachReader(row);
   focusRef=refs[0];
   jump(page,fraction);

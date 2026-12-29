@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e59">
+  <title>功率变换器建模 · 基础知识 · 麦克斯韦爱上我</title>
+  <meta name="description" content="从开关状态到反馈系统，用十二组交互实例推导和验证功率变换器模型。">
+  <link rel="canonical" href="https://lovemaxwell.top/buck/basics/modeling/index.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <style>@view-transition{navigation:auto}</style>
+  <link rel="stylesheet" href="/assets/site.css?v=menu1">
+  <link rel="stylesheet" href="/assets/work-menu.css?v=basics2">
+  
+  
+  
+  
+  
+  
+  
+  
+  <script defer src="/assets/site.js?v=menu1"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="inner-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header">
+  <a class="wordmark" href="/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <nav aria-label="主导航">
+    <a href="/" >首页<span>HOME</span></a>
+    
+    <details class="work-menu">
+      <summary>内容导航<span>EXPLORE</span></summary>
+      <div class="work-links">
+        <a href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>博客</a>
+        <a href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>项目</a>
+        <a href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人简介</a>
+        <a href="/topics/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>专题</a>
+      </div>
+    </details>
+    <a class="lab-link" href="/topics/lab/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h4l4-9 5 18 4-9h5"/></svg>在线仿真<span>LAB</span></a>
+    <a class="basics-link" href="/buck/basics/" aria-current="page">基础知识<span>BASICS</span></a>
+    <a class="buck-link" href="/buck/" >实战课堂<span>CLASS</span></a>
+    <a class="review-link" href="/buck/interview/" >面试复习<span>REVIEW</span></a>
+  </nav>
+  <span class="header-note">保持好奇，持续生长。</span>
+</header>
+
+  
+<link rel="stylesheet" href="/assets/basics.css?v=reader5">
+<link rel="stylesheet" href="/assets/analog.css?v=2">
+<div id="main" class="foundation analog">
+ <header><a href="/buck/basics/">← 基础知识</a><h1>功率变换器建模</h1><small>3 个板块　/　12 节推导　/　12 组参数实验</small></header>
+ <dialog id="figDlg" aria-label="电路与参数验证"><button id="shutFig">关闭 ×</button></dialog>
+ <main>
+  <nav id="courseNav" aria-label="功率变换器建模目录">
+   <div class="bar"><strong><a href="/buck/basics/">← 学科总览</a></strong>
+    <button id="pick" aria-expanded="false" aria-controls="courseList">课程目录</button>
+    <button id="backSec" aria-label="上一节">←</button><button id="nextSec" aria-label="下一节">→</button>
+   </div>
+   <div id="courseList">
+   
+    <details><summary>开关状态与平均模型</summary>
+     <a href="#c1"><span>01</span>开关状态与纹波</a><a href="#c2"><span>02</span>状态空间平均</a><a href="#c3"><span>03</span>工作点与线性化</a><a href="#c4"><span>04</span>三种小信号通道</a>
+    </details>
+   
+    <details><summary>极点、零点与工作模式</summary>
+     <a href="#c5"><span>05</span>时间常数与极点</a><a href="#c6"><span>06</span>电容 ESR 零点</a><a href="#c7"><span>07</span>Boost 右半平面零点</a><a href="#c8"><span>08</span>断续导通与模型边界</a>
+    </details>
+   
+    <details><summary>反馈与模型验证</summary>
+     <a href="#c9"><span>09</span>环路增益与灵敏度</a><a href="#c10"><span>10</span>交越频率与相位裕度</a><a href="#c11"><span>11</span>输入滤波与负阻抗</a><a href="#c12"><span>12</span>扫频与阶跃校验</a>
+    </details>
+   
+   </div>
+  </nav>
+  <div class="pages">
+   
+   <article id="c1" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>开关状态与平均模型　/　第 01 节　开关状态与纹波</small><h2>Buck 上管关断后，电感电流怎样回到起点？</h2>
+       <h3>01　从两段电压求电流斜率</h3><p>理想同步 Buck 在连续导通模式下工作。以流向负载为正，一个周期内近似保持输出电压不变。上管接通时，电感两端是输入与输出之差。下管接通时，电感左端接地，电流沿原方向减小。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mfrac><mrow><mi mathvariant="normal">d</mi><msub><mi>i</mi><mi>L</mi></msub></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>V</mi><mi>g</mi></msub><mo>−</mo><msub><mi>V</mi><mi>o</mi></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mi>D</mi><msub><mi>T</mi><mi>s</mi></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>V</mi><mi>o</mi></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>D</mi><msub><mi>T</mi><mi>s</mi></msub><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><msub><mi>T</mi><mi>s</mi></msub></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">L\frac{\mathrm di_L}{\mathrm dt}=\begin{cases}V_g-V_o&amp;0&lt;t&lt;DT_s\\-V_o&amp;DT_s&lt;t&lt;T_s\end{cases}</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　用周期末的电流校验占空比</h3><p>周期稳态要求两段电流增量之和为零。消去共同因子后得到直流增益，再用上升段的增量求峰峰值。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><msub><mi>V</mi><mi>g</mi></msub><mo>−</mo><msub><mi>V</mi><mi>o</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>D</mi><mo stretchy="false">)</mo><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D(V_g-V_o)-(1-D)V_o=0</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mi>D</mi><msub><mi>V</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">V_o=DV_g</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>i</mi><mrow><mi>L</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>V</mi><mi>g</mi></msub><mo>−</mo><msub><mi>V</mi><mi>o</mi></msub><mo stretchy="false">)</mo><mi>D</mi></mrow><mrow><mi>L</mi><msub><mi>f</mi><mi>s</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta i_{L,\mathrm{pp}}=\frac{(V_g-V_o)D}{Lf_s}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 12 V 降到 5 V</h3><div class="hint">开关频率 100 kHz，电感 47 μH，负载 5 Ω。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><mn>5</mn><mn>12</mn></mfrac></mrow><annotation encoding="application/x-tex">D=\frac5{12}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mn>4.167</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">t_\mathrm{on}=4.167\,\mu\mathrm s</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>i</mi><mrow><mi>L</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi></mrow></mrow></msub><mo>≈</mo><mn>0.621</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mrow><annotation encoding="application/x-tex">\Delta i_{L,\mathrm{pp}}\approx0.621\,\mathrm A</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>平均值为 1 A，上下各偏移半个纹波。改变电感只改变斜率，两段电流仍在周期边界相接。</div>
+
+      <h3>04　练习 · 电感加倍后，谷值是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>上升时间保持不变，电流纹波减半。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>≈</mo><mn>1</mn><mo>−</mo><mfrac><mn>0.621</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.845</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mrow><annotation encoding="application/x-tex">I_\mathrm{min}\approx1-\frac{0.621}{4}=0.845\,\mathrm A</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="spice" data-page="49" data-short="开关区间" aria-controls="reader" aria-expanded="false">SPICE（节选） · 开关区间 · 49 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="50" data-short="电流波形" aria-controls="reader" aria-expanded="false">SPICE（节选） · 电流波形 · 50 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="44" data-short="伏秒平衡" aria-controls="reader" aria-expanded="false">SPICE（节选） · 伏秒平衡 · 44 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 1.3 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c4">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="/buck/basics/">学科总览</a><a href="#c2">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c2" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>开关状态与平均模型　/　第 02 节　状态空间平均</small><h2>怎样用两个状态量描述 Buck 的低频动态？</h2>
+       <h3>01　用储能元件选状态变量</h3><p>电感电流和电容电压记录电路的初始能量。理想电容直接接在输出端，电容电流等于电感电流减负载电流。用取值为 0 或 1 的开关函数表示上管状态。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><msub><mover accent="true"><mi>i</mi><mo>˙</mo></mover><mi>L</mi></msub><mo>=</mo><mi>q</mi><msub><mi>v</mi><mi>g</mi></msub><mo>−</mo><msub><mi>v</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">L\dot i_L=qv_g-v_o</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><msub><mover accent="true"><mi>v</mi><mo>˙</mo></mover><mi>o</mi></msub><mo>=</mo><msub><mi>i</mi><mi>L</mi></msub><mo>−</mo><mfrac><msub><mi>v</mi><mi>o</mi></msub><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">C\dot v_o=i_L-\frac{v_o}{R}</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　对开关区间作加权平均</h3><p>假设输入变化缓慢，状态纹波较小，且关注频率远低于开关频率。用占空比代替开关函数，以下变量表示周期平均量。令两项导数同时为零就得到平衡点。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><msub><mover accent="true"><mi>i</mi><mo>˙</mo></mover><mi>L</mi></msub><mo>=</mo><mi>d</mi><msub><mi>v</mi><mi>g</mi></msub><mo>−</mo><msub><mi>v</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">L\dot i_L=dv_g-v_o</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><msub><mover accent="true"><mi>v</mi><mo>˙</mo></mover><mi>o</mi></msub><mo>=</mo><msub><mi>i</mi><mi>L</mi></msub><mo>−</mo><mfrac><msub><mi>v</mi><mi>o</mi></msub><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">C\dot v_o=i_L-\frac{v_o}{R}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mi>D</mi><msub><mi>V</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">V_o=DV_g</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mi>D</mi><msub><mi>V</mi><mi>g</mi></msub></mrow><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">I_L=\frac{DV_g}{R}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 改变占空比，观察初始斜率</h3><div class="hint">输入 12 V，电感 47 μH，电容 100 μF，负载 5 Ω。占空比由 0.40 阶跃至 0.45。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>i</mi><mo>˙</mo></mover><mi>L</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>12</mn><mo>×</mo><mn>0.05</mn></mrow><mrow><mn>47</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">H</mi></mrow></mfrac><mo>≈</mo><mn>12.77</mn><mtext> </mtext><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">\dot i_L(0^+)=\frac{12\times0.05}{47\,\mu\mathrm H}\approx12.77\,\mathrm{A/ms}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>˙</mo></mover><mi>o</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot v_o(0^+)=0</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5.4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o(\infty)=5.4\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>切换瞬间电感电流与负载电流相等。电流先爬升，电容积累电荷后输出才升高。图中显示周期平均值。</div>
+
+      <h3>04　练习 · 若额外接入 0.2 A 恒流负载，电压初始斜率怎样变化？</h3>
+      <details><summary>查看推导与答案</summary><p>电感电流不能突变，新增负载电流起初全部由电容提供。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>˙</mo></mover><mi>o</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mn>0.2</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mrow><mi>C</mi></mfrac><mo>=</mo><mo>−</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">\dot v_o(0^+)=-\frac{0.2\,\mathrm A}{C}=-2\,\mathrm{V/ms}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="spice" data-page="49" data-short="Buck 电路" aria-controls="reader" aria-expanded="false">SPICE（节选） · Buck 电路 · 49 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="125" data-short="状态方程" aria-controls="reader" aria-expanded="false">SPICE（节选） · 状态方程 · 125 页</button>
+        
+         <button class="pageRef" data-book="fast" data-page="31" data-short="初始条件" aria-controls="reader" aria-expanded="false">快析（节选） · 初始条件 · 31 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 1.3 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c14">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c1">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c3">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c3" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>开关状态与平均模型　/　第 03 节　工作点与线性化</small><h2>占空比与输入电压同时变化时，忽略了多大误差？</h2>
+       <h3>01　分开直流量和小扰动</h3><p>Buck 平均模型的驱动项是占空比与输入电压的乘积。大写量表示原工作点，带帽量表示偏离工作点的增量。先完整展开再删项。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>g</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>D</mi><mo>+</mo><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>V</mi><mi>g</mi></msub><mo>+</mo><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>g</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">dv_g=(D+\hat d)(V_g+\hat v_g)</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mi>D</mi><msub><mi>V</mi><mi>g</mi></msub><mo>+</mo><msub><mi>V</mi><mi>g</mi></msub><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo>+</mo><mi>D</mi><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>g</mi></msub><mo>+</mo><mover accent="true"><mi>d</mi><mo>^</mo></mover><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">=DV_g+V_g\hat d+D\hat v_g+\hat d\hat v_g</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　估计被舍去的交叉项</h3><p>减去直流平衡式，舍去两个小量的乘积，得到可叠加的线性方程。若只扰动其中一个输入，交叉项精确为零。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><msub><mover accent="true"><mover accent="true"><mi>i</mi><mo>^</mo></mover><mo>˙</mo></mover><mi>L</mi></msub><mo>=</mo><msub><mi>V</mi><mi>g</mi></msub><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo>+</mo><mi>D</mi><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>g</mi></msub><mo>−</mo><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">L\dot{\hat i}_L=V_g\hat d+D\hat v_g-\hat v_o</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>e</mi><mo>=</mo><mover accent="true"><mi>d</mi><mo>^</mo></mover><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">e=\hat d\hat v_g</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 两路扰动同向增加</h3><div class="hint">原占空比 0.4，输入 12 V。占空比增加 0.02，输入增加 0.6 V。比较新旧稳态。新输入电压为 12.6 V。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>0.24</mn><mo>+</mo><mn>0.24</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>0.48</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\Delta V_\mathrm{lin}=(0.24+0.24)\,\mathrm V=0.48\,\mathrm V</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>0.42</mn><msubsup><mi>V</mi><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>−</mo><msub><mi>V</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">\Delta V_\mathrm{exact}=0.42V&#x27;_g-V_o</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>5.292</mn><mo>−</mo><mn>4.8</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>0.492</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">=(5.292-4.8)\,\mathrm V=0.492\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>两条曲线的差为 12 mV。把两路扰动同时放大两倍，线性响应加倍，误差增至四倍。</div>
+
+      <h3>04　练习 · 把两路扰动同时减半，误差还剩多少？</h3>
+      <details><summary>查看推导与答案</summary><p>乘积随扰动倍率的平方变化。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0.01</mn><mo>×</mo><mn>0.3</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">e=0.01\times0.3\,\mathrm V=3\,\mathrm{mV}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="spice" data-page="46" data-short="占空比" aria-controls="reader" aria-expanded="false">SPICE（节选） · 占空比 · 46 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="50" data-short="稳态关系" aria-controls="reader" aria-expanded="false">SPICE（节选） · 稳态关系 · 50 页</button>
+        
+         <button class="pageRef" data-book="fast" data-page="32" data-short="线性系统" aria-controls="reader" aria-expanded="false">快析（节选） · 线性系统 · 32 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 1.2 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c14">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c2">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c4">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c4" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>开关状态与平均模型　/　第 04 节　三种小信号通道</small><h2>调占空比、改输入、切负载，怎样分别预测输出？</h2>
+       <h3>01　为负载扰动规定正方向</h3><p>在电阻负载旁并联一个向外抽取电流的独立负载。零初始扰动下对平均方程作拉普拉斯变换。电容电流中要减去这一路增量。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mi>L</mi><msub><mover accent="true"><mi>i</mi><mo>^</mo></mover><mi>L</mi></msub><mo>=</mo><msub><mi>V</mi><mi>g</mi></msub><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo>+</mo><mi>D</mi><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>g</mi></msub><mo>−</mo><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">sL\hat i_L=V_g\hat d+D\hat v_g-\hat v_o</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mi>C</mi><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub><mo>=</mo><msub><mover accent="true"><mi>i</mi><mo>^</mo></mover><mi>L</mi></msub><mo>−</mo><mfrac><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub><mi>R</mi></mfrac><mo>−</mo><msub><mover accent="true"><mi>i</mi><mo>^</mo></mover><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">sC\hat v_o=\hat i_L-\frac{\hat v_o}{R}-\hat i_\mathrm{load}</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　消去电感电流，分离输入</h3><p>把第二式乘以电感阻抗后代入第一式。每次只保留一路输入，输出阻抗按负载增加引起电压下降的约定取正。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mi>L</mi><mi>R</mi></mfrac><mi>s</mi><mo>+</mo><mi>L</mi><mi>C</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P(s)=1+\frac LR s+LCs^2</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>g</mi></msub><mi>P</mi></mfrac><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo>+</mo><mfrac><mi>D</mi><mi>P</mi></mfrac><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>g</mi></msub><mo>−</mo><mfrac><mrow><mi>s</mi><mi>L</mi></mrow><mi>P</mi></mfrac><msub><mover accent="true"><mi>i</mi><mo>^</mo></mover><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\hat v_o=\frac{V_g}{P}\hat d+\frac D{P}\hat v_g-\frac{sL}{P}\hat i_\mathrm{load}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 在 LC 固有频率比较响应</h3><div class="hint">输入 12 V，占空比 5/12，电感 47 μH，电容 100 μF，负载 5 Ω。固有频率处常数项和二次项抵消。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mrow></mfrac><mo>≈</mo><mn>2.32</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_0=\frac{1}{2\pi\sqrt{LC}}\approx2.32\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>L</mi></mrow><mrow><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>L</mi><mi mathvariant="normal">/</mi><mi>R</mi></mrow></mfrac><mo>=</mo><mn>5</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">Z_o(j\omega_0)=\frac{j\omega_0 L}{j\omega_0 L/R}=5\,\Omega</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>只注入峰值 20 mA 的正弦负载电流，输出峰值为 100 mV，相位反向。右图扫频时保持激励幅度固定。</div>
+
+      <h3>04　练习 · 若固定输入，只给占空比增加 0.01，最终升高多少？</h3>
+      <details><summary>查看推导与答案</summary><p>取直流极限，分母等于 1。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>12</mn><mo>×</mo><mn>0.01</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>0.12</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\Delta V_o=12\times0.01\,\mathrm V=0.12\,\mathrm V</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="fast" data-page="34" data-short="传递函数类型" aria-controls="reader" aria-expanded="false">快析（节选） · 传递函数类型 · 34 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="125" data-short="RLC 方程" aria-controls="reader" aria-expanded="false">SPICE（节选） · RLC 方程 · 125 页</button>
+        
+         <button class="pageRef" data-book="loops" data-page="40" data-short="频率响应" aria-controls="reader" aria-expanded="false">环路（节选） · 频率响应 · 40 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 3.3 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c14">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c3">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c5">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c5" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>极点、零点与工作模式　/　第 05 节　时间常数与极点</small><h2>只看电阻和储能元件，怎样估算振铃频率？</h2>
+       <h3>01　逐个保留储能元件求一次项</h3><p>把独立输入电压置零。只保留电容时，电感用短路代替，电容两端被短接，时间常数为零。只保留电感时，电容用开路代替，电感看到负载电阻。两者相加得到一次项系数。恢复两个储能元件，代入节点方程得到二次项。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mi>L</mi><mi>R</mi></mfrac><mi>s</mi><mo>+</mo><mi>L</mi><mi>C</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P(s)=1+\frac LR s+LCs^2</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　从标准二阶式读出阻尼</h3><p>直接核对上节的节点方程。二次项决定固有频率，一次项决定振荡衰减。负载电阻增大，耗能变慢，极点向虚轴靠近。下式的共轭复根适用于欠阻尼情形。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\omega_0=\frac1{\sqrt{LC}}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ζ</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>R</mi></mrow></mfrac><msqrt><mfrac><mi>L</mi><mi>C</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\zeta=\frac1{2R}\sqrt{\frac LC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow></msub><mo>=</mo><mo>−</mo><mi>ζ</mi><msub><mi>ω</mi><mn>0</mn></msub><mo>±</mo><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>ζ</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">s_{1,2}=-\zeta\omega_0\pm j\omega_0\sqrt{1-\zeta^2}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 同一组 LC 换负载</h3><div class="hint">理想强制同步 Buck，47 μH、100 μF、5 Ω。给平均开关节点施加单位阶跃，观察归一化输出。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ζ</mi><mo>≈</mo><mn>0.0686</mn></mrow><annotation encoding="application/x-tex">\zeta\approx0.0686</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>d</mi></msub><mo>=</mo><msub><mi>f</mi><mn>0</mn></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>ζ</mi><mn>2</mn></msup></mrow></msqrt><mo>≈</mo><mn>2.316</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_d=f_0\sqrt{1-\zeta^2}\approx2.316\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ζ</mi><msub><mi>ω</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mn>2</mn><mi>R</mi><mi>C</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">\tau=\frac1{\zeta\omega_0}=2RC=1\,\mathrm{ms}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>响应包络按指数衰减。电阻加倍，包络衰减到原来的 37% 所需时间也加倍。</div>
+
+      <h3>04　练习 · 多大的负载电阻会使两极点重合？</h3>
+      <details><summary>查看推导与答案</summary><p>令阻尼比为 1。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mfrac><mi>L</mi><mi>C</mi></mfrac></msqrt><mo>≈</mo><mn>0.343</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_\mathrm{crit}=\frac12\sqrt{\frac LC}\approx0.343\,\Omega</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="fast" data-page="38" data-short="标准形式" aria-controls="reader" aria-expanded="false">快析（节选） · 标准形式 · 38 页</button>
+        
+         <button class="pageRef" data-book="loops" data-page="59" data-short="暂态响应" aria-controls="reader" aria-expanded="false">环路（节选） · 暂态响应 · 59 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="125" data-short="RLC 分母" aria-controls="reader" aria-expanded="false">SPICE（节选） · RLC 分母 · 125 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 3.4 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c14">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c4">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c6">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c6" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>极点、零点与工作模式　/　第 06 节　电容 ESR 零点</small><h2>电容串联电阻如何同时影响零点和阻尼？</h2>
+       <h3>01　把输出端化为并联阻抗</h3><p>在理想电容上串联等效电阻，忽略电感绕组电阻。对平均开关节点施加小信号，输出电压由电感与负载网络分压得到。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>C</mi></msub><mo>=</mo><msub><mi>r</mi><mi>C</mi></msub><mo>+</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_C=r_C+\frac1{sC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mi>R</mi><msub><mi>Z</mi><mi>C</mi></msub></mrow><mrow><mi>R</mi><mo>+</mo><msub><mi>Z</mi><mi>C</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_p=\frac{R Z_C}{R+Z_C}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>Z</mi><mi>p</mi></msub><mrow><mi>s</mi><mi>L</mi><mo>+</mo><msub><mi>Z</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">H(s)=\frac{Z_p}{sL+Z_p}</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　把分母常数归一为 1</h3><p>展开并消去负幂后，分子产生左半平面零点。串联电阻也出现在分母，因此只在理想 LC 模型上补一个零点会漏掉阻尼变化。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>α</mi><mo>=</mo><mfrac><mi>L</mi><mi>R</mi></mfrac><mo>+</mo><msub><mi>r</mi><mi>C</mi></msub><mi>C</mi></mrow><annotation encoding="application/x-tex">\alpha=\frac LR+r_C C</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>β</mi><mo>=</mo><mi>L</mi><mi>C</mi><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>r</mi><mi>C</mi></msub><mi>R</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\beta=LC\left(1+\frac{r_C}R\right)</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>s</mi><msub><mi>r</mi><mi>C</mi></msub><mi>C</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mi>s</mi><mo>+</mo><mi>β</mi><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">H(s)=\frac{1+s r_C C}{1+\alpha s+\beta s^2}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 寻找幅频曲线的转折</h3><div class="hint">取 47 μH、100 μF、5 Ω，电容串联电阻 80 mΩ。图中比较含 ESR 与理想电容的滤波网络。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>z</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msub><mi>r</mi><mi>C</mi></msub><mi>C</mi></mrow></mfrac><mo>≈</mo><mn>19.89</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_z=\frac1{2\pi r_C C}\approx19.89\,\mathrm{kHz}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>超过零点后，幅频渐近线从每十倍频下降 40 dB 变为下降 20 dB。这里只计算连续 RLC 网络，未含寄生电感和采样延迟。</div>
+
+      <h3>04　练习 · 改为 40 mΩ，零点移向哪里？</h3>
+      <details><summary>查看推导与答案</summary><p>时间常数减半，转折频率加倍。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>z</mi></msub><mo>≈</mo><mn>39.79</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_z\approx39.79\,\mathrm{kHz}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="spice" data-page="128" data-short="电容等效" aria-controls="reader" aria-expanded="false">SPICE（节选） · 电容等效 · 128 页</button>
+        
+         <button class="pageRef" data-book="fast" data-page="40" data-short="零点" aria-controls="reader" aria-expanded="false">快析（节选） · 零点 · 40 页</button>
+        
+         <button class="pageRef" data-book="loops" data-page="36" data-short="波特图" aria-controls="reader" aria-expanded="false">环路（节选） · 波特图 · 36 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 3.3 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c4">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c5">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c7">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c7" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>极点、零点与工作模式　/　第 07 节　Boost 右半平面零点</small><h2>提高占空比后，为什么 Boost 输出先下降？</h2>
+       <h3>01　先看二极管送出的电流</h3><p>理想连续导通 Boost 中，二极管只在开关关断时供电。若占空比突然增加，电感电流来不及改变，送到输出端的平均电流先减少。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><msub><mover accent="true"><mi>i</mi><mo>˙</mo></mover><mi>L</mi></msub><mo>=</mo><msub><mi>V</mi><mi>g</mi></msub><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo><msub><mi>v</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">L\dot i_L=V_g-(1-d)v_o</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><msub><mover accent="true"><mi>v</mi><mo>˙</mo></mover><mi>o</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo><msub><mi>i</mi><mi>L</mi></msub><mo>−</mo><mfrac><msub><mi>v</mi><mi>o</mi></msub><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">C\dot v_o=(1-d)i_L-\frac{v_o}R</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　从线性化分子确定零点</h3><p>令互补占空比为 a，固定输入和负载电阻。电容方程出现负的占空比直通项，消去电感电流后分子中一次项为负。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">a=1-D</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>o</mi></msub><mrow><mi>a</mi><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_L=\frac{V_o}{aR}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mi>d</mi></mrow></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>a</mi><msub><mi>V</mi><mi>o</mi></msub><mo>−</mo><mi>s</mi><mi>L</mi><msub><mi>I</mi><mi>L</mi></msub></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mi>L</mi><mi mathvariant="normal">/</mi><mi>R</mi><mo>+</mo><msup><mi>s</mi><mn>2</mn></msup><mi>L</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">G_{vd}(s)=\frac{aV_o-sLI_L}{a^2+sL/R+s^2LC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mi>z</mi></msub><mo>=</mo><mfrac><mrow><mi>R</mi><msup><mi>a</mi><mn>2</mn></msup></mrow><mi>L</mi></mfrac></mrow><annotation encoding="application/x-tex">\omega_z=\frac{Ra^2}{L}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 占空比增加一个百分点</h3><div class="hint">输入 12 V，原占空比 0.5，电感与电容分别为 100 μH 和 100 μF，负载 24 Ω。图中只施加占空比阶跃。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mrow><annotation encoding="application/x-tex">I_L=2\,\mathrm A</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>z</mi></msub><mo>≈</mo><mn>9.55</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_z\approx9.55\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mover accent="true"><mi>v</mi><mo>^</mo></mover><mo>˙</mo></mover><mi>o</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>I</mi><mi>L</mi></msub><mover accent="true"><mi>d</mi><mo>^</mo></mover></mrow><mi>C</mi></mfrac><mo>=</mo><mo>−</mo><mn>200</mn><mtext> </mtext><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">\dot{\hat v}_o(0^+)=-\frac{I_L\hat d}C=-200\,\mathrm{V/s}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>V</mi><mi>o</mi></msub><mi>a</mi></mfrac><mover accent="true"><mi>d</mi><mo>^</mo></mover><mo>=</mo><mn>0.48</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\hat v_o(\infty)=\frac{V_o}{a}\hat d=0.48\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>先看前 50 μs 的负偏移，再看毫秒级正向响应。负载阶跃也会引起电压跌落，仅看切载跌落无法辨认这个零点。</div>
+
+      <h3>04　练习 · 负载电阻减半，零点如何变化？</h3>
+      <details><summary>查看推导与答案</summary><p>保持原占空比和电感，零点与负载电阻成正比。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>z</mi></msub><mo>≈</mo><mn>4.77</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_z\approx4.77\,\mathrm{kHz}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="spice" data-page="68" data-short="Boost 区间" aria-controls="reader" aria-expanded="false">SPICE（节选） · Boost 区间 · 68 页</button>
+        
+         <button class="pageRef" data-book="fast" data-page="41" data-short="零点" aria-controls="reader" aria-expanded="false">快析（节选） · 零点 · 41 页</button>
+        
+         <button class="pageRef" data-book="loops" data-page="58" data-short="暂态响应" aria-controls="reader" aria-expanded="false">环路（节选） · 暂态响应 · 58 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 3.3 · 出版社目录 ↗</a></small>
+        <small><a href="https://www.ti.com/lit/an/slva633/slva633.pdf" target="_blank" rel="noopener">TI · Boost 电压模式环路分析 ↗</a></small>
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c14">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c6">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c8">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c8" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>极点、零点与工作模式　/　第 08 节　断续导通与模型边界</small><h2>轻载时，二极管 Buck 为什么偏离占空比增益？</h2>
+       <h3>01　给电流归零留出第三段</h3><p>非同步 Buck 的二极管阻止反向电流。在断续导通模式下，每周期先从零升到峰值，再经二极管降到零，余下时间由电容供电。令 M 为输出与输入的电压比，δ 为二极管导通时间占比。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>g</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>M</mi><mo stretchy="false">)</mo><mi>D</mi></mrow><mrow><mi>L</mi><msub><mi>f</mi><mi>s</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_p=\frac{V_g(1-M)D}{Lf_s}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>D</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><mi>M</mi></mfrac></mrow><annotation encoding="application/x-tex">\delta=\frac{D(1-M)}M</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　用三角形面积求直流增益</h3><p>用平均电感电流等于负载电流闭合方程。只有两段导通时间之和小于一个周期时才取断续解，否则应使用连续解。下式用 a 表示 1 减去占空比。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>M</mi><msub><mi>V</mi><mi>g</mi></msub></mrow><mi>R</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>D</mi><mo>+</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{MV_g}{R}=\frac{I_p(D+\delta)}2</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>L</mi><msub><mi>f</mi><mi>s</mi></msub></mrow><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">K=\frac{2Lf_s}R</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>2</mn><mrow><mn>1</mn><mo>+</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mi>K</mi><mi mathvariant="normal">/</mi><msup><mi>D</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>K</mi><mo>&lt;</mo><mi>a</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>D</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>K</mi><mo>≥</mo><mi>a</mi></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">M=\begin{cases}\frac{2}{1+\sqrt{1+4K/D^2}}&amp;K&lt;a\\D&amp;K\ge a\end{cases}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 从导通时间检查工作模式</h3><div class="hint">输入 12 V，占空比 0.4，电感 10 μH，频率 100 kHz，负载 10 Ω。假设输出纹波很小。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">K=0.2</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mo>≈</mo><mn>0.580</mn></mrow><annotation encoding="application/x-tex">M\approx0.580</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>≈</mo><mn>6.96</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o\approx6.96\,\mathrm V</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><mi>D</mi><mo>−</mo><mi>δ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mi>D</mi><mi>M</mi></mfrac><mo>≈</mo><mn>31.0</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">1-D-\delta=1-\frac DM\approx31.0\%</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>右图保持横轴为一个周期，电流贴着零线的部分就是空闲区间。负载加重后这段逐渐消失。</div>
+
+      <h3>04　练习 · 临界负载电阻是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>令 K 等于互补占空比。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>L</mi><msub><mi>f</mi><mi>s</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow></mfrac><mo>≈</mo><mn>3.33</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_\mathrm{crit}=\frac{2Lf_s}{1-D}\approx3.33\,\Omega</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="spice" data-page="52" data-short="断续波形" aria-controls="reader" aria-expanded="false">SPICE（节选） · 断续波形 · 52 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="55" data-short="临界模式" aria-controls="reader" aria-expanded="false">SPICE（节选） · 临界模式 · 55 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="61" data-short="数值计算" aria-controls="reader" aria-expanded="false">SPICE（节选） · 数值计算 · 61 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 2.1 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c4">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c7">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c9">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c9" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>反馈与模型验证　/　第 09 节　环路增益与灵敏度</small><h2>反馈怎样压低输出阻抗，又怎样影响参考跟踪？</h2>
+       <h3>01　沿着负反馈回路逐段相乘</h3><p>电压模式 Buck 中，误差经补偿器、锯齿波调制器和功率级送至输出，分压器再把输出送回比较端。锯齿波从零线性上升到峰值，工作点远离限幅。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>m</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>V</mi><mi>m</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">F_m=\frac1{V_m}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mfrac><msub><mi>R</mi><mi>b</mi></msub><mrow><msub><mi>R</mi><mi>a</mi></msub><mo>+</mo><msub><mi>R</mi><mi>b</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">H=\frac{R_b}{R_a+R_b}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>G</mi><mi>c</mi></msub><msub><mi>F</mi><mi>m</mi></msub><msub><mi>G</mi><mrow><mi>v</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A=G_cF_mG_{vd}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mi>A</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">T=AH</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　把反馈项移到等式左边</h3><p>将输出代回误差表达式。负载电流以流出电源为正。参考与负载扰动共用同一个闭环分母，分子分别由前向通道与开环输出阻抗决定。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>−</mo><mi>H</mi><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>Z</mi><mi>o</mi></msub><msub><mover accent="true"><mi>i</mi><mo>^</mo></mover><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\hat v_o=A(\hat v_\mathrm{ref}-H\hat v_o)-Z_o\hat i_\mathrm{load}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><mfrac><mi>A</mi><mrow><mn>1</mn><mo>+</mo><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">G_\mathrm{ref}=\frac A{1+T}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>Z</mi><mi>o</mi></msub><mrow><mn>1</mn><mo>+</mo><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_\mathrm{out}=\frac{Z_o}{1+T}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 比较同频负载扰动</h3><div class="hint">某一频点的环路增益为正实数 9，采样系数 0.2，开环输出阻抗幅值 0.4 Ω，负载扰动峰值 0.2 A。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>Z</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false">∣</mo><mo>=</mo><mfrac><mn>0.4</mn><mn>10</mn></mfrac><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo>=</mo><mn>40</mn><mtext> </mtext><mi mathvariant="normal">m</mi><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\lvert Z_\mathrm{out}\rvert=\frac{0.4}{10}\,\Omega=40\,\mathrm{m}\Omega</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∣</mo><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub><mo stretchy="false">∣</mo><mo>=</mo><mn>8</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">\lvert\hat v_o\rvert=8\,\mathrm{mV}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">G_\mathrm{ref}=4.5</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>滑块改变正实环路增益。若相位不为零，要先做复数加法再取模。靠近负实轴上的 −1 点时，扰动反而可能放大。</div>
+
+      <h3>04　练习 · 若环路增益为 −0.8，扰动电压峰值是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>分母模值只有 0.2，扰动放大五倍。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∣</mo><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>o</mi></msub><mo stretchy="false">∣</mo><mo>=</mo><mfrac><mrow><mn>0.4</mn><mo>×</mo><mn>0.2</mn></mrow><mn>0.2</mn></mfrac><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>0.4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\lvert\hat v_o\rvert=\frac{0.4\times0.2}{0.2}\,\mathrm V=0.4\,\mathrm V</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="loops" data-page="24" data-short="闭环" aria-controls="reader" aria-expanded="false">环路（节选） · 闭环 · 24 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="46" data-short="PWM" aria-controls="reader" aria-expanded="false">SPICE（节选） · PWM · 46 页</button>
+        
+         <button class="pageRef" data-book="fast" data-page="34" data-short="传递类型" aria-controls="reader" aria-expanded="false">快析（节选） · 传递类型 · 34 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 3.3 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c15">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c8">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c10">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c10" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>反馈与模型验证　/　第 10 节　交越频率与相位裕度</small><h2>把交越频率推高，为什么相位裕度会变小？</h2>
+       <h3>01　拆出积分器与高频极点</h3><p>以积分控制器和一阶对象构成的简化环路为例。积分器贡献负九十度，相位还要减去高频极点带来的滞后。这里不计延时，且没有额外穿越。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mi>K</mi><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mi mathvariant="normal">/</mi><msub><mi>ω</mi><mi>p</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">T(s)=\frac{K}{s(1+s/\omega_p)}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∠</mi><mi>T</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msup><mn>90</mn><mo>∘</mo></msup><mo>−</mo><mi>arctan</mi><mo>⁡</mo><mfrac><mi>ω</mi><msub><mi>ω</mi><mi>p</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\angle T(j\omega)=-90^\circ-\arctan\frac{\omega}{\omega_p}</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　由单位增益条件反求控制增益</h3><p>在目标频率令环路增益模值为 1。调大增益会抬升幅频曲线，但相频曲线保持原位，新交越点处的相位更负。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>=</mo><msub><mi>ω</mi><mi>c</mi></msub><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mi>c</mi></msub><mi mathvariant="normal">/</mi><msub><mi>ω</mi><mi>p</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">K=\omega_c\sqrt{1+(\omega_c/\omega_p)^2}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">M</mi></mrow><mo>=</mo><msup><mn>90</mn><mo>∘</mo></msup><mo>−</mo><mi>arctan</mi><mo>⁡</mo><mfrac><msub><mi>f</mi><mi>c</mi></msub><msub><mi>f</mi><mi>p</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{PM}=90^\circ-\arctan\frac{f_c}{f_p}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 为一阶对象选择带宽</h3><div class="hint">取极点频率 5 kHz，目标交越频率 2 kHz。横轴为对数频率。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>≈</mo><mn>1.3534</mn><mo>×</mo><msup><mn>10</mn><mn>4</mn></msup><mtext> </mtext><msup><mi mathvariant="normal">s</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">K\approx1.3534\times10^4\,\mathrm{s^{-1}}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">M</mi></mrow><mo>≈</mo><msup><mn>68.2</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\mathrm{PM}\approx68.2^\circ</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>图中虚线标出 0 dB 穿越。实际变换器还要检查其他穿越点、采样延时和工作点变化。</div>
+
+      <h3>04　练习 · 若要求相位裕度至少 60°，交越频率上限是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>将额外相位滞后限制在三十度。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>≤</mo><msub><mi>f</mi><mi>p</mi></msub><mi>tan</mi><mo>⁡</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>≈</mo><mn>2.89</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_c\le f_p\tan30^\circ\approx2.89\,\mathrm{kHz}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="loops" data-page="36" data-short="波特图" aria-controls="reader" aria-expanded="false">环路（节选） · 波特图 · 36 页</button>
+        
+         <button class="pageRef" data-book="loops" data-page="51" data-short="交越" aria-controls="reader" aria-expanded="false">环路（节选） · 交越 · 51 页</button>
+        
+         <button class="pageRef" data-book="fast" data-page="38" data-short="标准形式" aria-controls="reader" aria-expanded="false">快析（节选） · 标准形式 · 38 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 3.5 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c15">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c9">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c11">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c11" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>反馈与模型验证　/　第 11 节　输入滤波与负阻抗</small><h2>为什么前级 LC 滤波器接上稳压电源后会振荡？</h2>
+       <h3>01　对恒功率电流求导</h3><p>后级在稳压带宽内近似吸收恒定输入功率。输入电压稍降，电流反而增加。小信号模型需要工作点的切线斜率，直流电压除以电流仍为正。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>i</mi><mo>=</mo><mfrac><mi>P</mi><mi>v</mi></mfrac></mrow><annotation encoding="application/x-tex">i=\frac Pv</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">d</mi><mi>i</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>v</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mi>P</mi><msup><mi>V</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{\mathrm di}{\mathrm dv}=-\frac P{V^2}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mo>−</mo><mfrac><msup><mi>V</mi><mn>2</mn></msup><mi>P</mi></mfrac></mrow><annotation encoding="application/x-tex">r_\mathrm{in}=-\frac{V^2}P</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　把负电导代入滤波器方程</h3><p>前级电感与电阻串联，电容并接后级输入。对源电压置零，将正数 G 定义为负电导的绝对值。消去电感电流，检查二阶多项式中两个低阶系数是否都为正。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mfrac><mi>P</mi><msup><mi>V</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">G=\frac P{V^2}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>i</mi><mo>^</mo></mover><mi>L</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>s</mi><mi>C</mi><mo>−</mo><mi>G</mi><mo stretchy="false">)</mo><mover accent="true"><mi>v</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat i_L=(sC-G)\hat v</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>C</mi><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>r</mi><mi>C</mi><mo>−</mo><mi>L</mi><mi>G</mi><mo stretchy="false">)</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>r</mi><mi>G</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">LCs^2+(rC-LG)s+1-rG=0</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 检查输入滤波器的阻尼</h3><div class="hint">维持后级端口 24 V，输入功率 96 W，电感 30 μH，电容 100 μF，串联电阻 80 mΩ。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">r_\mathrm{in}=-6\,\Omega</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mi>C</mi><mo>−</mo><mi>L</mi><mi>G</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">rC-LG=3\,\mu\mathrm s</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><mi>r</mi><mi>G</mi><mo>≈</mo><mn>0.987</mn></mrow><annotation encoding="application/x-tex">1-rG\approx0.987</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>功率上升会减小阻尼。图中以固定端口电压比较不同工作点。只有在滤波器振荡频段仍满足恒功率假设时，临界值才有意义。</div>
+
+      <h3>04　练习 · 一次项降到零时，输入功率是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>令两项相等，并核实此时常数项仍为正。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>r</mi><mi>C</mi><msup><mi>V</mi><mn>2</mn></msup></mrow><mi>L</mi></mfrac><mo>=</mo><mn>153.6</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_\mathrm{crit}=\frac{rCV^2}{L}=153.6\,\mathrm W</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="spice" data-page="105" data-short="输入滤波" aria-controls="reader" aria-expanded="false">SPICE（节选） · 输入滤波 · 105 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="111" data-short="阻抗交互" aria-controls="reader" aria-expanded="false">SPICE（节选） · 阻抗交互 · 111 页</button>
+        
+         <button class="pageRef" data-book="spice" data-page="114" data-short="阻尼" aria-controls="reader" aria-expanded="false">SPICE（节选） · 阻尼 · 114 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 3.3 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c18">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c10">← 上一节</a><a href="/buck/basics/">学科总览</a><a href="#c12">下一节 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c12" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>反馈与模型验证　/　第 12 节　扫频与阶跃校验</small><h2>怎样用两种实验核对同一个模型？</h2>
+       <h3>01　先把一阶对象的直流增益归一</h3><p>用一阶 RC 低通练习核对仿真结果。电容初始增量为零，输出端没有额外负载。以输入阶跃幅度为基准，记录输出到达最终变化量 63.2% 的时间。</p>
+       <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mi>C</mi><msub><mover accent="true"><mi>v</mi><mo>˙</mo></mover><mi>o</mi></msub><mo>+</mo><msub><mi>v</mi><mi>o</mi></msub><mo>=</mo><msub><mi>v</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">RC\dot v_o+v_o=v_g</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>s</mi><mi>R</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">H(s)=\frac1{1+sRC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>v</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mi>g</mi></msub></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>R</mi><mi>C</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{\Delta v_o(t)}{\Delta V_g}=1-e^{-t/(RC)}</annotation></semantics></math></span></div></div>
+      </div>
+      <h3>02　用同一时间常数预测频域结果</h3><p>仿真中先求直流工作点，再设交流源幅值为 1，按对数频率扫描。幅值下降到低频值的约 0.707 倍时，检查相位是否也达到负四十五度。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>p</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>R</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_p=\frac1{2\pi RC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><msub><mi>ω</mi><mi>p</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>j</mi></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">H(j\omega_p)=\frac{1-j}2</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 用 100 mV 阶跃复核扫频</h3><div class="hint">电阻 1 kΩ，电容 100 nF。做瞬态仿真时让输入在 0 时刻上升 100 mV，上升时间远小于时间常数。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>100</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">\tau=100\,\mu\mathrm s</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>p</mi></msub><mo>≈</mo><mn>1.592</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_p\approx1.592\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>v</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>≈</mo><mn>63.2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">\Delta v_o(\tau)\approx63.2\,\mathrm{mV}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>切换阶跃与扫频视图，对照同一组参数。开关模型还需先进入周期稳态，用小扰动测基波，并核对减半激励后所得增益是否一致。</div>
+
+      <h3>04　练习 · 电容增至 200 nF，两项读数怎样变化？</h3>
+      <details><summary>查看推导与答案</summary><p>时间常数加倍，极点频率减半。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>200</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">s</mi><mo separator="true">,</mo><mspace width="1em"/><msub><mi>f</mi><mi>p</mi></msub><mo>≈</mo><mn>795.8</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">\tau=200\,\mu\mathrm s,\quad f_p\approx795.8\,\mathrm{Hz}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source bookRefs">
+       <b>教材关联</b>
+       <small>页码按所用英文 PDF 计。推导与例题采用本站参数。</small>
+       <div>
+        
+         <button class="pageRef" data-book="loops" data-page="26" data-short="时间常数" aria-controls="reader" aria-expanded="false">环路（节选） · 时间常数 · 26 页</button>
+        
+         <button class="pageRef" data-book="loops" data-page="41" data-short="RC 响应" aria-controls="reader" aria-expanded="false">环路（节选） · RC 响应 · 41 页</button>
+        
+         <button class="pageRef" data-book="fast" data-page="50" data-short="完整响应" aria-controls="reader" aria-expanded="false">快析（节选） · 完整响应 · 50 页</button>
+        
+       </div>
+       <details><summary>参考书目与延伸阅读</summary>
+        <small>环路　Christophe Basso · Designing Control Loops for Linear and Switching Power Supplies</small>
+        <small>SPICE　Christophe Basso · Switch-Mode Power Supplies: SPICE Simulations and Practical Designs（第 2 版）</small>
+        <small>快析　Vatché Vorpérian · Fast Analytical Techniques for Electrical and Electronic Circuits</small>
+        <small><a href="https://www.cmpedu.com/books/book/5601304.htm" target="_blank" rel="noopener">延伸阅读 · 张卫平《开关变换器的建模与控制》§ 3.6 · 出版社目录 ↗</a></small>
+        
+       </details>
+      </div>
+      <p><a href="/buck/basics/power/#c15">关联课程 · 电力电子 →</a>　<a href="/buck/">Buck 环路实验 →</a></p>
+      <footer><a href="#c11">← 上一节</a><a href="/buck/basics/">学科总览</a></footer>
+     </section>
+    </div>
+   </article>
+   
+  </div>
+ </main>
+ <aside class="labplot" id="analogPanel" hidden>
+  <button id="zoomFig">放大图 ↗</button><b id="diagramTitle"></b>
+  <div id="analogDrawing"></div>
+  <small id="modelNote"></small>
+  <div class="lab-title"><b>参数验证</b><button id="resetModel">恢复例题</button></div>
+  <label><span id="knobName"></span><input id="knob" type="range"><output for="knob" id="knobValue"></output></label>
+  <div id="analogViews" hidden><button id="sweepView">前 50 μs</button><button id="timeView">完整响应</button></div>
+  <div id="analogCurve"></div>
+  <div class="reading" id="result" aria-live="polite"></div>
+  <small id="guide"></small>
+ </aside>
+ <div id="reader" role="region" aria-label="教材书页对照" hidden>
+ <div class="readerTop">
+  <strong id="bookTitle"></strong>
+  <button id="closeBook">关闭 ×</button>
+ </div>
+ <div class="readerTools">
+  <button id="prevBook" aria-label="上一页">‹</button>
+  <form id="pageJump"><label>第 <input id="bookPage" type="number" step="1" min="1" inputmode="numeric" aria-label="PDF 页码" required> 页</label>
+  <span id="pageCount"></span><button type="submit">跳转</button></form>
+  <button id="nextBook" aria-label="下一页">›</button>
+  <label class="chapterPick">目录 ▾<select id="bookChapter" aria-label="选择教材章节"></select></label>
+  <button id="zoomBook" aria-pressed="false">放大</button>
+ </div>
+ <div id="bookLinks" aria-label="本节教材关联"></div>
+ <div class="sheet" tabindex="0" aria-label="教材内容，可连续滚动翻页"><div id="bookStack"></div></div>
+</div>
+<script type="application/json" id="bookSizes">{"loops":[[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829],[1280,1829]],"spice":[[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722],[1280,1722]],"fast":[[1280,1949],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812],[1280,1812]]}</script>
+<script type="application/json" id="chapterIndex">{"loops":[[1,"封面"],[6,"目录"],[20,"系统与开环"],[24,"闭环"],[31,"暂态与稳态"],[36,"波特图"],[48,"传递函数的标准形式"],[58,"极点与暂态响应"]],"spice":[[1,"封面"],[4,"目录"],[22,"功率变换概述"],[37,"开关变换"],[46,"占空比"],[49,"Buck"],[66,"Boost"],[87,"Buck-Boost"],[105,"输入滤波"],[124,"附录 1A · RLC"],[128,"附录 1B · 电容模型"],[132,"有效值"]],"fast":[[1,"封面"],[9,"目录"],[17,"快速分析方法"],[24,"电抗电桥"],[31,"传递函数"],[37,"极点与标准形式"],[40,"零点"],[50,"完整响应"]]}</script>
+<script type="application/json" id="courseBookTitles">{"loops":"Designing Control Loops · 节选","spice":"Switch-Mode Power Supplies · 第 2 版 · 节选","fast":"Fast Analytical Techniques · 节选"}</script>
+<script defer src="/assets/course-reader.js?v=2"></script>
+
+</div>
+<script defer src="/assets/textbook.js?v=model1"></script>
+<script defer src="/assets/modeling.js?v=1"></script>
+
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
+
+</body>
+</html>

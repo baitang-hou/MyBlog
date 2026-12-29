@@ -556,7 +556,7 @@ function renderText(id){
  for(const k of ['summary','bodycopy','problem','calc','solution','ask','answer','desc'])typography($(k),id);
 }
 if($('big'))$('big').addEventListener('close',()=>$('magnify').replaceChildren());
-window.Textbook={stop,mount,zoom,renderText,diagram,response,
+window.Textbook={buck,converter,stop,mount,zoom,renderText,diagram,response,
  symbols:{path,dot,label,arrow,svg,ground,R,C,L,diode,sw,rect,group,ink,blue,green,amber,light}};
 if(document.querySelector('[data-study]')){
  if($('studyBuck'))diagram($('studyBuck'),18);

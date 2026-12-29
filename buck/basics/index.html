@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082e59">
   <title>基础知识 · 麦克斯韦爱上我</title>
-  <meta name="description" content="按学科浏览电力电子与模拟电路的教材、推导、实例和交互练习。">
+  <meta name="description" content="按学科浏览电力电子、模拟电路与功率变换器建模的教材、推导、实例和交互练习。">
   <link rel="canonical" href="https://lovemaxwell.top/buck/basics/index.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <style>@view-transition{navigation:auto}</style>
   
   <script>if(/^#c(?:[1-9]|1\d|2[0-4])$/.test(location.hash))location.replace('/buck/basics/power/'+location.search+location.hash)</script>
   <link rel="stylesheet" href="/assets/topics.css?v=menu1">
-  <link rel="stylesheet" href="/assets/library.css?v=1">
+  <link rel="stylesheet" href="/assets/library.css?v=2">
   <script defer src="/assets/library.js?v=1"></script>
   
   <link rel="stylesheet" href="/assets/work-menu.css?v=basics2">
@@ -59,10 +59,11 @@
    <div class="lib-copy">
     <div class="kicker"><i></i>学科总览</div>
     <h1>基础知识</h1>
-    <p>从模拟电路到电力电子，<br>结合实际电路读推导，调参数验证例题。</p>
+    <p>模拟电路、电力电子与功率变换器建模，<br>结合实际电路读推导，调参数验证例题。</p>
     <div class="lib-actions">
      <a class="btn cream" href="/buck/basics/power/">学习电力电子 <span>→</span></a>
      <a class="btn" href="/buck/basics/analog/">学习模拟电路 <span>→</span></a>
+     <a class="btn" href="/buck/basics/modeling/">学习建模 <span>→</span></a>
     </div>
    </div>
    <img class="lib-art" src="/assets/library-book.svg" width="720" height="410" alt="" fetchpriority="high">
@@ -260,6 +261,65 @@
      </details>
     </article>
    
+    <article id="modeling" class="lib-card" data-state="open" style="--base:#28558d;--lit:#7eafe3">
+     <a class="lib-entry" href="/buck/basics/modeling/">
+     <div class="lib-cover" aria-hidden="true">
+      <span class="lib-badge"><i></i>已开放</span>
+      <div class="lib-book">
+       <small>Power Converter Modeling</small><b>功率变换器<br>建模</b>
+       <svg viewBox="0 0 158 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M3 28H22M22 12H62V44H22Z M62 28H93M93 12H133V44H93Z M133 28H155M37 28H47M42 23V33M106 28H120"/></svg>
+      </div>
+     </div>
+     <div class="lib-title">
+      <small lang="en">Power Converter Modeling</small>
+      <h2>功率变换器建模<span>进入学习 →</span></h2>
+      <p>从开关状态到环路验证 · 平均模型、小信号传递函数与输入滤波</p>
+     </div>
+     </a>
+     <details class="lib-details">
+      <summary>课程目录　·　3 个板块，12 节</summary>
+      <div class="lib-index">
+       
+        <section><h3>开关状态与平均模型</h3>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c1" data-topic="12 V 降到 5 V Buck 上管关断后，电感电流怎样回到起点？"><span>01</span>开关状态与纹波</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c2" data-topic="改变占空比，观察初始斜率 怎样用两个状态量描述 Buck 的低频动态？"><span>02</span>状态空间平均</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c3" data-topic="两路扰动同向增加 占空比与输入电压同时变化时，忽略了多大误差？"><span>03</span>工作点与线性化</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c4" data-topic="在 LC 固有频率比较响应 调占空比、改输入、切负载，怎样分别预测输出？"><span>04</span>三种小信号通道</a>
+         
+        </section>
+       
+        <section><h3>极点、零点与工作模式</h3>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c5" data-topic="同一组 LC 换负载 只看电阻和储能元件，怎样估算振铃频率？"><span>05</span>时间常数与极点</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c6" data-topic="寻找幅频曲线的转折 电容串联电阻如何同时影响零点和阻尼？"><span>06</span>电容 ESR 零点</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c7" data-topic="占空比增加一个百分点 提高占空比后，为什么 Boost 输出先下降？"><span>07</span>Boost 右半平面零点</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c8" data-topic="从导通时间检查工作模式 轻载时，二极管 Buck 为什么偏离占空比增益？"><span>08</span>断续导通与模型边界</a>
+         
+        </section>
+       
+        <section><h3>反馈与模型验证</h3>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c9" data-topic="比较同频负载扰动 反馈怎样压低输出阻抗，又怎样影响参考跟踪？"><span>09</span>环路增益与灵敏度</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c10" data-topic="为一阶对象选择带宽 把交越频率推高，为什么相位裕度会变小？"><span>10</span>交越频率与相位裕度</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c11" data-topic="检查输入滤波器的阻尼 为什么前级 LC 滤波器接上稳压电源后会振荡？"><span>11</span>输入滤波与负阻抗</a>
+         
+          <a class="lib-row" href="/buck/basics/modeling/#c12" data-topic="用 100 mV 阶跃复核扫频 怎样用两种实验核对同一个模型？"><span>12</span>扫频与阶跃校验</a>
+         
+        </section>
+       
+      </div>
+     </details>
+    </article>
+   
     <article id="signals" class="lib-card" data-state="soon" style="--base:#08717a;--lit:#52c4bd">
      
      <div class="lib-cover" aria-hidden="true">
@@ -293,45 +353,6 @@
          <a class="lib-example" href="/buck/basics/power/#c1">为什么同一电流算电荷和算铜损时用不同数值？ ↗</a>
         
          <a class="lib-example" href="/buck/basics/power/#c17">采样保持和计算延迟各占多少相位？ ↗</a>
-        
-       
-      </div>
-     </details>
-    </article>
-   
-    <article id="modeling" class="lib-card" data-state="soon" style="--base:#28558d;--lit:#7eafe3">
-     
-     <div class="lib-cover" aria-hidden="true">
-      <span class="lib-badge"><i></i>敬请期待</span>
-      <div class="lib-book">
-       <small>Modeling &amp; Simulation</small><b>建模与<br>仿真</b>
-       <svg viewBox="0 0 158 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M3 28H22M22 12H62V44H22Z M62 28H93M93 12H133V44H93Z M133 28H155M37 28H47M42 23V33M106 28H120"/></svg>
-      </div>
-     </div>
-     <div class="lib-title">
-      <small lang="en">Modeling &amp; Simulation</small>
-      <h2>建模与仿真</h2>
-      <p>状态变量与方程、工作点与线性化、数值求解</p>
-     </div>
-     
-     <details class="lib-details">
-      <summary>章节预告</summary>
-      <div class="lib-index">
-       
-        
-         <div class="lib-row"><span>01</span>状态变量与方程</div>
-        
-         <div class="lib-row"><span>02</span>工作点与线性化</div>
-        
-         <div class="lib-row"><span>03</span>数值求解</div>
-        
-         <div class="lib-row"><span>04</span>模型验证</div>
-        
-        <h3>在电力电子中的应用</h3>
-        
-         <a class="lib-example" href="/buck/basics/power/#c14">Buck 的 LC 双极点从哪里来？ ↗</a>
-        
-         <a class="lib-example" href="/buck/basics/power/#c18">恒功率负载为何会降低输入滤波器阻尼？ ↗</a>
         
        
       </div>

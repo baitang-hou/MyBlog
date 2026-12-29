@@ -7,8 +7,8 @@ body{--library-width:min(88%,1560px)}
 .lib-copy h1{font-size:clamp(48px,4.35vw,78px);line-height:1.25;margin:12px 0 16px;letter-spacing:.04em}
 .lib-copy p{font-size:clamp(18px,1.4vw,23px);line-height:1.85;color:#d6e9fb}
 .lib-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.lib-actions .btn:last-child{border:1px solid #aed8ff80;background:#ffffff09}
-.lib-actions .btn:last-child:hover{background:#ffffff18}
+.lib-actions .btn:not(.cream){border:1px solid #aed8ff80;background:#ffffff09}
+.lib-actions .btn:not(.cream):hover{background:#ffffff18}
 .lib-actions span{font:23px Arial}
 .lib-tools,.lib-filters,.lib-search,.lib-title h2,.lib-details summary,.lib-badge{display:flex;align-items:center}
 .lib-tools,.lib-title h2,.lib-details summary{justify-content:space-between}
@@ -39,6 +39,7 @@ body{--library-width:min(88%,1560px)}
 .lib-cover{grid-template:100% / 100%}
 .lib-book{min-width:0;min-height:0;padding:12px 10px 10px 16px}
 .lib-book b{max-width:unset;white-space:nowrap}
+#modeling .lib-book b{font-size:clamp(14px,1.1vw,18px)}
 #control .lib-book b{font-size:clamp(16px,1.29vw,23px)}
 .lib-card[data-state=soon]{position:relative}
 .lib-card[data-state=soon] summary:before{content:"";position:absolute;inset:0 0 auto;height:clamp(183px,14vw,244px);z-index:2}
