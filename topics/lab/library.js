@@ -292,11 +292,13 @@ function diode(o,p,alloc){
 // Normalized half-cycle shooting. u=+1, time in 1/wr, i in Vin/Zr.
 // is is the primary-referred rectifier current, M = Vo/(n Vin).
 // Enforce half-wave antisymmetry and zero mean output capacitor current.
-function rectified(o,p,X,Y,alloc){
+function rectified(o,p,X,Y,alloc,stride=1,seed=null){
  const [vin,fs,cr,l,n,r,res,lm,l2,c2]=p;
  const {fn,zr}=o.tank, R=r/(n*n*zr),rho=res/1000/zr;
  const k=lm?l/lm:0,b=l2?l2/l:0,c=c2?cr/c2:0;
- const H=Math.PI/fn,N=Math.min(2048,Math.max(1792,Math.ceil(H*90))),h=H/N;
+ const H=Math.PI/fn,samples=Math.min(2048,Math.max(1792,Math.ceil(H*90)));
+ // Refine the integration grid independently of display sampling.
+ const N=samples*stride,h=H/N;
  const B=h/(1+h*rho/2+h*h/4),D=B+h*k,F=1/(1/D+b/h+h*c/4);
  const A=4*zr/Math.PI,G=8*R/Math.PI**2;
  const initial=[A*X[1],-A*X[0]/fn,4*Y[1]/(Math.PI*n*G),-4*c*Y[0]/(Math.PI*n*G*fn),Math.hypot(...Y)/n];
@@ -305,7 +307,7 @@ function rectified(o,p,X,Y,alloc){
  function residual(x,save=false){
   let [i,v,j,w,m]=x,q=0,loss=0,pin=0,off=0;
   const emit=(u,t)=>{
-   const idx=u+N+1;
+   const idx=u+samples+1;
    const vp=Math.abs(j)>1e-9?Math.sign(j)*m:(1-v-rho*i)/(1+k)-w;
    for(const a of [u,idx]){
     const sign=a===u?1:-1;
@@ -317,7 +319,7 @@ function rectified(o,p,X,Y,alloc){
    }
   };
   for(let a=0;a<N;a++){
-   if(save)emit(a,a/N);
+   if(save&&a%stride===0)emit(a/stride,a/N);
    // Trapezoidal companion circuits. Solve the ideal bridge complementarity
    // constraint: clamp to +/-M in conduction, otherwise set next is to zero.
    const di=B*(1-v-rho*i),vp0=(j+di)/D;
@@ -331,7 +333,7 @@ function rectified(o,p,X,Y,alloc){
    i=i1;j=j1;
   }
   if(save){
-   emit(N,1);
+   emit(samples,1);
    Object.assign(o.tank,{off:off/N,pin:pin/N*vin*sI,loss:loss/N*vin*sI,M:m});
   }
   return [i+x[0],v+x[1],j+x[2],w+x[3],(m-R*q/N)/Math.max(1,R)];
@@ -365,9 +367,9 @@ function rectified(o,p,X,Y,alloc){
    if(step<=1e-6)return;
   }
  }
- const x=shoot(initial)||shoot([0,0,0,0,.1])||shoot([0,0,0,0,1]);
+ const x=(seed&&shoot(seed))||shoot(initial)||shoot([0,0,0,0,.1])||shoot([0,0,0,0,1]);
  if(!x)return false;
- const len=2*(N+1)+1;alloc(len);
+ const len=2*(samples+1)+1;alloc(len);
  o.im=vec(len);o.is=vec(len);o.vcr=vec(len);
  residual(x,true);
  // Store both limits at the final switching edge, as at T/2.
@@ -376,7 +378,11 @@ function rectified(o,p,X,Y,alloc){
  o.out=x[4]*vin*n;o.io=o.out/r;
  const err=Math.abs(o.tank.pin-o.tank.loss-o.out*o.io)/Math.max(1e-9,o.out*o.io);
  o.tank.error=err;
- return err<.02;
+ if(err>.0025&&stride<16){
+  const next=stride*Math.min(16/stride,Math.max(2,Math.ceil(err/.002)));
+  return rectified(o,p,X,Y,alloc,next,x);
+ }
+ return err<.01;
 }
 function gainLLC(f,k,q){
  return f>0?1/Math.hypot(1+(1-1/(f*f))/k,q*(f-1/f)):0;
