@@ -4,6 +4,16 @@
 .analog math{font-size:1em}
 .analog .analog-source{border-top:1px solid #deebf3;padding:14px 0}
 .analog .analog-source small{display:block;line-height:1.75;margin-top:5px}
+.analog .analog-source.bookRefs{margin:18px 0 0;padding:14px 0 6px}
+.analog .bookRefs .pageRef{font-size:17px;line-height:1.55}
+.analog #bookLinks{position:relative}
+.analog #bookLinks button{font-size:14px}
+@media(max-width:580px){
+ .analog #bookTitle{text-wrap:balance}
+ .analog #bookLinks{flex-wrap:wrap}
+ .analog #bookLinks button{padding-inline:5px}
+ .analog #bookLinks:has(button:nth-child(4)) button{flex:1 1 42%}
+}
 .analog .lab-title{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d8e8f1;margin-top:14px;padding:9px 0}
 .analog .labplot label{grid-template-columns:auto minmax(32px,1fr) auto;font-size:17px;gap:6px}
 .analog .labplot .reading{font-weight:bold;font-size:18px}
