@@ -13,7 +13,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,ca
 .symbols{position:absolute;width:0;height:0;overflow:hidden}
 button svg,a svg,h2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h2 svg{color:var(--blue);width:19px;height:19px}
-.wrap{width:min(95%,1540px);margin:auto}
+.wrap{width:min(95%,2280px);margin:auto}
 header{background:#09172bc9;border-bottom:1px solid #243a54}
 .bar,.tools,.headline,footer{justify-content:space-between;gap:10px}
 .bar{height:68px}
@@ -492,3 +492,60 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 .gainRead dd{font:600 1.1rem/1.7 var(--mono);margin:0;text-align:right;color:#fff}
 @media(max-width:940px){#tankPanel{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px}#gainPlot svg{font-size:21px}}
 @media(max-width:520px){#gainPlot svg{font-size:25px}#gainLegend{font-size:.94rem}#timePlot .headline{flex-wrap:wrap}#timePlot .ruler{flex-wrap:wrap}#ratioButtons button{padding:6px;font-size:.8rem}.gainRead math{font-size:1rem}}
+
+/* Keep the controls within reach while the two traces share the remaining width. */
+@media(min-width:981px){
+ .controls{position:sticky;top:14px;align-self:start;width:100%;max-height:calc(100dvh - 28px);overflow-y:auto}
+ #fields .field,#feedbackFields .field{min-height:clamp(64px,8vh,96px)}
+ .controls:has(#fields:not([hidden])>:nth-child(9)) #fields .field{min-height:clamp(58px,7.2vh,88px)}
+ .categories{justify-content:space-between;gap:8px}
+}
+@media(min-width:1171px){
+ .workspace{grid-template-columns:clamp(282px,19.5vw,384px) minmax(0,1fr)}
+ .controls{align-self:stretch}
+ .overview{grid-template-columns:minmax(0,1fr) clamp(350px,40%,690px)}
+ .metrics{padding-inline:clamp(14px,1.5vw,36px)}
+ .plots{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .schema .headline{flex-wrap:wrap}
+}
+@media(min-width:1600px){
+ .wrap{--panel-gap:clamp(16px,1vw,24px)}
+ .workspace,.results,.plots,.proGrid{gap:var(--panel-gap)}
+ .workspace{grid-template-columns:clamp(312px,17.5vw,384px) minmax(0,1fr)}
+ .proGrid{grid-template-columns:minmax(0,1fr) clamp(342px,19vw,410px)}
+ #systemMap{max-height:clamp(320px,19vw,440px)}
+ #drawing{min-height:clamp(236px,min(14vw,24vh),326px)}
+ #drawing #circuitView svg{max-height:326px}
+ .controls,.schema,.plot:not(.expanded){padding-inline:clamp(19px,1.15vw,28px)}
+ .plots{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ .plot:not(.expanded) .graph{min-height:clamp(370px,36vh,525px)}
+ #timePlot.tankTime:not(.expanded) .graph{min-height:clamp(432px,35vh,525px)}
+ .metrics{gap:clamp(28px,3.6vh,52px) 24px}
+ #tankPanel{margin-top:var(--panel-gap);padding:clamp(22px,1.5vw,36px);grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+ .gainRead dl{padding:16px 20px;row-gap:6px}
+ .gainRead p{margin-block:14px}
+}
+@media(min-width:1600px){
+ .proTune{display:flex;flex-direction:column}
+ #advKnobs{display:grid;grid-auto-rows:1fr;flex:1}
+ #advKnobs .field{gap:8px}
+}
+@media(min-width:1850px){
+ .categories button,nav button,.controls label,#stage,.gainRead,.metrics span,.axisTools,.opts select,#tankNote,#summary,.topbuttons,.preset{font-size:1.0625rem}
+ .axisTools button,#ratioButtons button,.ruler span,#gainLegend,.field label i,.metrics small,.entry span,#resetBtn{font-size:1rem}
+ h2,.ruler output{font-size:1.1875rem}
+ #gainLegend{gap:10px 28px}
+ .entry input{font-size:1.0625rem;width:4.8em}
+ #ratioButtons{gap:9px}
+ #ratioButtons button{padding:7px 16px}
+ #tankNote br{display:none}
+ #tankNote span{display:inline-block;margin-left:1em}
+ .tankTime .scopeTools{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+ .tankTime #tankTools{display:contents}
+ .tankTime .axisTools{margin:0;gap:10px;flex:auto}
+ .tankTime #ratioButtons{order:-1}
+ .tankTime #tankNote{flex-basis:100%;margin:2px 0 10px}
+ .plot .headline{padding-bottom:14px}
+ .metrics strong{font-size:clamp(30px,1.6vw,38px)}
+ #detail[open]{width:min(1760px,92vw);height:min(1080px,90dvh)}
+}

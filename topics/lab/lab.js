@@ -233,7 +233,7 @@ const axis='#92a9c5',grid='#233a53';
 const ticks=(v,precision=3)=>Math.abs(v)<1e-9?'0':Math.abs(v)>=1000?compact(v/1000,precision)+'k':compact(v,precision);
 const labelV=v=>Math.abs(v)>=100?fmt(v,2):fmt(v,4);
 const labelF=f=>f>=1000?fmt(f/1000,3)+' kHz':fmt(f,2)+' Hz';
-const leftPad=w=>w<390?71:80;
+const leftPad=w=>w<390?71:w>=700?94:80;
 function readPoint(index){
  const n=data.time.length,k=index%n;
  return {k,on:data.closed?false:data.extra?!!data.gate[k]:k<=data.N,us:data.t*Math.floor(index/n)+data.time[k]};
@@ -247,7 +247,7 @@ function paint(time){
  const W=Math.round(w*scale),H=Math.round(h*scale);
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  ctx.setTransform(W/w,0,0,H/h,0,0);ctx.clearRect(0,0,w,h);
- const l=leftPad(w),right=w-17,width=right-l,font=w<390?13:14;
+ const l=leftPad(w),right=w-17,width=right-l,font=w<390?13:w>=900?17:w>=700?16:14;
  const rows=time?(data.is?4:3):2,bh=(h-25)/rows,counts=data.time.length;
  const pt=readPoint(pos);
  const span=scope.b-scope.a,tx=t=>l+width*(t-scope.a)/span;
@@ -309,7 +309,7 @@ function paint(time){
      if(f>data.fmax)break;
      const x=freqX(f);
      line(x,top,x,bottom,m===1?'#354d69':'#1a3049');
-     if(j===1&&m===1&&right-x>78)text(ticks(f),x,h-13,axis,'center');
+     if(j===1&&m===1&&right-x>font*6)text(ticks(f),x,h-13,axis,'center');
     }
    }
    if(j===1)text(ticks(data.fmax)+' Hz',right+6,h-13,axis,'right');

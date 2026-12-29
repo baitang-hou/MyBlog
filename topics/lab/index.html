@@ -8,12 +8,12 @@
 <title>仿真实验室 · Deane</title>
 <link rel="icon" href="data:,">
 <style>@view-transition{navigation:auto}</style>
-<link rel="stylesheet" href="./lab.css?v=scope6">
+<link rel="stylesheet" href="./lab.css?v=wide1">
 <script defer src="./model.js"></script>
 <script defer src="./library.js?v=scope7"></script>
 <script defer src="./feedback.js?v=loop1"></script>
 <script defer src="./schematic.js?v=scope6"></script>
-<script defer src="./lab.js?v=scope6"></script>
+<script defer src="./lab.js?v=wide1"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -81,8 +81,10 @@
       <select aria-label="显示周期数" id="periods"><option value="1">定格 1 周期</option><option selected value="3">定格 3 周期</option><option value="5">定格 5 周期</option></select>
       <button class="zoom" aria-label="展开时域波形"><svg><use href="#full"/></svg></button></div>
      </div>
-     <div class="axisTools"><span id="axisState"></span><button id="undoTime" hidden>上一级</button><button id="fitTime" title="以当前参数重新设置时间与纵轴范围">适配坐标</button></div>
-     <div id="tankTools" hidden><div id="ratioButtons"></div><div id="tankNote"></div></div>
+     <div class="scopeTools">
+      <div class="axisTools"><span id="axisState"></span><button id="undoTime" hidden>上一级</button><button id="fitTime" title="以当前参数重新设置时间与纵轴范围">适配坐标</button></div>
+      <div id="tankTools" hidden><div id="ratioButtons"></div><div id="tankNote"></div></div>
+     </div>
      <div class="graph"><canvas id="time" tabindex="0" aria-label="时域波形，鼠标移入或使用左右方向键逐点查看"></canvas></div>
      <div class="ruler"><button aria-label="上一时间点">‹</button><output id="timeValue"></output><button aria-label="下一时间点">›</button><span id="point"></span></div>
     </section>
