@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082e59">
   <title>基础知识 · 麦克斯韦爱上我</title>
-  <meta name="description" content="按学科浏览教材与课程，查找电力电子例题、推导和交互实验。">
+  <meta name="description" content="按学科浏览电力电子与模拟电路的教材、推导、实例和交互练习。">
   <link rel="canonical" href="https://lovemaxwell.top/buck/basics/index.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <style>@view-transition{navigation:auto}</style>
@@ -59,10 +59,10 @@
    <div class="lib-copy">
     <div class="kicker"><i></i>学科总览</div>
     <h1>基础知识</h1>
-    <p>从一段电流波形到一套电源系统，<br>对照教材读推导，用仿真验证例题。</p>
+    <p>从模拟电路到电力电子，<br>结合实际电路读推导，调参数验证例题。</p>
     <div class="lib-actions">
      <a class="btn cream" href="/buck/basics/power/">学习电力电子 <span>→</span></a>
-     <a class="btn" href="#subjects">浏览学科 <span>↓</span></a>
+     <a class="btn" href="/buck/basics/analog/">学习模拟电路 <span>→</span></a>
     </div>
    </div>
    <img class="lib-art" src="/assets/library-book.svg" width="720" height="410" alt="" fetchpriority="high">
@@ -181,10 +181,10 @@
      </details>
     </article>
    
-    <article id="analog" class="lib-card" data-state="soon" style="--base:#514e9c;--lit:#aaa0eb">
-     
+    <article id="analog" class="lib-card" data-state="open" style="--base:#514e9c;--lit:#aaa0eb">
+     <a class="lib-entry" href="/buck/basics/analog/">
      <div class="lib-cover" aria-hidden="true">
-      <span class="lib-badge"><i></i>敬请期待</span>
+      <span class="lib-badge"><i></i>已开放</span>
       <div class="lib-book">
        <small>Analog Circuits</small><b>模拟<br>电路</b>
        <svg viewBox="0 0 158 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M8 12H48M8 42H48M48 3V51L106 27Z M106 27H148 M57 15H67M57 39H67M62 34V44"/></svg>
@@ -192,29 +192,69 @@
      </div>
      <div class="lib-title">
       <small lang="en">Analog Circuits</small>
-      <h2>模拟电路</h2>
-      <p>二极管与晶体管、基本放大电路、运算放大器</p>
+      <h2>模拟电路<span>进入学习 →</span></h2>
+      <p>《实例解读模拟电子技术完全学习与应用》 · 从元件、放大器到信号处理与稳压电源</p>
      </div>
-     
+     </a>
      <details class="lib-details">
-      <summary>章节预告</summary>
+      <summary>课程目录　·　2 篇，24 节</summary>
       <div class="lib-index">
        
-        
-         <div class="lib-row"><span>01</span>二极管与晶体管</div>
-        
-         <div class="lib-row"><span>02</span>基本放大电路</div>
-        
-         <div class="lib-row"><span>03</span>运算放大器</div>
-        
-         <div class="lib-row"><span>04</span>负反馈与频率响应</div>
-        
-        <h3>在电力电子中的应用</h3>
-        
-         <a class="lib-example" href="/buck/basics/power/#c2">误差放大器在什么输入下失去线性？ ↗</a>
-        
-         <a class="lib-example" href="/buck/basics/power/#c15">已知穿越点幅相，如何反求Ⅱ型补偿器？ ↗</a>
-        
+        <section><h3>上篇　基础篇</h3>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c1" data-topic="振动拾取器 地动仪的传感器接上仪表，读数为什么变小？"><span>01</span>电压、电流与测量</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c2" data-topic="欠压检测 电池空载电压正常，为什么一接负载就欠压？"><span>02</span>电源与内阻</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c3" data-topic="带载音量调节 音量旋钮拧到一半，信号电压也正好减半吗？"><span>03</span>电阻分压与负载</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c4" data-topic="拾音前级 电子听诊器的耦合电容过小，会丢掉哪些声音？"><span>04</span>电容与交流耦合</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c5" data-topic="探测线圈 金属靠近探测线圈，怎样从频率读出电感变化？"><span>05</span>电感与谐振频移</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c6" data-topic="窄带选频 串联 RLC 回路为什么只在一段频率内电流特别大？"><span>06</span>RLC 选频与品质因数</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c7" data-topic="状态指示灯 给指示灯串多大的电阻，才能把电流限制在 10 mA？"><span>07</span>二极管与限流</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c8" data-topic="光控报警输出 光控报警器的三极管什么时候进入饱和？"><span>08</span>三极管的开关状态</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c9" data-topic="传感器前级偏置 温度监测前级为什么要给三极管留出电压余量？"><span>09</span>分压偏置与静态工作点</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c10" data-topic="收音机级间连接 收音机接入下一级后，前级增益为何下降？"><span>10</span>共射极小信号放大</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c11" data-topic="手持扩音器 小扩音器能输出 2 V 峰值，能推动多大的负载？"><span>11</span>功率放大与扬声器</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c12" data-topic="小电机调速 直流电机的电源不变，调占空比为什么能调速？"><span>12</span>场效应管与 PWM 开关</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c13" data-topic="拾音信号缓冲 高阻拾音器接上缓冲级，为什么电压增益小于一？"><span>13</span>源极跟随器</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c14" data-topic="长线连接 放大器接入电缆后，高频信号为什么变小？"><span>14</span>放大器的高频特性</a>
+         
+        </section>
+       
+        <section><h3>下篇　深入篇</h3>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c15" data-topic="话筒前置放大 光电话的话筒只有 20 mV，怎样送到调制级？"><span>15</span>运放与同相放大</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c16" data-topic="双路混音 两路音频怎样按不同比例混合？"><span>16</span>运放加法器</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c17" data-topic="宽带前置放大器 把运放增益调高十倍，为什么高频先衰减？"><span>17</span>负反馈与闭环带宽</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c18" data-topic="声音监测通道 喇叭监测前端怎样压低高频干扰？"><span>18</span>有源低通滤波器</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c19" data-topic="脉冲峰值保持 噪声脉冲消失后，峰值读数能保留多久？"><span>19</span>峰值检测与保持</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c20" data-topic="信号源带载 把负载电阻调得很大，就能得到最大功率吗？"><span>20</span>阻抗匹配与功率传输</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c21" data-topic="四分之一桥 电子秤如何把不到 1 Ω 的电阻变化读出来？"><span>21</span>传感器与惠斯通电桥</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c22" data-topic="方波信号源 555 方波发生器为什么高电平比低电平长？"><span>22</span>振荡器与定时电路</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c23" data-topic="隔离逻辑输出 光耦输入灯亮了，输出一定是低电平吗？"><span>23</span>光耦与隔离信号</a>
+         
+          <a class="lib-row" href="/buck/basics/analog/#c24" data-topic="传感器供电 把 12 V 稳到 5 V，调整管为什么发热？"><span>24</span>线性稳压与损耗</a>
+         
+        </section>
        
       </div>
      </details>

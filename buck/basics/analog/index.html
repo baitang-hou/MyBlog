@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e59">
+  <title>模拟电路 · 基础知识 · 麦克斯韦爱上我</title>
+  <meta name="description" content="24 个模拟电路实例，从分压、电容耦合、三极管偏置到运放、传感器和稳压电源。">
+  <link rel="canonical" href="https://lovemaxwell.top/buck/basics/analog/index.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <style>@view-transition{navigation:auto}</style>
+  <link rel="stylesheet" href="/assets/site.css?v=menu1">
+  <link rel="stylesheet" href="/assets/work-menu.css?v=basics2">
+  
+  
+  
+  
+  
+  
+  
+  
+  <script defer src="/assets/site.js?v=menu1"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="inner-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header">
+  <a class="wordmark" href="/" aria-label="Deane，返回首页">Deane<span>®</span></a>
+  <nav aria-label="主导航">
+    <a href="/" >首页<span>HOME</span></a>
+    
+    <details class="work-menu">
+      <summary>内容导航<span>EXPLORE</span></summary>
+      <div class="work-links">
+        <a href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>博客</a>
+        <a href="/projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>项目</a>
+        <a href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人简介</a>
+        <a href="/topics/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>专题</a>
+      </div>
+    </details>
+    <a class="lab-link" href="/topics/lab/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h4l4-9 5 18 4-9h5"/></svg>在线仿真<span>LAB</span></a>
+    <a class="basics-link" href="/buck/basics/" aria-current="page">基础知识<span>BASICS</span></a>
+    <a class="buck-link" href="/buck/" >实战课堂<span>CLASS</span></a>
+    <a class="review-link" href="/buck/interview/" >面试复习<span>REVIEW</span></a>
+  </nav>
+  <span class="header-note">保持好奇，持续生长。</span>
+</header>
+
+  
+<link rel="stylesheet" href="/assets/basics.css?v=reader5">
+<link rel="stylesheet" href="/assets/analog.css?v=1">
+<div id="main" class="foundation analog">
+ <header><a href="/buck/basics/">← 基础知识</a><h1>模拟电路</h1><small>基础篇与深入篇　/　24 章　/　24 个电路实例</small></header>
+ <dialog id="figDlg" aria-label="电路与参数验证"><button id="shutFig">关闭 ×</button></dialog>
+ <main>
+  <nav id="courseNav" aria-label="模拟电路目录">
+   <div class="bar"><strong><a href="/buck/basics/">← 学科总览</a></strong>
+    <button id="pick" aria-expanded="false" aria-controls="courseList">章节目录</button>
+    <button id="backSec" aria-label="上一章">←</button><button id="nextSec" aria-label="下一章">→</button>
+   </div>
+   <div id="courseList">
+   
+    <details><summary>上篇　基础篇</summary>
+     <a href="#c1"><span>01</span>电压、电流与测量</a><a href="#c2"><span>02</span>电源与内阻</a><a href="#c3"><span>03</span>电阻分压与负载</a><a href="#c4"><span>04</span>电容与交流耦合</a><a href="#c5"><span>05</span>电感与谐振频移</a><a href="#c6"><span>06</span>RLC 选频与品质因数</a><a href="#c7"><span>07</span>二极管与限流</a><a href="#c8"><span>08</span>三极管的开关状态</a><a href="#c9"><span>09</span>分压偏置与静态工作点</a><a href="#c10"><span>10</span>共射极小信号放大</a><a href="#c11"><span>11</span>功率放大与扬声器</a><a href="#c12"><span>12</span>场效应管与 PWM 开关</a><a href="#c13"><span>13</span>源极跟随器</a><a href="#c14"><span>14</span>放大器的高频特性</a>
+    </details>
+   
+    <details><summary>下篇　深入篇</summary>
+     <a href="#c15"><span>15</span>运放与同相放大</a><a href="#c16"><span>16</span>运放加法器</a><a href="#c17"><span>17</span>负反馈与闭环带宽</a><a href="#c18"><span>18</span>有源低通滤波器</a><a href="#c19"><span>19</span>峰值检测与保持</a><a href="#c20"><span>20</span>阻抗匹配与功率传输</a><a href="#c21"><span>21</span>传感器与惠斯通电桥</a><a href="#c22"><span>22</span>振荡器与定时电路</a><a href="#c23"><span>23</span>光耦与隔离信号</a><a href="#c24"><span>24</span>线性稳压与损耗</a>
+    </details>
+   
+   </div>
+  </nav>
+  <div class="pages">
+   
+   <article id="c1" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 01 章　电压、电流与测量</small><h2>地动仪的传感器接上仪表，读数为什么变小？</h2>
+       <h3>01　认清电压的两个端点</h3><p>电压是两点之间的电势差。把传感器等效成开路电压和串联内阻。电压表跨接在输出与地之间，输入电阻也就成了传感器的负载。</p>
+      </div>
+      <h3>02　用串联分压求仪表读数</h3><p>沿回路走一圈，内阻压降和仪表电压之和等于开路电压。两只电阻流过同一电流。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><msub><mi>V</mi><mi>s</mi></msub><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">I=\frac{V_s}{R_s+R_{\rm in}}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mi>I</mi><msub><mi>R</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_o=IR_{\rm in}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 振动拾取器</h3><div class="hint">取某一瞬间的开路电压 100 mV，内阻 1 kΩ。接上输入电阻 10 kΩ 的仪表，先算分到仪表上的电压。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow><mo>×</mo><mfrac><mn>10</mn><mrow><mn>1</mn><mo>+</mo><mn>10</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_o=100\,\mathrm{mV}\times\frac{10}{1+10}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>≈</mo><mn>90.91</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_o\approx90.91\,\mathrm{mV}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>剩下的 9.09 mV 落在传感器内阻上。提高仪表输入电阻，读数就会接近开路电压。这里忽略了传感器的频率特性。</div>
+      <p><b>验证方法　</b>在同一个输入波形下先读空载值，再并上已知电阻读带载值。读数相差越大，说明测量回路对被测信号的影响越明显。</p>
+      <h3>04　练习 · 怎样把读数偏低的幅度限制在 1% 以内？</h3>
+      <details><summary>查看推导与答案</summary><p>内阻分走的电压至多占百分之一，仪表输入电阻至少为 99 kΩ。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>R</mi><mi>s</mi></msub><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></mfrac><mo>≤</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\frac{R_s}{R_s+R_{\rm in}}\leq0.01</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 1 章，PDF 第 37–55 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c1">相关应用 · 电力电子 · 平均电流与有效值 →</a></p>
+      <footer><a href="/buck/basics/">学科总览</a><a href="#c2">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c2" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 02 章　电源与内阻</small><h2>电池空载电压正常，为什么一接负载就欠压？</h2>
+       <h3>01　从电动势算到端电压</h3><p>电池放电时，电流流过电池内阻，端电压会比开路值低。把导线和触点的串联电阻也算入内阻，就能估计接通负载后的电压。</p>
+      </div>
+      <h3>02　从开路电压扣除内阻压降</h3><p>先按总电阻求电流，再从开路电压中扣除内部压降。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mi>E</mi><mrow><mi>r</mi><mo>+</mo><msub><mi>R</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">I=\frac{E}{r+R_L}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mi>E</mi><mo>−</mo><mi>I</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">V_o=E-Ir</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 欠压检测</h3><div class="hint">把一组电池等效为 4.5 V 电源串联 0.5 Ω。负载为 4 Ω，检测器在端电压低于 3.8 V 时报警。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><mn>4.5</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>4.5</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mrow><annotation encoding="application/x-tex">I=\frac{4.5\,\mathrm V}{4.5\,\Omega}=1\,\mathrm A</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>4.5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mn>0.5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o=4.5\,\mathrm V-0.5\,\mathrm V=4\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>减小负载电阻会增大电流。电压跌破门限后，若断开负载，电压又会回升。实际保护器常用回差避免反复动作。</div>
+      <p><b>验证方法　</b>用同一个参考地比较空载和带载电压。两次电压之差除以电流变化量，就是这次负载变化下估出的等效内阻。</p>
+      <h3>04　练习 · 把负载换成 2 Ω，检测器是否报警？</h3>
+      <details><summary>查看推导与答案</summary><p>电流增至 1.8 A，端电压降至 3.6 V，低于门限。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>4.5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mn>1.8</mn><mtext> </mtext><mi mathvariant="normal">A</mi><mo>×</mo><mn>0.5</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">V_o=4.5\,\mathrm V-1.8\,\mathrm A\times0.5\,\Omega</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 2 章，PDF 第 61–63、75–78 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c1">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c3">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c3" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 03 章　电阻分压与负载</small><h2>音量旋钮拧到一半，信号电压也正好减半吗？</h2>
+       <h3>01　把电位器拆成上下两段</h3><p>设线性电位器的滑臂从接地端向上移动，总阻值保持不变。后级输入电阻接在滑臂与地之间，会分走下段电流。</p>
+      </div>
+      <h3>02　把后级输入电阻并入电位器下段</h3><p>下段与负载并联，先将它们合并，再与上段串联。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>b</mi></msub><msub><mi>R</mi><mi>L</mi></msub></mrow><mrow><msub><mi>R</mi><mi>b</mi></msub><mo>+</mo><msub><mi>R</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">R_p=\frac{R_bR_L}{R_b+R_L}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><msub><mi>V</mi><mi>i</mi></msub><mfrac><msub><mi>R</mi><mi>p</mi></msub><mrow><msub><mi>R</mi><mi>a</mi></msub><mo>+</mo><msub><mi>R</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_o=V_i\frac{R_p}{R_a+R_p}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 带载音量调节</h3><div class="hint">输入幅度 1 V，电位器总阻值 10 kΩ。滑臂居中时两段各 5 kΩ，后级输入电阻为 10 kΩ。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>p</mi></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>×</mo><mn>10</mn></mrow><mrow><mn>5</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_p=\frac{5\times10}{5+10}\,\mathrm{k\Omega}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mfrac><mn>10</mn><mrow><mn>15</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0.4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o=1\,\mathrm V\times\frac{10}{15+10}=0.4\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>只在后级近似开路时才接近半幅。这里算电压幅度，听感还与耳朵的响应和电位器规律有关。</div>
+      <p><b>验证方法　</b>把电位器上端、下端和滑臂分别认清。滑臂在最下端时输出应为零，在最上端时应等于输入，先用这两个位置核对接线方向。</p>
+      <h3>04　练习 · 滑臂移到距接地端四分之一处，输出多少？</h3>
+      <details><summary>查看推导与答案</summary><p>下段与负载并联为 2 kΩ，上段为 7.5 kΩ。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mn>7.5</mn><mo>+</mo><mn>2</mn></mrow></mfrac><mtext> </mtext><mi mathvariant="normal">V</mi><mo>≈</mo><mn>0.211</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o=\frac{2}{7.5+2}\,\mathrm V\approx0.211\,\mathrm V</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 3 章，PDF 第 81–83、101–102 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c2">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c4">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c4" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 04 章　电容与交流耦合</small><h2>电子听诊器的耦合电容过小，会丢掉哪些声音？</h2>
+       <h3>01　从充放电理解隔直</h3><p>两级放大器的直流工作点可能不同。串联电容充稳后，直流电流为零。交流变化越慢，电容的容抗越大，信号分到后级输入电阻上的比例越小。</p>
+      </div>
+      <h3>02　由耦合电容求高通截止频率</h3><p>忽略前级输出电阻，把后级等效为电阻。取电阻两端的交流电压，得到一阶高通。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>R</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_c=\frac{1}{2\pi RC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mfrac><mi>f</mi><msqrt><mrow><msup><mi>f</mi><mn>2</mn></msup><mo>+</mo><msubsup><mi>f</mi><mi>c</mi><mn>2</mn></msubsup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">G=\frac{f}{\sqrt{f^2+f_c^2}}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 拾音前级</h3><div class="hint">输入正弦幅度 100 mV，输入电阻 10 kΩ，耦合电容 1 μF。检查 20 Hz 分量能传过去多少。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>≈</mo><mn>15.92</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_c\approx15.92\,\mathrm{Hz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow><mfrac><mn>20</mn><msqrt><mrow><msup><mn>20</mn><mn>2</mn></msup><mo>+</mo><msup><mn>15.92</mn><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_o=100\,\mathrm{mV}\frac{20}{\sqrt{20^2+15.92^2}}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>≈</mo><mn>78.25</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_o\approx78.25\,\mathrm{mV}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>频率降到截止点时，电压约为通带值的 70.7%。若前级输出电阻不可忽略，时间常数和通带增益都要重算。</div>
+      <p><b>验证方法　</b>切到时域波形。输入与输出频率相同，输出峰值提前出现。逐渐升高频率，输出幅度接近输入，峰值的时间差也会缩小。</p>
+      <h3>04　练习 · 要把截止频率移到 5 Hz，电容需多大？</h3>
+      <details><summary>查看推导与答案</summary><p>保持电阻不变，截止频率与电容成反比。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>R</mi><msub><mi>f</mi><mi>c</mi></msub></mrow></mfrac><mo>≈</mo><mn>3.18</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">F</mi></mrow></mrow><annotation encoding="application/x-tex">C=\frac{1}{2\pi Rf_c}\approx3.18\,\mathrm{\mu F}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 4 章，PDF 第 103–106、130–132 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c17">相关应用 · 电力电子 · 采样与数字电源 →</a></p>
+      <footer><a href="#c3">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c5">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c5" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 05 章　电感与谐振频移</small><h2>金属靠近探测线圈，怎样从频率读出电感变化？</h2>
+       <h3>01　追踪磁场与电场的能量交换</h3><p>线圈电流建立磁场，电容电压建立电场。理想并联 LC 回路受激后，两种储能交替变化。线圈的等效电感改变，振荡周期也跟着改变。</p>
+      </div>
+      <h3>02　由电纳抵消求谐振频率</h3><p>谐振时电容和电感的电纳互相抵消。以下只考察电感变化，不计线圈损耗。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>ω</mi><mn>0</mn></msub><mi>L</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\omega_0 C=\frac{1}{\omega_0L}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_0=\frac{1}{2\pi\sqrt{LC}}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 探测线圈</h3><div class="hint">取电容 10 nF，线圈初始电感 100 μH。先标定空载谐振频率，再把电感调到 110 μH。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>≈</mo><mn>159.15</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_0\approx159.15\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><msub><mi>f</mi><mn>0</mn></msub><msqrt><mfrac><mn>100</mn><mn>110</mn></mfrac></msqrt><mo>≈</mo><mn>151.75</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_1=f_0\sqrt{\frac{100}{110}}\approx151.75\,\mathrm{kHz}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>电感增大 10%，频率约降低 4.65%。实际金属还会改变损耗，频移方向取决于材料和耦合条件。</div>
+      <p><b>验证方法　</b>比较两个谐振点时保持引线和探头位置不变。附加电容也会使频率降低，容易被误判为线圈电感增加。</p>
+      <h3>04　练习 · 若测得频率升高到原来的 1.1 倍，电感变为多少？</h3>
+      <details><summary>查看推导与答案</summary><p>电容不变，电感与频率平方成反比。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>100</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">H</mi></mrow></mrow><msup><mn>1.1</mn><mn>2</mn></msup></mfrac><mo>≈</mo><mn>82.64</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">H</mi></mrow></mrow><annotation encoding="application/x-tex">L_1=\frac{100\,\mathrm{\mu H}}{1.1^2}\approx82.64\,\mathrm{\mu H}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 5 章，PDF 第 133–136、144–147 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c7">相关应用 · 电力电子 · 谐振变换器 →</a></p>
+      <footer><a href="#c4">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c6">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c6" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 06 章　RLC 选频与品质因数</small><h2>串联 RLC 回路为什么只在一段频率内电流特别大？</h2>
+       <h3>01　把电抗的符号保留下来</h3><p>串联回路电流处处相同。电感电压超前电流，电容电压滞后电流，两者在相量图上的方向相反。</p>
+      </div>
+      <h3>02　由净电抗求回路电流</h3><p>先求净电抗，再与电阻按直角三角形合成阻抗幅值。净电抗过零时电流最大。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>L</mi><mo>−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>f</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">X=2\pi fL-\frac{1}{2\pi fC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><msub><mi>V</mi><mi>s</mi></msub><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><msup><mi>X</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">I=\frac{V_s}{\sqrt{R^2+X^2}}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 窄带选频</h3><div class="hint">正弦电压峰值 1 V，总串联电阻 10 Ω，电感 10 mH，电容 1 μF。求中心频率与电流峰值。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mrow></mfrac><mo>≈</mo><mn>1591.55</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_0=\frac{1}{2\pi\sqrt{LC}}\approx1591.55\,\mathrm{Hz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>10</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_{\max}=\frac{1\,\mathrm V}{10\,\Omega}=100\,\mathrm{mA}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>谐振时电感与电容两端仍有电压。品质因数为 10，两者峰值各约 10 V，反向相抵。</div>
+      <p><b>验证方法　</b>切到时域波形，把频率从 1 kHz 调到 2 kHz。低于谐振点时电流超前电压，高于谐振点时电流滞后，谐振附近两者同相。</p>
+      <h3>04　练习 · 总电阻加倍后，半功率带宽怎样变化？</h3>
+      <details><summary>查看推导与答案</summary><p>中心频率不变，带宽加倍至约 318 Hz。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mfrac><mi>R</mi><mrow><mn>2</mn><mi>π</mi><mi>L</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">B=\frac{R}{2\pi L}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 6 章，PDF 第 162–168、176–178 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c7">相关应用 · 电力电子 · 谐振变换器 →</a></p>
+      <footer><a href="#c5">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c7">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c7" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 07 章　二极管与限流</small><h2>给指示灯串多大的电阻，才能把电流限制在 10 mA？</h2>
+       <h3>01　先判断二极管是否导通</h3><p>正向偏置的发光二极管在工作点附近可以用恒压降近似。正向电流对端电压很敏感，串联电阻承担剩余电压，限制电流。</p>
+      </div>
+      <h3>02　从正向压降反推限流电阻</h3><p>先检查供电是否超过正向压降。若未超过，近似认为截止。导通后用电阻压降求电流。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>F</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>s</mi></msub><mo>−</mo><msub><mi>V</mi><mi>F</mi></msub></mrow><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">I_F=\frac{V_s-V_F}{R}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>R</mi></msub><mo>=</mo><msubsup><mi>I</mi><mi>F</mi><mn>2</mn></msubsup><mi>R</mi></mrow><annotation encoding="application/x-tex">P_R=I_F^2R</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 状态指示灯</h3><div class="hint">电源 5 V，红色 LED 正向压降按 2 V 估算。先反求目标电阻，再选取 330 Ω 核对工作电流。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>min</mi><mo>⁡</mo></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>−</mo><mn>2</mn></mrow><mn>0.01</mn></mfrac><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo>=</mo><mn>300</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{\min}=\frac{5-2}{0.01}\,\Omega=300\,\Omega</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>F</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>330</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>≈</mo><mn>9.09</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_F=\frac{3\,\mathrm V}{330\,\Omega}\approx9.09\,\mathrm{mA}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>电阻耗散约 27.3 mW。实际选值要用供电上限和器件正向压降下限核算最大电流。</div>
+      <p><b>验证方法　</b>先看电阻两端的电压，再用欧姆定律反推 LED 电流。若电阻两端几乎没有压降，检查 LED 极性和供电。</p>
+      <h3>04　练习 · 若正向压降降至 1.8 V，330 Ω 对应多大电流？</h3>
+      <details><summary>查看推导与答案</summary><p>压降降低后，电阻分到更多电压。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>F</mi></msub><mo>=</mo><mfrac><mrow><mn>3.2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>330</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>≈</mo><mn>9.70</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_F=\frac{3.2\,\mathrm V}{330\,\Omega}\approx9.70\,\mathrm{mA}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 7 章，PDF 第 179–183、210–212 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c6">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c8">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c8" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 08 章　三极管的开关状态</small><h2>光控报警器的三极管什么时候进入饱和？</h2>
+       <h3>01　分别求驱动能力和负载上限</h3><p>取 NPN 管作低侧开关。传感器驱动基极，电源通过集电极负载提供电流。基极驱动逐渐增大时，集电极电流先随之增加，随后受到负载限制。</p>
+      </div>
+      <h3>02　比较放大区电流和负载上限</h3><p>基极压降取 0.7 V，饱和压降取 0.2 V。对于高于 0.7 V 的驱动，先按放大区估算，再检查是否超过负载上限。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>−</mo><mn>0.7</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><msub><mi>R</mi><mi>B</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">I_B=\frac{V_i-0.7\,\mathrm V}{R_B}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>≈</mo><mi>min</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mi>β</mi><msub><mi>I</mi><mi>B</mi></msub><mo separator="true">,</mo><mfrac><mrow><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>−</mo><mn>0.2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><msub><mi>R</mi><mi>C</mi></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_C\approx\min\left(\beta I_B,\frac{V_{CC}-0.2\,\mathrm V}{R_C}\right)</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 光控报警输出</h3><div class="hint">输入高电平 3.3 V，电源 5 V，基极电阻 2.2 kΩ，报警负载等效为 470 Ω，放大倍数取 60。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>≈</mo><mn>1.18</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_B\approx1.18\,\mathrm{mA}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi>C</mi><mo separator="true">,</mo><mi>max</mi><mo>⁡</mo></mrow></msub><mo>=</mo><mfrac><mrow><mn>4.8</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>470</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>≈</mo><mn>10.21</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_{C,\max}=\frac{4.8\,\mathrm V}{470\,\Omega}\approx10.21\,\mathrm{mA}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>放大区外推得到约 71 mA，远超负载上限，管子进入饱和。折线模型只用来辨认工作区。</div>
+      <p><b>验证方法　</b>判断是否饱和时同时看集电极电流与集射电压。若基极电流继续增加而负载电流几乎不变，说明负载已限制电流。</p>
+      <h3>04　练习 · 若把基极电阻增到 22 kΩ，还会饱和吗？</h3>
+      <details><summary>查看推导与答案</summary><p>放大区估算约 7.09 mA，小于上限，集电极电压约 1.67 V。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>=</mo><mn>60</mn><mfrac><mrow><mn>2.6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>22</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_C=60\frac{2.6\,\mathrm V}{22\,\mathrm{k\Omega}}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 8 章，PDF 第 238–246 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c7">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c9">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c9" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 09 章　分压偏置与静态工作点</small><h2>温度监测前级为什么要给三极管留出电压余量？</h2>
+       <h3>01　把基极分压网络等效成单个电源</h3><p>没有交流输入时，基极仍需直流电流。直接用空载分压作为基极电压，会漏掉基极电流使分压点下移的影响。</p>
+      </div>
+      <h3>02　用戴维南等效求基极电流</h3><p>用戴维南等效代替上下两只分压电阻。发射极电流等于集电极电流与基极电流之和。 式中分压网络的开路电压记作 Vₜ，等效电阻记作 Rₜ。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>T</mi></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mfrac><msub><mi>R</mi><mn>2</mn></msub><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_T=V_{CC}\frac{R_2}{R_1+R_2}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">R_T=\frac{R_1R_2}{R_1+R_2}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>T</mi></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>B</mi><mi>E</mi></mrow></msub></mrow><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mi>β</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mi>R</mi><mi>E</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_B=\frac{V_T-V_{BE}}{R_T+(\beta+1)R_E}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 传感器前级偏置</h3><div class="hint">电源 12 V，上下分压电阻分别为 47 kΩ 和 10 kΩ，集电极电阻 3.3 kΩ，发射极电阻 1 kΩ。取电流增益 100、基极与发射极间压降 0.7 V。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><mn>2.105</mn><mo>−</mo><mn>0.7</mn></mrow><mrow><mn>8.246</mn><mo>+</mo><mn>101</mn></mrow></mfrac><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_B=\frac{2.105-0.7}{8.246+101}\,\mathrm{mA}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>B</mi></msub><mo>≈</mo><mn>12.86</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_B\approx12.86\,\mathrm{\mu A}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>≈</mo><mn>1.286</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_C\approx1.286\,\mathrm{mA}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>C</mi><mi>E</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>−</mo><msub><mi>I</mi><mi>C</mi></msub><msub><mi>R</mi><mi>C</mi></msub><mo>−</mo><msub><mi>I</mi><mi>E</mi></msub><msub><mi>R</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_{CE}=V_{CC}-I_CR_C-I_ER_E</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>C</mi><mi>E</mi></mrow></msub><mo>≈</mo><mn>6.46</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_{CE}\approx6.46\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>核对集电极电位高于基极，放大区假设成立。增大上方电阻会降低偏置电流，使集电极电位更接近电源。</div>
+      <p><b>验证方法　</b>先用发射极电压核对发射极电流，再看集电极电位。两者之差才是集射电压。分压点电压不能直接当作发射极电压。</p>
+      <h3>04　练习 · 上方改为 68 kΩ，重新估算工作点。</h3>
+      <details><summary>查看推导与答案</summary><p>基极电流约为 7.64 μA，集电极电流约为 0.764 mA。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>C</mi><mi>E</mi></mrow></msub><mo>≈</mo><mn>8.71</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_{CE}\approx8.71\,\mathrm V</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 9 章，PDF 第 248–250、268–270 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c8">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c10">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c10" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 10 章　共射极小信号放大</small><h2>收音机接入下一级后，前级增益为何下降？</h2>
+       <h3>01　把偏置点附近的变化量单独拿出来</h3><p>中频小信号下，旁路充分的发射极近似交流接地。基射电压升高，集电极电流增大，集电极电压便下降，所以共射输出反相。</p>
+      </div>
+      <h3>02　由跨导与并联负载求电压增益</h3><p>忽略器件输出电阻，电源视为交流地。下一级输入电阻与集电极电阻并联，共同承担交流电流。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>i</mi><mi>c</mi></msub><mo>=</mo><msub><mi>g</mi><mi>m</mi></msub><msub><mi>v</mi><mrow><mi>b</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">i_c=g_mv_{be}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>=</mo><mo>−</mo><msub><mi>g</mi><mi>m</mi></msub><mfrac><mrow><msub><mi>R</mi><mi>C</mi></msub><msub><mi>R</mi><mi>L</mi></msub></mrow><mrow><msub><mi>R</mi><mi>C</mi></msub><mo>+</mo><msub><mi>R</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">A_v=-g_m\frac{R_CR_L}{R_C+R_L}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 收音机级间连接</h3><div class="hint">跨导 40 mS，集电极电阻 2.2 kΩ，后级输入电阻 2.2 kΩ。基射电压峰值 5 mV，工作点有充分摆幅余量。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>p</mi></msub><mo>=</mo><mn>1.1</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_p=1.1\,\mathrm{k\Omega}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>=</mo><mo>−</mo><mn>0.04</mn><mo>×</mo><mn>1100</mn><mo>=</mo><mo>−</mo><mn>44</mn></mrow><annotation encoding="application/x-tex">A_v=-0.04\times1100=-44</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow></mrow></msub><mo>=</mo><mn>44</mn><mo>×</mo><mn>5</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow><mo>=</mo><mn>220</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_{o,\rm pk}=44\times5\,\mathrm{mV}=220\,\mathrm{mV}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>接入相同阻值后，等效负载减半，电压增益幅值也减半。右图为交流等效电路，受控源表示集电极电流的变化。</div>
+      <p><b>验证方法　</b>时域图把直流静态值扣掉了。对齐时间轴看输入正峰对应的输出负峰，再用两者幅值之比核对增益。</p>
+      <h3>04　练习 · 下一级输入电阻改为 8.8 kΩ，输出峰值是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>并联等效电阻为 1.76 kΩ，增益为负。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow></mrow></msub><mo>=</mo><mn>352</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_{o,\rm pk}=352\,\mathrm{mV}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 10 章，PDF 第 283–293、323–325 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c9">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c11">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c11" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 11 章　功率放大与扬声器</small><h2>小扩音器能输出 2 V 峰值，能推动多大的负载？</h2>
+       <h3>01　从电压摆幅算电流和功率</h3><p>扬声器需要电流。功率级即使电压增益接近一，也能以较低输出阻抗驱动负载。先把扬声器在一个频点等效成纯电阻。</p>
+      </div>
+      <h3>02　由正弦峰值求负载平均功率</h3><p>正弦峰值决定瞬间最大电流，平均功率用有效值求。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow></msub><msub><mi>R</mi><mi>L</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">I_{\rm pk}=\frac{V_{\rm pk}}{R_L}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><msubsup><mi>V</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow><mn>2</mn></msubsup><mrow><mn>2</mn><msub><mi>R</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">P_L=\frac{V_{\rm pk}^2}{2R_L}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 手持扩音器</h3><div class="hint">假设输出级提供未削顶的正弦电压，峰值 2 V，扬声器等效电阻 8 Ω。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>8</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>0.25</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mrow><annotation encoding="application/x-tex">I_{\rm pk}=\frac{2\,\mathrm V}{8\,\Omega}=0.25\,\mathrm A</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><msup><mn>2</mn><mn>2</mn></msup><mrow><mn>2</mn><mo>×</mo><mn>8</mn></mrow></mfrac><mtext> </mtext><mi mathvariant="normal">W</mi><mo>=</mo><mn>0.25</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_L=\frac{2^2}{2\times8}\,\mathrm W=0.25\,\mathrm W</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>负载电阻减半时，维持同样摆幅需要两倍电流。曲线给出负载需求，具体功放能否满足还要核对限流和散热。</div>
+      <p><b>验证方法　</b>真扬声器含线圈，阻抗随频率变化。若改用纯电阻作为等效负载，才可以直接用电压有效值的平方除以阻值。</p>
+      <h3>04　练习 · 若电流峰值只能达到 0.3 A，接 4 Ω 时正弦功率有多大？</h3>
+      <details><summary>查看推导与答案</summary><p>最大无削顶电压峰值为 1.2 V。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msup><mn>0.3</mn><mn>2</mn></msup><mo>×</mo><mn>4</mn></mrow><mn>2</mn></mfrac><mtext> </mtext><mi mathvariant="normal">W</mi><mo>=</mo><mn>0.18</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_L=\frac{0.3^2\times4}{2}\,\mathrm W=0.18\,\mathrm W</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 11 章，PDF 第 330–335、359–361 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c10">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c12">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c12" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 12 章　场效应管与 PWM 开关</small><h2>直流电机的电源不变，调占空比为什么能调速？</h2>
+       <h3>01　区分导通通路与关断续流</h3><p>低侧 NMOS 导通时电源向电机供电。栅极拉低后，绕组电流不能突变，电流从电机下端沿外接二极管回到上端。管内的体二极管方向与这条续流路径不同。</p>
+      </div>
+      <h3>02　对导通和续流电压加权平均</h3><p>设绕组电流连续，忽略开关压降。电机上端相对下端的电压，导通时为电源电压，关断续流时近似为零。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo stretchy="true">‾</mo></mover><mi>M</mi></msub><mo>=</mo><mi>D</mi><msub><mi>V</mi><mi>s</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>D</mi><mo stretchy="false">)</mo><mo>×</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\overline V_M=DV_s+(1-D)\times0</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mfrac><mi>D</mi><msub><mi>f</mi><mi>s</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">t_{\rm on}=\frac{D}{f_s}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 小电机调速</h3><div class="hint">电源 12 V，开关频率 20 kHz，占空比 40%。先算周期，再算导通时间与电机平均端电压。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>20</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow></mfrac><mo>=</mo><mn>50</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">T_s=\frac{1}{20\,\mathrm{kHz}}=50\,\mathrm{\mu s}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mn>20</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">t_{\rm on}=20\,\mathrm{\mu s}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo stretchy="true">‾</mo></mover><mi>M</mi></msub><mo>=</mo><mn>0.4</mn><mo>×</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>4.8</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\overline V_M=0.4\times12\,\mathrm V=4.8\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>平均电压随占空比增大。实际转速还受反电动势、绕组电阻和机械负载影响。图中栅极驱动只表示逻辑状态。</div>
+      <p><b>验证方法　</b>图中的电机电压取上端减下端。若只看开关管漏极对地电压，看到的是互补的波形，容易把占空比判断反了。</p>
+      <h3>04　练习 · 若续流二极管压降为 0.6 V，其他条件不变，平均端电压是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>续流阶段电机下端比上端高 0.6 V。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo stretchy="true">‾</mo></mover><mi>M</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>4.8</mn><mo>−</mo><mn>0.36</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>4.44</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\overline V_M=(4.8-0.36)\,\mathrm V=4.44\,\mathrm V</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 12 章，PDF 第 374–381、386–387 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c4">相关应用 · 电力电子 · Buck 电感续流 →</a></p>
+      <footer><a href="#c11">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c13">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c13" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 13 章　源极跟随器</small><h2>高阻拾音器接上缓冲级，为什么电压增益小于一？</h2>
+       <h3>01　用源极电压形成局部负反馈</h3><p>小信号下，栅极电流近似为零。输入升高后源极跟着升高，栅源电压的变化被部分抵消。跟随器的用途是减轻前级负担。</p>
+      </div>
+      <h3>02　由栅源电压变化求跟随增益</h3><p>假设管子偏置在饱和区，忽略体效应和输出电导。令源极偏置电阻和交流负载的并联值为等效电阻。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>o</mi></msub><mo>=</mo><msub><mi>g</mi><mi>m</mi></msub><mo stretchy="false">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mi>o</mi></msub><mo stretchy="false">)</mo><msub><mi>R</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">v_o=g_m(v_i-v_o)R_p</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>g</mi><mi>m</mi></msub><msub><mi>R</mi><mi>p</mi></msub></mrow><mrow><mn>1</mn><mo>+</mo><msub><mi>g</mi><mi>m</mi></msub><msub><mi>R</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">A_v=\frac{g_mR_p}{1+g_mR_p}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 拾音信号缓冲</h3><div class="hint">跨导 5 mS，源极电阻和交流负载各 1 kΩ，输入峰值 100 mV。图中电源和漏极均为交流地。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>p</mi></msub><mo>=</mo><mn>500</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_p=500\,\Omega</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>=</mo><mfrac><mn>2.5</mn><mrow><mn>1</mn><mo>+</mo><mn>2.5</mn></mrow></mfrac><mo>≈</mo><mn>0.714</mn></mrow><annotation encoding="application/x-tex">A_v=\frac{2.5}{1+2.5}\approx0.714</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow></mrow></msub><mo>≈</mo><mn>71.43</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_{o,\rm pk}\approx71.43\,\mathrm{mV}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>负载电阻越小，源极越难跟随。即便断开外接负载，源极电阻仍然存在。</div>
+      <p><b>验证方法　</b>把输入和输出的峰值时刻对齐。跟随器与共射放大器的反相特性不同，换成更轻的负载时，峰值差会减小。</p>
+      <h3>04　练习 · 断开负载后，电压增益是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>只保留 1 kΩ 源极电阻。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>≈</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">A_v=\frac{5}{6}\approx0.833</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 13 章，PDF 第 388–390、397–398 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c12">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c14">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c14" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>基础篇　/　第 14 章　放大器的高频特性</small><h2>放大器接入电缆后，高频信号为什么变小？</h2>
+       <h3>01　从输出电阻与总电容找主极点</h3><p>频率越高，寄生电容分流越明显。将前级化为电压源和输出电阻，把电缆和后级输入电容合并到地。</p>
+      </div>
+      <h3>02　从输出端时间常数求带宽</h3><p>忽略其他极点及负载电导。电阻与电容组成一阶低通，截止频率处电压降至低频幅度的约 70.7%。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msub><mi>R</mi><mi>o</mi></msub><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_H=\frac{1}{2\pi R_oC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><msub><mi>R</mi><mi>o</mi></msub><mi>C</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">G=\frac{1}{\sqrt{1+(2\pi fR_oC)^2}}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 长线连接</h3><div class="hint">前级输出电阻 10 kΩ，总电容 1 nF，开路信号幅度 1 V。计算 20 kHz 时负载端幅度。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub><mo>≈</mo><mn>15.92</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_H\approx15.92\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mn>1.257</mn><mn>2</mn></msup></mrow></msqrt></mfrac><mo>≈</mo><mn>0.623</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o=\frac{1\,\mathrm V}{\sqrt{1+1.257^2}}\approx0.623\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>电缆电容翻倍会把截止频率减半。在输出端加低输出阻抗的缓冲器，可减轻电容分流造成的幅度下降。</div>
+      <p><b>验证方法　</b>时域图中高频输出既衰减又滞后。若换用输入电容更小的探头后带宽恢复，原来的测量本身就改变了电路。</p>
+      <h3>04　练习 · 希望上限频率至少 100 kHz，输出电阻最大是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>保持总电容为 1 nF。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>o</mi></msub><mo>≤</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>H</mi></msub><mi>C</mi></mrow></mfrac><mo>≈</mo><mn>1.59</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_o\leq\frac{1}{2\pi f_HC}\approx1.59\,\mathrm{k\Omega}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 14 章，PDF 第 404–406、416–420 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c13">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c15">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c15" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 15 章　运放与同相放大</small><h2>光电话的话筒只有 20 mV，怎样送到调制级？</h2>
+       <h3>01　从反馈分压找同相增益</h3><p>输出的一部分经电阻分压送回反相端。输出偏高时，反相端电压随之升高，输入差值缩小。在线性负反馈且环路增益足够大时，两输入端电压近似相等。</p>
+      </div>
+      <h3>02　用虚短条件反求闭环增益</h3><p>忽略运放输入电流。反相端电压由输出分压得到，令它近似等于输入即可反求增益。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mo>−</mo></msub><mo>=</mo><msub><mi>V</mi><mi>o</mi></msub><mfrac><msub><mi>R</mi><mi>g</mi></msub><mrow><msub><mi>R</mi><mi>f</mi></msub><mo>+</mo><msub><mi>R</mi><mi>g</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_-=V_o\frac{R_g}{R_f+R_g}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>R</mi><mi>f</mi></msub><msub><mi>R</mi><mi>g</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">A_v=1+\frac{R_f}{R_g}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 话筒前置放大</h3><div class="hint">取双电源、低频小信号，输入已去掉直流偏置。反馈电阻 9 kΩ，对地电阻 1 kΩ，输入峰值 20 mV。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>9</mn><mn>1</mn></mfrac><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">A_v=1+\frac{9}{1}=10</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow></mrow></msub><mo>=</mo><mn>10</mn><mo>×</mo><mn>20</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow><mo>=</mo><mn>200</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_{o,\rm pk}=10\times20\,\mathrm{mV}=200\,\mathrm{mV}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>调大反馈电阻，增益随之增加。若输出碰到摆幅上限，虚短近似就不再适用。</div>
+      <p><b>验证方法　</b>先核对反馈分压点是否跟随同相输入，再看输出波形有无削顶。两输入端电压接近并不意味着两端之间有电流通路。</p>
+      <h3>04　练习 · 要得到 500 mV 峰值，对地电阻不变，反馈电阻选多少？</h3>
+      <details><summary>查看推导与答案</summary><p>需要 25 倍增益。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>f</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>25</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mi>R</mi><mi>g</mi></msub><mo>=</mo><mn>24</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_f=(25-1)R_g=24\,\mathrm{k\Omega}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 15 章，PDF 第 452–457、469–471 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c2">相关应用 · 电力电子 · 误差放大器的输出限幅 →</a></p>
+      <footer><a href="#c14">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c16">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c16" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 16 章　运放加法器</small><h2>两路音频怎样按不同比例混合？</h2>
+       <h3>01　先加电流，再把电流变成电压</h3><p>两路电压源直接并联可能互相驱动。各串一个电阻接到运放反相端，借助虚地把每路电压分别转换为电流。</p>
+      </div>
+      <h3>02　用求和节点列电流方程</h3><p>同相端接地，输入端近似不吸收电流。两路电流的和必须经反馈电阻流向输出端。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mrow><mo fence="true">(</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><msub><mi>V</mi><mn>2</mn></msub><msub><mi>R</mi><mn>2</mn></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_o=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}\right)</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 双路混音</h3><div class="hint">在同一时刻，两路电压分别为 100 mV 和 200 mV。输入电阻分别为 10 kΩ 和 20 kΩ，反馈电阻为 10 kΩ。假设双电源且在线性区。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_1=I_2=10\,\mathrm{\mu A}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mo>−</mo><mn>10</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow><mo>×</mo><mn>20</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mo>−</mo><mn>0.2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o=-10\,\mathrm{k\Omega}\times20\,\mathrm{\mu A}=-0.2\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>第二路电压虽然更高，但输入电阻也更大，两路此刻的贡献相等。负号来自反相连接。</div>
+      <p><b>验证方法　</b>将一路输入设为零时应把该端接到参考地。分别求两路输出，再相加核对混音结果，能分清各路的权重和极性。</p>
+      <h3>04　练习 · 第二路电压改成 −200 mV，此刻输出多少？</h3>
+      <details><summary>查看推导与答案</summary><p>两路电流大小相等、方向相反。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false">(</mo><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V_o=-R_f(I_1+I_2)=0</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 16 章，PDF 第 496–498 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c15">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c17">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c17" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 17 章　负反馈与闭环带宽</small><h2>把运放增益调高十倍，为什么高频先衰减？</h2>
+       <h3>01　用单主极点模型估算带宽</h3><p>运放开环增益随频率升高而下降。要求的闭环增益越大，留给反馈修正误差的环路增益就越少。</p>
+      </div>
+      <h3>02　由噪声增益估算闭环带宽</h3><p>对单位增益稳定、单主极点的电压反馈运放，同相增益等于噪声增益。闭环带宽近似为单位增益频率除以噪声增益。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>N</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>R</mi><mi>f</mi></msub><msub><mi>R</mi><mi>g</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">A_N=1+\frac{R_f}{R_g}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>B</mi></msub><mo>≈</mo><mfrac><msub><mi>f</mi><mi>T</mi></msub><msub><mi>A</mi><mi>N</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">f_B\approx\frac{f_T}{A_N}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 宽带前置放大器</h3><div class="hint">单位增益频率取 1 MHz，对地电阻为 1 kΩ。把反馈电阻从 9 kΩ 换成 99 kΩ，比较两种配置。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mrow><mi>B</mi><mn>1</mn></mrow></msub><mo>≈</mo><mfrac><mrow><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><mn>10</mn></mfrac><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_{B1}\approx\frac{1\,\mathrm{MHz}}{10}=100\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>≈</mo><mfrac><mrow><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><mn>100</mn></mfrac><mo>=</mo><mn>10</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_{B2}\approx\frac{1\,\mathrm{MHz}}{100}=10\,\mathrm{kHz}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>增益 100 倍时，20 kHz 已经超出小信号带宽。大信号还需单独检查压摆率。</div>
+      <p><b>验证方法　</b>切到时域波形，比较两种反馈电阻下的输出。高增益档的输出仍可能更大，但相对它自己的低频增益，衰减已经很明显。</p>
+      <h3>04　练习 · 若要求带宽至少 50 kHz，最大反馈电阻是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>噪声增益最多约为 20 倍。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>f</mi></msub><mo>≤</mo><mn>19</mn><mo>×</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow><mo>=</mo><mn>19</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_f\leq19\times1\,\mathrm{k\Omega}=19\,\mathrm{k\Omega}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 17 章，PDF 第 501–508 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c15">相关应用 · 电力电子 · 环路补偿 →</a></p>
+      <footer><a href="#c16">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c18">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c18" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 18 章　有源低通滤波器</small><h2>喇叭监测前端怎样压低高频干扰？</h2>
+       <h3>01　用跟随器隔离滤波网络和负载</h3><p>串联电阻、并联电容组成低通。直接接上低阻负载会改变增益和截止频率。把运放接成电压跟随器，能让滤波节点近似空载。</p>
+      </div>
+      <h3>02　计算不同频率下的通带衰减</h3><p>先算 RC 网络的截止频率，再按一阶低通幅频特性比较不同频率。假设运放在考察频段内可近似为理想跟随器。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>R</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_c=\frac{1}{2\pi RC}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mfrac><msub><mi>f</mi><mi>c</mi></msub><msqrt><mrow><msubsup><mi>f</mi><mi>c</mi><mn>2</mn></msubsup><mo>+</mo><msup><mi>f</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">G=\frac{f_c}{\sqrt{f_c^2+f^2}}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 声音监测通道</h3><div class="hint">电阻 15.9 kΩ，电容 10 nF。分别输入幅度为 1 V 的 500 Hz 和 5 kHz 正弦信号。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>≈</mo><mn>1.001</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_c\approx1.001\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo stretchy="false">)</mo><mo>≈</mo><mn>0.895</mn></mrow><annotation encoding="application/x-tex">G(500\,\mathrm{Hz})\approx0.895</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mn>5</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo stretchy="false">)</mo><mo>≈</mo><mn>0.196</mn></mrow><annotation encoding="application/x-tex">G(5\,\mathrm{kHz})\approx0.196</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>低频分量保留约九成，高频分量仍有近两成。若要更强的频率选择性，可以继续研究高阶滤波。</div>
+      <p><b>验证方法　</b>比较滤波电容上端与运放输出端。理想跟随器使二者同相等幅，但后级负载电流由运放输出提供。</p>
+      <h3>04　练习 · 电容加倍后，500 Hz 输入对应的幅度是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>新的截止频率约为 500.5 Hz，目标信号也被明显衰减。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>≈</mo><mn>0.707</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o\approx0.707\,\mathrm V</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 18 章，PDF 第 509–511、519–522 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c17">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c19">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c19" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 19 章　峰值检测与保持</small><h2>噪声脉冲消失后，峰值读数能保留多久？</h2>
+       <h3>01　先追踪充电，再单独计算放电</h3><p>用精密整流级给保持电容充电。输入下降后，充电支路截止，电容只经并联电阻放电。后级用高输入阻抗缓冲，减小额外泄漏。</p>
+      </div>
+      <h3>02　由放电时间求保持电压</h3><p>把最近一次峰值时刻作为时间零点。假设充电足够快，储存的电压等于峰值，且没有新脉冲补充电荷。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">\tau=RC</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>V</mi><mi>p</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mi>t</mi><mrow><mi>R</mi><mi>C</mi></mrow></mfrac></mrow></msup></mrow><annotation encoding="application/x-tex">V_o(t)=V_p e^{-\frac{t}{RC}}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 脉冲峰值保持</h3><div class="hint">峰值 2 V，放电电阻 100 kΩ，电容 1 μF。读数延迟 10 ms。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">\tau=100\,\mathrm{ms}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0.1</mn></mrow></msup><mtext> </mtext><mi mathvariant="normal">V</mi><mo>≈</mo><mn>1.81</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o=2e^{-0.1}\,\mathrm V\approx1.81\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>读数已下跌约 9.5%。增大时间常数能减小下跌，但下一次更小的峰值会被旧读数遮住。</div>
+      <p><b>验证方法　</b>如果读数掉得比曲线更快，检查后级输入电阻。它与放电电阻并联，会缩短保持时间。</p>
+      <h3>04　练习 · 若希望电压降至初值一半，大约要等多久？</h3>
+      <details><summary>查看推导与答案</summary><p>对放电公式取自然对数。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mo>=</mo><mi>R</mi><mi>C</mi><mi>ln</mi><mo>⁡</mo><mn>2</mn><mo>≈</mo><mn>69.3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">t=RC\ln 2\approx69.3\,\mathrm{ms}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 19 章，PDF 第 578–580 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c18">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c20">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c20" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 20 章　阻抗匹配与功率传输</small><h2>把负载电阻调得很大，就能得到最大功率吗？</h2>
+       <h3>01　区分电压传输与功率传输</h3><p>前级用有效值电压源和串联电阻表示。负载电阻增大时，端电压接近开路值，电流却趋近于零。</p>
+      </div>
+      <h3>02　求取负载最大功率的条件</h3><p>用负载电流的平方乘负载电阻。分母除以负载电阻后含一对互为倒数的项，在负载与内阻相等时取最小值。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msubsup><mi>V</mi><mi>s</mi><mn>2</mn></msubsup><msub><mi>R</mi><mi>L</mi></msub></mrow><mrow><mo stretchy="false">(</mo><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><msub><mi>R</mi><mi>L</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">P_L=\frac{V_s^2R_L}{(R_s+R_L)^2}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mfrac><msubsup><mi>V</mi><mi>s</mi><mn>2</mn></msubsup><mrow><mn>4</mn><msub><mi>R</mi><mi>s</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">P_{\max}=\frac{V_s^2}{4R_s}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 信号源带载</h3><div class="hint">开路电压有效值 2 V，内阻 50 Ω，接入 50 Ω 纯电阻。忽略传输线效应。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mfrac><mn>50</mn><mrow><mn>50</mn><mo>+</mo><mn>50</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_L=2\,\mathrm V\times\frac{50}{50+50}=1\,\mathrm V</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><msup><mn>1</mn><mn>2</mn></msup><mn>50</mn></mfrac><mtext> </mtext><mi mathvariant="normal">W</mi><mo>=</mo><mn>20</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">P_L=\frac{1^2}{50}\,\mathrm W=20\,\mathrm{mW}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>匹配时内阻也消耗 20 mW。电压测量通常选高输入阻抗，目标与最大功率传输不同。</div>
+      <p><b>验证方法　</b>把负载阻值改成内阻的一半和两倍，两种情况下的功率相同。电压不同，提醒我们只看电压不能判断传输功率。</p>
+      <h3>04　练习 · 改接 200 Ω 后，功率和电压各是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>负载电压上升，但功率下降。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><mn>1.6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_L=1.6\,\mathrm V</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><msup><mn>1.6</mn><mn>2</mn></msup><mn>200</mn></mfrac><mtext> </mtext><mi mathvariant="normal">W</mi><mo>=</mo><mn>12.8</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">P_L=\frac{1.6^2}{200}\,\mathrm W=12.8\,\mathrm{mW}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 20 章，PDF 第 583–590 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c18">相关应用 · 电力电子 · 输入阻抗与阻尼 →</a></p>
+      <footer><a href="#c19">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c21">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c21" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 21 章　传感器与惠斯通电桥</small><h2>电子秤如何把不到 1 Ω 的电阻变化读出来？</h2>
+       <h3>01　比较两条分压支路的中点</h3><p>空载时四臂等阻，两边中点电位相同。让左下臂作为应变片，受拉后电阻上升，左中点电位随之上升。</p>
+      </div>
+      <h3>02　对桥臂中点电压作差</h3><p>取左中点减右中点。假设差分输入阻抗足够高，先分别算两侧分压，再做差。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><msub><mi>V</mi><mi>s</mi></msub><mrow><mo fence="true">(</mo><mfrac><mrow><mi>R</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>R</mi></mrow><mrow><mn>2</mn><mi>R</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>R</mi></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_o=V_s\left(\frac{R+\Delta R}{2R+\Delta R}-\frac{1}{2}\right)</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>s</mi></msub><mi mathvariant="normal">Δ</mi><mi>R</mi></mrow><mrow><mn>4</mn><mi>R</mi><mo>+</mo><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_o=\frac{V_s\Delta R}{4R+2\Delta R}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 四分之一桥</h3><div class="hint">桥压 5 V，四臂初始均为 350 Ω。应变片增加 0.7 Ω，计算差分输出。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>×</mo><mn>0.7</mn></mrow><mrow><mn>1400</mn><mo>+</mo><mn>1.4</mn></mrow></mfrac><mtext> </mtext><mi mathvariant="normal">V</mi><mo>≈</mo><mn>2.498</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_o=\frac{5\times0.7}{1400+1.4}\,\mathrm V\approx2.498\,\mathrm{mV}</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>两个中点都在 2.5 V 附近，真正需要放大的是毫伏级差值。后级需同时满足共模输入范围和共模抑制要求。</div>
+      <p><b>验证方法　</b>先看空载差分电压是否为零，再改变应变。若空载已经有偏移，直接把所有输出都解释成重量就会引入零点误差。</p>
+      <h3>04　练习 · 把同样的应变片换到左上臂，输出如何变化？</h3>
+      <details><summary>查看推导与答案</summary><p>左中点电位下降，幅度相同、极性相反。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>≈</mo><mo>−</mo><mn>2.498</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_o\approx-2.498\,\mathrm{mV}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 21 章，PDF 第 606–610 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c20">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c22">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c22" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 22 章　振荡器与定时电路</small><h2>555 方波发生器为什么高电平比低电平长？</h2>
+       <h3>01　对比充电与放电路径</h3><p>无稳态接法中，定时电容在电源电压的三分之一与三分之二之间往复。输出高时经两只电阻充电，输出低时通过下方电阻和内部放电管放电。</p>
+      </div>
+      <h3>02　由两段充放电时间求振荡频率</h3><p>两个阶段到各自终值的电压差都减半，因此时间常数都要乘以自然对数 ln 2。忽略放电管压降。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mi>H</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>R</mi><mi>A</mi></msub><mo>+</mo><msub><mi>R</mi><mi>B</mi></msub><mo stretchy="false">)</mo><mi>C</mi><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t_H=(R_A+R_B)C\ln2</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mi>L</mi></msub><mo>=</mo><msub><mi>R</mi><mi>B</mi></msub><mi>C</mi><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t_L=R_BC\ln2</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>t</mi><mi>H</mi></msub><mo>+</mo><msub><mi>t</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">f=\frac{1}{t_H+t_L}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 方波信号源</h3><div class="hint">取上方电阻 10 kΩ，下方电阻 20 kΩ，定时电容 10 nF。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mi>H</mi></msub><mo>≈</mo><mn>207.94</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">t_H\approx207.94\,\mathrm{\mu s}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mi>L</mi></msub><mo>≈</mo><mn>138.63</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">t_L\approx138.63\,\mathrm{\mu s}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo>≈</mo><mn>2.885</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f\approx2.885\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><mn>30</mn><mrow><mn>30</mn><mo>+</mo><mn>20</mn></mrow></mfrac><mo>=</mo><mn>60</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">D=\frac{30}{30+20}=60\%</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>增大下方电阻，充放电都变慢，占空比逐渐接近 50%。右图只画出定时网络，电源和复位端正常接入。</div>
+      <p><b>验证方法　</b>切到时域波形。电容电压升到上门限时输出转低，降到下门限时输出转高。输出跳变时，电容电压连续。</p>
+      <h3>04　练习 · 定时电容加倍，频率和占空比如何变化？</h3>
+      <details><summary>查看推导与答案</summary><p>两段时间同比例加倍，频率减半，占空比不变。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo>≈</mo><mn>1.443</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f\approx1.443\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mn>60</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">D=60\%</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 22 章，PDF 第 658–662 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c21">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c23">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c23" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 23 章　光耦与隔离信号</small><h2>光耦输入灯亮了，输出一定是低电平吗？</h2>
+       <h3>01　先求可提供的光电流</h3><p>输入侧 LED 发光，输出侧光电三极管吸收电流，两个电源不共地。电流传输比表示指定条件下集电极电流与 LED 电流之比。</p>
+      </div>
+      <h3>02　用传输比检查输出低电平</h3><p>先按放大区的电流传输比（CTR）估算电流，再检查上拉电阻能提供的电流。输出接近饱和时用压降下限近似。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>≈</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">R</mi></mrow><mo>⋅</mo><msub><mi>I</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">I_C\approx{\rm CTR}\cdot I_F</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>≈</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi></mrow></msub><mo separator="true">,</mo><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>−</mo><msub><mi>I</mi><mi>C</mi></msub><msub><mi>R</mi><mi>P</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_o\approx\max(V_{\rm sat},V_{CC}-I_CR_P)</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 隔离逻辑输出</h3><div class="hint">输出侧 5 V，上拉 2 kΩ，输入电流 3 mA。取传输比 50%，饱和压降 0.2 V，低电平要求不高于 0.8 V。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>=</mo><mn>0.5</mn><mo>×</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>1.5</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_C=0.5\times3\,\mathrm{mA}=1.5\,\mathrm{mA}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mn>1.5</mn><mo>×</mo><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o=(5-1.5\times2)\,\mathrm V=2\,\mathrm V</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>输入已经发光，输出仍高于低电平门限。设计应核对工作电流及温度范围内的最小传输比。</div>
+      <p><b>验证方法　</b>沿着光路分成两侧读图。输入侧查看 LED 电流，输出侧相对于自己的地读电压。光路传递信号，两侧没有直接导电连接。</p>
+      <h3>04　练习 · 按同一模型，输入电流至少需要多少？</h3>
+      <details><summary>查看推导与答案</summary><p>上拉电阻至少要分走 4.2 V。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>F</mi></msub><mo>≥</mo><mfrac><mrow><mn>5</mn><mo>−</mo><mn>0.8</mn></mrow><mrow><mn>2</mn><mo>×</mo><mn>0.5</mn></mrow></mfrac><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>4.2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_F\geq\frac{5-0.8}{2\times0.5}\,\mathrm{mA}=4.2\,\mathrm{mA}</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 23 章，PDF 第 679–682 页。例题采用简化电路与独立设定的参数。</small></div>
+      
+      <footer><a href="#c22">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c24">下一章 →</a></footer>
+     </section>
+    </div>
+   </article>
+   
+   <article id="c24" hidden>
+    <div class="demo">
+     <section>
+      <div class="intro"><small>深入篇　/　第 24 章　线性稳压与损耗</small><h2>把 12 V 稳到 5 V，调整管为什么发热？</h2>
+       <h3>01　从串联调整管两端找损耗</h3><p>负反馈改变串联调整管的导通程度，在输入变化时尽量保持输出恒定。调整管既承受输入输出压差，又流过负载电流。</p>
+      </div>
+      <h3>02　从输入输出功率差求损耗</h3><p>在稳压范围内忽略静态电流，输入输出电流近似相等。把输入功率减去负载功率，就得到调整管损耗。</p>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>D</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>V</mi><mi>i</mi></msub><mo>−</mo><msub><mi>V</mi><mi>o</mi></msub><mo stretchy="false">)</mo><msub><mi>I</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">P_D=(V_i-V_o)I_o</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>≈</mo><mfrac><msub><mi>V</mi><mi>o</mi></msub><msub><mi>V</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\eta\approx\frac{V_o}{V_i}</annotation></semantics></math></span></div></div>
+      <h3>03　实例解读 · 传感器供电</h3><div class="hint">输入 12 V，输出 5 V，负载电流 0.2 A。假设稳压器有足够压差并能维持输出。</div>
+      <div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mn>2.4</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_i=2.4\,\mathrm W</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>o</mi></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_o=1\,\mathrm W</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>D</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>12</mn><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>×</mo><mn>0.2</mn><mtext> </mtext><mi mathvariant="normal">W</mi><mo>=</mo><mn>1.4</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_D=(12-5)\times0.2\,\mathrm W=1.4\,\mathrm W</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>≈</mo><mn>41.7</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\eta\approx41.7\%</annotation></semantics></math></span></div></div>
+      <div class="ans"><b>对照图看结果　</b>负载消耗 1 W，调整管却耗散 1.4 W。降低输入电压可减小损耗，但要留出维持稳压所需的最小压差。</div>
+      <p><b>验证方法　</b>固定输出电压和负载电阻，分别算输入功率、输出功率和调整管损耗。后两者相加应回到输入功率。</p>
+      <h3>04　练习 · 输入降至 8 V 且仍能稳压，损耗和效率是多少？</h3>
+      <details><summary>查看推导与答案</summary><p>负载功率保持不变，输入功率下降。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>D</mi></msub><mo>=</mo><mn>0.6</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_D=0.6\,\mathrm W</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mn>5</mn><mn>8</mn></mfrac><mo>=</mo><mn>62.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\eta=\frac{5}{8}=62.5\%</annotation></semantics></math></span></div></div></details>
+      <div class="analog-source"><b>教材对照</b><small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013），第 24 章，PDF 第 699–704、713 页。例题采用简化电路与独立设定的参数。</small></div>
+      <p><a href="/buck/basics/power/#c20">相关应用 · 电力电子 · 功率损耗与温升 →</a></p>
+      <footer><a href="#c23">← 上一章</a><a href="/buck/basics/">学科总览</a></footer>
+     </section>
+    </div>
+   </article>
+   
+  </div>
+ </main>
+ <aside class="labplot" id="analogPanel" hidden>
+  <button id="zoomFig">放大图 ↗</button><b id="diagramTitle"></b>
+  <div id="analogDrawing"></div>
+  <small id="modelNote"></small>
+  <div class="lab-title"><b>参数验证</b><button id="resetModel">恢复例题</button></div>
+  <label><span id="knobName"></span><input id="knob" type="range"><output for="knob" id="knobValue"></output></label>
+  <div id="analogViews" hidden><button id="sweepView">参数曲线</button><button id="timeView">时域波形</button></div>
+  <div id="analogCurve"></div>
+  <div class="reading" id="result" aria-live="polite"></div>
+  <small id="guide"></small>
+ </aside>
+</div>
+<script defer src="/assets/textbook.js?v=analog1"></script>
+<script defer src="/assets/analog-models.js?v=1"></script>
+<script defer src="/assets/analog.js?v=1"></script>
+
+  <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
+
+</body>
+</html>

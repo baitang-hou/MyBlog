@@ -1,0 +1,36 @@
+.analog .formula>div{min-width:0;max-width:100%;overflow-x:auto;padding:.28em .15em}
+.analog .formula .katex-display{margin:0}
+.analog .formula .katex{display:block;overflow:visible;max-width:none;width:max-content;padding:0}
+.analog math{font-size:1em}
+.analog .analog-source{border-top:1px solid #deebf3;padding:14px 0}
+.analog .analog-source small{display:block;line-height:1.75;margin-top:5px}
+.analog .lab-title{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d8e8f1;margin-top:14px;padding:9px 0}
+.analog .labplot label{grid-template-columns:auto minmax(32px,1fr) auto;font-size:17px;gap:6px}
+.analog .labplot .reading{font-weight:bold;font-size:18px}
+.analog .labplot small{font-size:16px}
+.analog #analogViews{margin:10px 0 4px}
+.analog #analogViews button[aria-pressed=true]{background:#103c60;color:white}
+.analog .flow{animation:analogFlow 1.1s linear infinite}
+@keyframes analogFlow{to{stroke-dashoffset:-33}}
+@media(prefers-reduced-motion:reduce){.analog .flow{animation:none}}
+.analog #figDlg{width:min(96%,920px)}
+.analog #analogDrawing,.analog #analogCurve{clear:both}
+.analog .demo .labplot{padding:clamp(12px,1vw,22px)}
+.analog #analogDrawing svg,.analog #analogCurve svg{font-family:"Times New Roman","Microsoft YaHei",sans-serif}
+.analog .bar strong{white-space:nowrap}
+.analog #courseList summary{position:sticky;top:0;background:#fff;z-index:1}
+.analog #courseList details[open]>summary{color:white;background:#113456}
+@media(max-width:959px){
+ .analog .intro h2{margin-bottom:8px}
+ .analog .demo aside{margin:9px auto;background:#f7fbff}
+ .analog .formula{gap:4px}
+ .analog .formula math{font-size:.97em}
+ .analog .labplot label{font-size:16px}
+}
+@media(max-width:430px){
+ .analog .formula{padding-inline:2px}
+ .analog .formula>div{padding-inline:0}
+ .analog .labplot label{grid-template-columns:1fr auto}
+ .analog .labplot input{grid-column:1/-1;grid-row:2;width:100%}
+ .analog .demo{padding:12px}
+}
