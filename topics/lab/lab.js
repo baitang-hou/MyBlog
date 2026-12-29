@@ -53,7 +53,7 @@ function renderTank(){
   btn.setAttribute('aria-pressed',Math.abs(x-ratio[i])<.00002);
  });
  $('#tankNote').innerHTML=data.is?
-  '串联谐振 '+fmt(fr,3)+' kHz　·　频率比 '+compact(x,5)+'　·　整流截止占比 '+fmt(100*t.off,1)+'%'+(k?'<br><span>实线　谐振电流</span>　<b>虚线　励磁电流</b>':''):
+  '串联谐振 '+fmt(fr,3)+' kHz · 频率比 '+compact(x,5)+' · 整流截止占比 '+fmt(100*t.off,1)+'%'+(k?'<br><span class="tankKey"><i>谐振电流</i><b>励磁电流</b></span>':''):
   '<span>开关解未通过校验，仅显示基波近似，无法判断整流通断。</span>';
  if(kind!=='llc')return;
  const gain=PowerModel.gainLLC,M=gain(x,k,q),xin=x-1/x+k*x/(1+(k*x*q)**2);

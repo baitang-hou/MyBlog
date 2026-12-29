@@ -13,7 +13,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,ca
 .symbols{position:absolute;width:0;height:0;overflow:hidden}
 button svg,a svg,h2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h2 svg{color:var(--blue);width:19px;height:19px}
-.wrap{width:min(95%,2280px);margin:auto}
+html{scrollbar-gutter:stable}
+.wrap{width:min(95%,1960px);margin:auto}
+@media(min-width:1180px) and (max-width:1480px){.wrap{width:97%}}
 header{background:#09172bc9;border-bottom:1px solid #243a54}
 .bar,.tools,.headline,footer{justify-content:space-between;gap:10px}
 .bar{height:68px}
@@ -109,7 +111,7 @@ body:has(.expanded){overflow:hidden}
 .expanded .graph{min-height:0}
 @media(min-width:1500px){.field{gap:10px}.field label{font-size:1rem}.metrics span{font-size:0.9375rem}}
 @media(max-width:1140px){
- .wrap{width:96%}.workspace,.results,.plots{gap:12px}.workspace{grid-template-columns:244px minmax(0,1fr)}
+ .workspace,.results,.plots{gap:12px}.workspace{grid-template-columns:244px minmax(0,1fr)}
  .controls,.plot,.schema{padding:13px}.metrics{padding:12px}.metrics strong{font-size:20px}.metrics small{font-size:0.875rem}
  .schema .headline{flex-wrap:wrap;gap:3px}.overview{grid-template-columns:1.18fr 1fr}
  #circuitView{min-height:135px}
@@ -475,6 +477,10 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 #ratioButtons button:disabled{opacity:.45;cursor:not-allowed}
 #tankNote{font-size:.91rem;line-height:1.65;color:#c5d7ed;margin:6px 0 10px}
 #tankNote b{color:#bba1ff;font-weight:400}
+#tankNote .tankKey{display:inline-flex;gap:14px;white-space:nowrap}
+.tankKey i{font-style:normal}
+.tankKey i::before,.tankKey b::before{content:"";display:inline-block;width:1.3em;vertical-align:middle;border-top:2px solid currentColor;margin-right:6px}
+.tankKey b::before{border-top-style:dashed}
 #timePlot.tankTime:not(.expanded) .graph{min-height:465px}
 #timePlot.expanded{overflow:auto}
 #timePlot.expanded .graph{min-height:300px}
@@ -493,39 +499,40 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 @media(max-width:940px){#tankPanel{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px}#gainPlot svg{font-size:21px}}
 @media(max-width:520px){#gainPlot svg{font-size:25px}#gainLegend{font-size:.94rem}#timePlot .headline{flex-wrap:wrap}#timePlot .ruler{flex-wrap:wrap}#ratioButtons button{padding:6px;font-size:.8rem}.gainRead math{font-size:1rem}}
 
+@media(max-width:850px){.wrap{width:94%}}
+@media(max-width:400px){.wrap{width:97%}}
 /* Keep the controls within reach while the two traces share the remaining width. */
 @media(min-width:981px){
  .controls{position:sticky;top:14px;align-self:start;width:100%;max-height:calc(100dvh - 28px);overflow-y:auto}
  #fields .field,#feedbackFields .field{min-height:clamp(64px,8vh,96px)}
  .controls:has(#fields:not([hidden])>:nth-child(9)) #fields .field{min-height:clamp(58px,7.2vh,88px)}
- .categories{justify-content:space-between;gap:8px}
+ .categories{justify-content:flex-start;gap:clamp(18px,3vw,52px)}
 }
 @media(min-width:1171px){
- .workspace{grid-template-columns:clamp(282px,19.5vw,384px) minmax(0,1fr)}
+ .workspace{grid-template-columns:clamp(282px,19.5vw,312px) minmax(0,1fr)}
  .controls{align-self:stretch}
  .overview{grid-template-columns:minmax(0,1fr) clamp(350px,40%,690px)}
  .metrics{padding-inline:clamp(14px,1.5vw,36px)}
- .plots{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .plots{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+ .plot:not(.expanded) .graph{min-height:clamp(380px,24vw,472px)}
+ #timePlot.tankTime:not(.expanded) .graph{min-height:clamp(470px,28vw,558px)}
+ .plot.expanded{max-width:1960px;margin-inline:auto}
  .schema .headline{flex-wrap:wrap}
 }
 @media(min-width:1600px){
- .wrap{--panel-gap:clamp(16px,1vw,24px)}
+ .wrap{--panel-gap:clamp(16px,1vw,20px)}
  .workspace,.results,.plots,.proGrid{gap:var(--panel-gap)}
- .workspace{grid-template-columns:clamp(312px,17.5vw,384px) minmax(0,1fr)}
- .proGrid{grid-template-columns:minmax(0,1fr) clamp(342px,19vw,410px)}
- #systemMap{max-height:clamp(320px,19vw,440px)}
- #drawing{min-height:clamp(236px,min(14vw,24vh),326px)}
- #drawing #circuitView svg{max-height:326px}
- .controls,.schema,.plot:not(.expanded){padding-inline:clamp(19px,1.15vw,28px)}
- .plots{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
- .plot:not(.expanded) .graph{min-height:clamp(370px,36vh,525px)}
- #timePlot.tankTime:not(.expanded) .graph{min-height:clamp(432px,35vh,525px)}
- .metrics{gap:clamp(28px,3.6vh,52px) 24px}
- #tankPanel{margin-top:var(--panel-gap);padding:clamp(22px,1.5vw,36px);grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+ .workspace{grid-template-columns:clamp(312px,16.5vw,334px) minmax(0,1fr)}
+ .proGrid{grid-template-columns:minmax(0,1fr) clamp(342px,19vw,366px)}
+ #systemMap{max-height:clamp(320px,19vw,390px)}
+ .tools{margin-block:10px}
+ #drawing{min-height:clamp(220px,min(13vw,22vh),249px)}
+ #drawing #circuitView svg{max-height:266px}
+ .controls,.schema,.plot:not(.expanded){padding-inline:clamp(18px,1vw,22px)}
+ .metrics{gap:clamp(24px,3vh,36px) 20px}
+ #tankPanel{margin-top:var(--panel-gap);padding:clamp(22px,1.5vw,28px);grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
  .gainRead dl{padding:16px 20px;row-gap:6px}
  .gainRead p{margin-block:14px}
-}
-@media(min-width:1600px){
  .proTune{display:flex;flex-direction:column}
  #advKnobs{display:grid;grid-auto-rows:1fr;flex:1}
  #advKnobs .field{gap:8px}
@@ -537,15 +544,15 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
  #gainLegend{gap:10px 28px}
  .entry input{font-size:1.0625rem;width:4.8em}
  #ratioButtons{gap:9px}
- #ratioButtons button{padding:7px 16px}
+ #ratioButtons button{padding:6px 11px}
  #tankNote br{display:none}
- #tankNote span{display:inline-block;margin-left:1em}
+ #tankNote .tankKey{margin-left:1em}
  .tankTime .scopeTools{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
  .tankTime #tankTools{display:contents}
  .tankTime .axisTools{margin:0;gap:10px;flex:auto}
  .tankTime #ratioButtons{order:-1}
  .tankTime #tankNote{flex-basis:100%;margin:2px 0 10px}
  .plot .headline{padding-bottom:14px}
- .metrics strong{font-size:clamp(30px,1.6vw,38px)}
+ .metrics strong{font-size:clamp(30px,1.6vw,34px)}
  #detail[open]{width:min(1760px,92vw);height:min(1080px,90dvh)}
 }
