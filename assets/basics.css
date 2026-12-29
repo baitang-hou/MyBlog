@@ -104,20 +104,47 @@ h1{font-size:26px}article,aside{font-size:18px}
 .bookRefs>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 .pageRef{margin:0;background:#edf4fb;color:#174d79}
 .pageRef:hover,.pageRef[aria-expanded=true]{background:#096e67;color:white}
-.hasBook>aside,#reader[hidden],#bookImage[hidden]{display:none}
+.hasBook>aside,#reader[hidden]{display:none}
 #reader{position:sticky;top:16px;align-self:start;min-width:0;display:flex;flex-direction:column;height:calc(100dvh - 32px);background:white;border:1px solid #d5e5f2;border-radius:16px;overflow:hidden}
 .readerTop,.readerTools{display:flex;align-items:center;padding:12px 14px 0;gap:6px}
 .readerTop{justify-content:space-between;font-size:18px;line-height:1.35}
-#bookPage{color:#53708b;font-size:16px;margin-top:4px}
-.readerTools{padding-block:10px}
+.readerTools{padding-block:10px;flex-wrap:wrap;gap:6px;font-size:16px}
+.readerTools button,#bookLinks button{margin:0;font-size:16px;padding:5px 9px;line-height:1.35}
+#pageJump,#pageJump label{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#pageJump{margin:0;color:#395972;font:inherit}
+#bookPage{width:4.1em;border:1px solid #afc7de;font:inherit;color:#123557;border-radius:6px;padding:4px;text-align:center;appearance:textfield}
+#bookPage::-webkit-inner-spin-button{appearance:none}
+#prevBook,#nextBook{font:22px/1 Arial;min-width:32px}
+.chapterPick{display:inline-block;margin:0;position:relative;background:#e6f0fb;color:#123f62;font-size:16px;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.chapterPick:focus-within{outline:2px solid #096e67}
+#bookChapter{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+#bookLinks{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:0 14px 10px}
+#bookLinks:before{content:"本节";font-size:15px;color:#53708b;margin-right:4px}
+#bookLinks button{font-size:15px;padding:4px 7px}
+#bookLinks button[aria-pressed=true],#bookLinks button:hover{background:#096e67;color:white}
+#pageJump label{margin:0;font-size:16px}
+#bookLinks button{white-space:nowrap}
+@media(max-width:460px){
+ .readerTools{justify-content:space-between}
+ #bookLinks{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+ #bookLinks:before{display:none}
+ #bookLinks button{font-size:14px;padding:5px}
+ .readerTools #zoomBook{margin-left:0}
+ .readerTools #pageCount{display:none}
+ .readerTools #prevBook,.readerTools #nextBook{min-width:26px}
+}
 #closeBook{white-space:nowrap;background:#123557;color:white}
 #zoomBook{margin-left:auto}
 .readerTools button:disabled{opacity:.45;cursor:default}
-.sheet{overflow:auto;background:#eef4f8;min-height:0;border-top:1px solid #d5e5f2}
-.sheet img{display:block;width:100%;max-width:none;height:auto}
-.sheet.zoomed img{width:180%}
-#bookStatus:not(:empty){padding:18px}
-#bookStatus:empty{display:none}
+.sheet{flex:1;overflow:auto;background:#e5edf4;min-height:0;border-top:1px solid #d5e5f2;overflow-anchor:none;scrollbar-gutter:stable;scroll-behavior:auto}
+#bookStack{position:relative;display:grid;gap:12px;width:100%;grid-template-columns:minmax(0,1fr)}
+.sheet.zoomed #bookStack{width:180%}
+.bookLeaf{position:relative;background:white;width:100%;min-height:0;box-shadow:0 1px 4px #12355724}
+.bookLeaf::before{content:"第 " attr(data-page) " 页";position:absolute;top:20px;left:20px;color:#53708b;font-size:16px}
+.bookLeaf canvas{position:absolute;inset:0;display:block;width:100%;max-width:none;height:100%;margin:0;background:white}
+.bookLeaf button{position:absolute;top:64px;left:16px}
+@media(max-width:1450px){.readerTools{padding-inline:8px;gap:4px}#pageJump{gap:3px}#pageCount{font-size:14px}.readerTools button{padding-inline:6px}}
+@media(max-width:460px){#pageCount{font-size:13px}#pageJump label{gap:2px}#bookPage{width:3.4em}#bookLinks{padding-inline:8px}.readerTop{font-size:16px}}
 @media(max-width:1199px){#reader{top:66px;height:calc(100dvh - 82px)}}
 @media(max-width:959px){
  #reader{position:fixed;inset:6px;height:calc(100dvh - 12px);z-index:30;box-shadow:0 0 0 100vmax #08203faa}
