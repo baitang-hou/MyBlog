@@ -23,6 +23,101 @@ const tf=$('#response'),preset=$('#preset');
 const fmt=(v,n=3)=>Number(v).toFixed(n);
 const compact=(v,n=4)=>Number(v.toPrecision(n)).toString();
 const qty=(v,unit)=>`${compact(v,5)}<small>${unit}</small>`;
+// Time in microseconds. Period count is a request to frame a new view,
+// never the horizontal unit of a locked view.
+let scope=null,repeats=1,boxDrag=null,historyTime=[];
+const atTime=t=>{
+ const n=data.time.length,c=Math.max(0,Math.min(repeats-1,Math.floor(t/data.t))),u=t-c*data.t;
+ let lo=0,hi=n-1;
+ while(hi-lo>1){const m=(lo+hi)>>1;if(data.time[m]<u)lo=m;else hi=m}
+ return c*n+(u-data.time[lo]<=data.time[hi]-u?lo:hi);
+};
+function renderTank(){
+ const t=data.tank;
+ $('#tankPanel').hidden=kind!=='llc'||!t;
+ $('#tankTools').hidden=!t;$('#timePlot').classList.toggle('tankTime',!!data.is);
+ if(!t)return;
+ const {fr,fn:x,lambda:k,q}=t;
+ const ratio=[.8,1,1.2];
+ const controls=$('#ratioButtons');
+ if(!controls.childElementCount){
+  controls.innerHTML=ratio.map((v,j)=>'<button data-ratio="'+v+'">'+['欠谐振','谐振附近','过谐振'][j]+' · '+v+' 倍</button>').join('');
+  controls.onclick=e=>{
+   const v=+e.target.dataset.ratio;if(!v)return;
+   const input=$('#val1');input.value=(v*data.tank.fr).toFixed(3);input.dispatchEvent(new Event('change'));
+  };
+ }
+ [...controls.children].forEach((btn,i)=>{
+  const f=fr*ratio[i];btn.disabled=f<+$('#val1').min||f>+$('#val1').max;
+  btn.title=btn.disabled?'超出开关频率范围':fmt(f,3)+' kHz';
+  btn.setAttribute('aria-pressed',Math.abs(x-ratio[i])<.00002);
+ });
+ $('#tankNote').innerHTML=data.is?
+  '串联谐振 '+fmt(fr,3)+' kHz　·　频率比 '+compact(x,5)+'　·　整流截止占比 '+fmt(100*t.off,1)+'%'+(k?'<br><span>实线　谐振电流</span>　<b>虚线　励磁电流</b>':''):
+  '<span>开关解未通过校验，仅显示基波近似，无法判断整流通断。</span>';
+ if(kind!=='llc')return;
+ const gain=PowerModel.gainLLC,M=gain(x,k,q),xin=x-1/x+k*x/(1+(k*x*q)**2);
+ const region=Math.abs(x-1)<.00002?'串联谐振附近':Math.abs(xin)<1e-6?'纯阻性边界':x>1?'Ⅰ · 感性':xin>0?'Ⅱ · 感性':'Ⅲ · 容性';
+ const series=[.1,.5,1,2,10],colors=['#86aaff','#b69aff','#ed9ac5','#ffa86b','#ddeb95'];
+ const X=f=>58+312*f,Y=m=>360-110*m,ink='#46e2d1';
+ const path=(d,c,w=2,dash='')=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" d="'+d+'"/>';
+ const label=(a,b,str,c='#b4c8df')=>'<text x="'+a+'" y="'+b+'" fill="'+c+'" text-anchor="middle">'+str+'</text>';
+ const curve=q0=>{
+  const pts=[];
+  for(let j=0;j<=800;j++){
+   const f=j/400;pts.push(fmt(X(f),1)+','+fmt(Y(Math.min(3.1,gain(f,k,q0))),2));
+  }
+  return 'M'+pts.join('L');
+ };
+ let boundary='';
+ // Eliminate Q between Im(Zin)=0 and M(x,Q); for M>=1 the
+ // resistive boundary is x=M/sqrt((1+lambda)M²-lambda).
+ for(let j=0;j<=240;j++){
+  const m=1+j/120;boundary+=(j?'L':'M')+fmt(X(m/Math.sqrt((1+k)*m*m-k)),2)+','+fmt(Y(m),2);
+ }
+ let svg='<svg viewBox="0 0 716 426" role="img" aria-label="全桥 LLC 归一化电压增益与频率比。圆点表示当前的理想基波增益。"><defs><clipPath id="gainArea"><rect x="58" y="30" width="624" height="330"/></clipPath></defs>';
+ svg+='<rect x="58" y="30" width="624" height="330" fill="#0a192c"/><rect x="370" y="30" width="312" height="330" fill="#235c9533"/>';
+ svg+='<path d="'+boundary+'H58V360H370Z" fill="#dc864914"/>';
+ for(let j=0;j<=8;j++){
+  const f=j/4;svg+=path('M'+X(f)+' 30V360',j===4?'#88a7c6':'#29435c',1);
+  if(!(j%2))svg+=label(X(f),385,f);
+ }
+ for(let j=0;j<=6;j++){
+  const y=Y(j/2);svg+=path('M58 '+y+'H682','#29435c',1)+label(32,y+6,j/2);
+ }
+ svg+=label(31,19,'M')+label(370,415,'归一化频率')+label(558,83,'Ⅰ')+label(59+312*(1+3/Math.sqrt(9+8*k))/2,50,'Ⅱ')+label(90,132,'Ⅲ');
+ svg+='<g clip-path="url(#gainArea)">';
+ series.forEach((v,i)=>svg+=path(curve(v),colors[i]));
+ svg+=path(boundary,'#fff',2,'6 5')+path(curve(q),ink,3);
+ const inside=x<=2&&M<=3;
+ if(inside)svg+=path('M58 '+Y(M)+'H'+X(x)+'V360','#ff7777',1.6)+'<circle cx="'+X(x)+'" cy="'+Y(M)+'" r="6" fill="'+ink+'" stroke="#fff" stroke-width="2"/>';
+ $('#gainPlot').innerHTML=svg+'</g></svg>';
+ $('#gainLegend').innerHTML=series.map((v,i)=>'<span style="color:'+colors[i]+'"><var>Q</var> = '+v+'</span>').join('')+'<span style="color:'+ink+'">当前负载</span><span>┄ 纯阻性边界</span>';
+ $('#gainPoint').innerHTML='<h3>'+region+'</h3><p>频率比 '+compact(x,5)+'　 λ = '+compact(k)+'　 <var>Q</var> = '+compact(q)+'</p>'+
+ '<dl><dt>理想基波增益</dt><dd>'+compact(M,5)+'</dd><dt>含串联损耗的基波增益</dt><dd>'+compact(t.fha,5)+'</dd><dt>开关模型增益</dt><dd>'+(data.is?compact(t.M,5):'未收敛')+'</dd></dl>'+(data.is?'<p>相对理想基波偏差 '+fmt(100*(t.M/M-1),2)+'%　·　谐振电容峰压 '+compact(Math.max(...data.vcr))+' V</p>':'')+
+ (inside?'':'<p class="clip">工作点超出教材坐标范围。</p>')+
+ '<p>曲线族采用无损基波近似，均经过 (1, 1)。圆点随频率、负载和谐振参数移动。时域解考虑方波谐波、整流通断与串联损耗，两者在远离谐振点时可能相差较大。</p>';
+}
+
+function frameScope(t){
+ if(!scope||scope.fallback!==!!(data.tank&&!data.is)){
+  historyTime=[];
+  scope={a:0,b:data.t*cycles,range:[],micro:data.vmax-data.vmin<.001,fallback:!!(data.tank&&!data.is)};
+ }
+ repeats=data.closed||data.model==='event'?1:Math.max(1,Math.ceil(scope.b/data.t-1e-9));
+ scope.first=atTime(scope.a);scope.last=atTime(scope.b);
+ if(readPoint(scope.first).us<scope.a-1e-8&&scope.first<scope.last)scope.first++;
+ if(readPoint(scope.last).us>scope.b+1e-8&&scope.last>scope.first)scope.last--;
+ pos=Math.max(scope.first,Math.min(scope.last,t==null?pos:atTime(t)));
+ $('#undoTime').hidden=!historyTime.length;
+}
+function reframe(next){
+ scope=next;boxDrag=null;
+ frameScope(null);schedule(false,'time');
+}
+$('#fitTime').onclick=()=>reframe(null);
+$('#undoTime').onclick=()=>reframe(historyTime.pop());
+
 function schedule(calc=false,which='both'){
  recompute ||= calc;dirtyTime ||= which!=='freq';dirtyBode ||= which!=='time';
  if(!frame)frame=requestAnimationFrame(render);
@@ -30,11 +125,13 @@ function schedule(calc=false,which='both'){
 function render(){
  frame=0;
  if(recompute){
+  const oldTime=data&&scope?readPoint(pos).us:null;
   try{data=order?loopSolve(kind,params,order,parts,loopView.value,+spanSelect.value):solve(kind,params,tf.value==='duty');$('#export').disabled=false;$('#analysis').hidden=false}
-  catch(e){data=null;$('#export').disabled=true;$('#analysis').hidden=true;$('#loopNote').textContent='参数超出求解范围，请重置';$('#state').textContent='请重置参数';$('.results').style.visibility='hidden';return}
+  catch(e){data=null;$('#export').disabled=true;$('#analysis').hidden=true;$('#tankPanel').hidden=true;$('#loopNote').textContent='参数超出求解范围，请重置';$('#state').textContent='请重置参数';$('.results').style.visibility='hidden';return}
   $('.results').style.visibility='';
 
-  pos=Math.min(pos,data.time.length*cycles-1);
+  frameScope(oldTime);
+  renderTank();
   updateAdvanced();
   if(order)feedbackMetrics(data);else{
   $('#ripI').style.color='';
@@ -49,14 +146,18 @@ function render(){
   $('#mode').textContent=data.note||(data.sc?'两相串并联 · 有限通路电阻':data.extra?'分段开关模型 · 输入至输出':data.imin<0?'同步整流 · 存在反向电流':'同步整流 · 正向连续电流');
 
   }
-  $('#state').textContent=changed?'自定义参数':'预设已载入';
+  $('#state').textContent=preset.value==='3'?'例题对照':changed?'自定义参数':'预设已载入';
   recompute=false;dirtyTime=dirtyBode=true;
  }
+ if(!data)return;
  if(dirtyTime)paint(true);
  if(dirtyBode)paint(false);
  dirtyTime=dirtyBode=false;
 }
-function tune(keep){
+function tune(keep,retain=false){
+ if(!retain)scope=null;
+ boxDrag=null;
+ if(!keep&&kind==='llc'&&preset.value==='3')keep=PowerModel.studyLLC(Number(location.hash.split('/')[2])||.8);
  params=Array.isArray(keep)?keep:plans[kind].sets[+preset.value].slice(1);
  changed=false;cursorMoved=false;pos=136;fpos=330;
  $('#fields').replaceChildren();
@@ -76,7 +177,7 @@ function tune(keep){
   apply(params[i]);
   function update(value){
    apply(value);
-   changed=!!order||params.some((p,j)=>p!==plans[kind].sets[+preset.value][j+1]);schedule(true);
+   changed=!!order||preset.value==='3'||params.some((p,j)=>p!==plans[kind].sets[+preset.value][j+1]);schedule(true);
   }
   slider.oninput=()=>update(slider.valueAsNumber);
   box.onchange=()=>update(Number.isFinite(box.valueAsNumber)?box.valueAsNumber:params[i]);
@@ -106,9 +207,9 @@ function topology(id,keep){
  $('#title').textContent=plan.name;
  $('#modelName').textContent=plan.name;
  $('#description').textContent=plan.desc||(id==='sc'?'两相串并联模型。φ1 飞跨电容接于输入与输出之间，φ2 与输出并联。飞跨电流流入上极板为正。':'互补同步整流，允许反向电流。串联电阻为通路总电阻，反相输出按对地电压显示。');
- $('#explain').textContent=plan.bode?'这里显示'+plan.bode+'，横轴为扫频频率。它不是占空比到直流输出的传递函数。':id==='diode'?'CCM 采用 LC 平均模型，DCM 采用平均充放电电流对输入和输出电压的线性化。':'在同一周期稳态点线性化，扰动在一个周期内保持不变，输出取周期平均电压。频率范围为 10 Hz 到开关频率的 1/4。';
+ $('#explain').textContent=plan.bode?'这里显示'+plan.bode+'，横轴为扫频频率。它不是占空比到直流输出的传递函数。':id==='diode'?'CCM 采用 LC 平均模型，DCM 采用平均充放电电流对输入和输出电压的线性化。':'在同一周期稳态点线性化，扰动在一个周期内保持不变，输出取周期平均电压。频率范围为 10 Hz 到开关频率的四分之一。';
  const mode=plan.model;
- $('#basis').textContent=mode==='event'?'保护事件':mode==='ac'?'逆变稳态':mode==='tank'?'基波近似':'周期稳态';
+ $('#basis').textContent=mode==='event'?'保护事件':mode==='ac'?'逆变稳态':mode==='tank'?'全桥谐振':'周期稳态';
 
  preset.innerHTML=plan.sets.map(([label],n)=>`<option value="${n}">${label}</option>`).join('');
  tf.options[0].textContent=plan.bode||'输入 → 输出';
@@ -120,12 +221,12 @@ function topology(id,keep){
  tune(keep);
 }
 
-preset.onchange=$('#resetBtn').onclick=()=>{spanSelect.value='0';tune()};
+preset.onchange=()=>{spanSelect.value='0';tune(null,!order)};
+$('#resetBtn').onclick=()=>{spanSelect.value='0';tune()};
 tf.onchange=()=>schedule(true);
 $('#periods').onchange=e=>{
  cycles=Number(e.target.value);
- pos=Math.min(pos,cycles*data.time.length-1);
- schedule(false,'time');
+ reframe(null);
 };
 const blue='#75baff',cyan='#44e1d3',gold='#ffbf6a',purple='#bba1ff';
 const axis='#92a9c5',grid='#233a53';
@@ -147,9 +248,11 @@ function paint(time){
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  ctx.setTransform(W/w,0,0,H/h,0,0);ctx.clearRect(0,0,w,h);
  const l=leftPad(w),right=w-17,width=right-l,font=w<390?13:14;
- const rows=time?3:2,bh=(h-25)/rows,counts=data.time.length;
+ const rows=time?(data.is?4:3):2,bh=(h-25)/rows,counts=data.time.length;
  const pt=readPoint(pos);
- const cx=l+width*(time?pt.us/(data.t*cycles):fpos/data.B);
+ const span=scope.b-scope.a,tx=t=>l+width*(t-scope.a)/span;
+ let overflow=false;
+ const cx=time?tx(pt.us):l+width*fpos/data.B;
  function line(x,y,x1,y1,stroke,weight=1){
   ctx.strokeStyle=stroke;ctx.lineWidth=weight;
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x1,y1);ctx.stroke();
@@ -166,6 +269,14 @@ function paint(time){
   if(time&&hi-lo<1e-10){
    const pad=Math.max(Math.abs(lo)*.1,.1);lo-=pad;hi+=pad;
   }
+  if(time){
+   if(!scope.range[j]){
+    const pad=(hi-lo)*(data.is ? .10 : .05);
+    scope.range[j]=[lo-pad,hi+pad];
+   }
+   const r=scope.range[j];r[2]=top;r[3]=bottom;
+   [lo,hi]=r;
+  }
   const extra=(hi-lo)*.105||.001;
   let min=lo-extra,max=hi+extra;
   if(!time){
@@ -177,17 +288,17 @@ function paint(time){
   symbols.canvas(ctx,title,11,ty,font+1,color);
   text(shown,right+4,ty,color,'right',font+1.5,true);
   if(time){
-   if(!data.extra)for(let k=0;k<cycles;k++){
-    const start=l+width*k/cycles;
-    ctx.fillStyle='#67a9ff0c';ctx.fillRect(start,top,width*data.d/cycles,bottom-top);
+   if(!data.extra)for(let k=Math.floor(scope.a/data.t);k<repeats;k++){
+    const start=Math.max(l,tx(k*data.t)),stop=Math.min(right,tx((k+data.d)*data.t));
+    if(stop>start){ctx.fillStyle='#67a9ff0c';ctx.fillRect(start,top,stop-start,bottom-top)}
    }
-   const divisions=cycles===1?4:cycles===3?6:5;
+   const divisions=width>580?5:width>350?3:2;
    for(let k=0;k<=divisions;k++){
     const x=l+width*k/divisions;
     line(x,top,x,bottom,grid);
-    if(j===2 && (k===0||k===divisions||(right-x>83&&(w>=510||k%2===0)))){
-     const ms=data.t*cycles>=1000,t=data.t*cycles*k/divisions/(ms?1000:1);
-     text(k===divisions?compact(t,3)+(ms?' ms':' µs'):compact(t,3),x,h-13,axis,k===divisions?'right':'center');
+    if(j===rows-1 && (k===0||k===divisions||right-x>112)){
+     const ms=scope.b>=1000,t=(scope.a+span*k/divisions)/(ms?1000:1);
+     text(k===divisions?compact(t,5)+(ms?' ms':' µs'):compact(t,5),x,h-13,axis,k===divisions?'right':'center');
     }
    }
   }else{
@@ -212,32 +323,40 @@ function paint(time){
   }
   if(!time&&data.closed&&data.view==='loop'){
    const guide=j===0?0:-180;
-   ctx.setLineDash([4,4]);
-   if(guide>min&&guide<max)line(l,py(guide),right,py(guide),'#ffcc826e');
-   if(data.fc)line(freqX(data.fc),top,freqX(data.fc),bottom,'#ffcc826e');
+   ctx.setLineDash([]);
+   if(guide>min&&guide<max)line(l,py(guide),right,py(guide),'#ff6868');
+   if(data.fc)line(freqX(data.fc),top,freqX(data.fc),bottom,'#ff6868');
    ctx.setLineDash([]);
   }
-  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.lineJoin='round';
+  ctx.save();ctx.beginPath();ctx.rect(l,top,width,bottom-top);ctx.clip();
+  ctx.lineWidth=1.8;ctx.lineJoin='round';
   if(time){
-   for(let cycle=0;cycle<cycles;cycle++){
-    for(let k=0;k<counts;k++){
-     const x=l+width*(cycle+data.time[k]/data.t)/cycles;
-     const y=py(arr[k]);
-     if(k===0&&cycle===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   const trace=(series,ink,dashed)=>{
+    ctx.strokeStyle=ink;ctx.setLineDash(dashed?[6,4]:[]);ctx.beginPath();
+    const first=Math.max(0,scope.first-1),last=Math.min(repeats*counts-1,scope.last+1);
+    for(let index=first;index<=last;index++){
+     const k=index%counts,t=data.t*Math.floor(index/counts)+data.time[k];
+     const x=tx(t),y=py(series[k]);
+     if(t>=scope.a&&t<=scope.b&&(y<top||y>bottom))overflow=true;
+     if(index===first)ctx.moveTo(x,y);else ctx.lineTo(x,y);
     }
-   }
+    ctx.stroke();ctx.setLineDash([]);
+   };
+   trace(arr,color,false);
+   if(j===1&&data.im&&kind!=='src')trace(data.im,purple,true);
   }else{
+   ctx.strokeStyle=color;ctx.beginPath();
    for(let k=0;k<=data.B;k++){
     const x=l+width*k/data.B;
     if(k===0)ctx.moveTo(x,py(arr[k]));else ctx.lineTo(x,py(arr[k]));
    }
   }
-  ctx.stroke();
+  if(!time)ctx.stroke();
   if(!time&&data.closed)drawMarks(ctx,freqX,py,j===1,min,max);
-  if(time&&data.closed){const x=l+width*data.stepAt/data.t;ctx.setLineDash([3,4]);line(x,top,x,bottom,'#8eabc6');ctx.setLineDash([])}
+  if(time&&data.closed){const x=tx(data.stepAt);ctx.setLineDash([3,4]);line(x,top,x,bottom,'#8eabc6');ctx.setLineDash([])}
   ctx.setLineDash([3,3]);line(cx,top,cx,bottom,'#d7edffb3');ctx.setLineDash([]);
   ctx.fillStyle=color;ctx.strokeStyle='#0a172a';ctx.lineWidth=1.8;
-  ctx.beginPath();ctx.arc(cx,py(arr[time?pt.k:fpos]),4.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,py(arr[time?pt.k:fpos]),4.1,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();
  }
  if(time){
   const a=data.aux,i=data.i,v=data.v,k=pt.k;
@@ -247,19 +366,35 @@ function paint(time){
    track(2,'输出电压 Vo (V)','V',cyan,v,data.vmin,data.vmax,labelV(v[k])+' V',x=>compact(x,6));
    $('#point').textContent='#'+(pos+1)+' / '+counts;
   }else{
-  track(0,plans[kind].aux?plans[kind].aux+' (V)':data.sc?'飞跨电压 Vf (V)':'开关节点 Vsw (V)','V',blue,a,Math.min(...a),Math.max(...a),labelV(a[k])+' V',data.sc?x=>compact(x,6):null);
+  if(data.is){
+   track(0,'全桥电压 Vab (V)','V',blue,a,-params[0],params[0],labelV(a[k])+' V');
+   const m=kind==='src'?0:Math.max(...data.im);
+   track(1,'谐振电流 ir (A)','A',gold,i,Math.min(data.imin,-m),Math.max(data.imax,m),fmt(i[k],4)+' A');
+   track(2,'电容电压 Vcr (V)','V',cyan,data.vcr,Math.min(...data.vcr),Math.max(...data.vcr),labelV(data.vcr[k])+' V');
+   track(3,'副边电流 is (A)','A','#ffa7be',data.is,Math.min(...data.is),Math.max(...data.is),fmt(data.is[k],4)+' A');
+  }else{
+  track(0,data.tank?'桥压基波 (V)':plans[kind].aux?plans[kind].aux+' (V)':data.sc?'飞跨电压 Vf (V)':'开关节点 Vsw (V)','V',blue,a,Math.min(...a),Math.max(...a),labelV(a[k])+' V',data.sc?x=>compact(x,6):null);
   track(1,plans[kind].current?plans[kind].current+' (A)':data.sc?'飞跨电流 If (A)':'电感电流 iL (A)','A',gold,i,data.imin,data.imax,fmt(i[k],4)+' A');
-  const useUV=data.vmax-data.vmin<.001,unit=useUV?'µV':'mV';
-  const delta=x=>ticks((x-data.out)*(useUV?1e6:1e3),3);
+  const useUV=scope.micro,unit=useUV?'µV':'mV';
+  const delta=x=>compact(x*(useUV?1e6:1e3),4);
   const dv=(v[k]-data.out)*(useUV?1e6:1e3);
   const readout=fmt(dv,3)+' '+unit;
   if(plans[kind].wave)track(2,plans[kind].wave+' (V)','V',cyan,v,data.vmin,data.vmax,labelV(v[k])+' V');
-  else track(2,'输出纹波 ΔVo ('+unit+')','V',cyan,v,data.vmin,data.vmax,readout,delta);
-  highlight(pt.on,data,k);
-  $('#point').innerHTML=plans[kind].wave?'#'+(pos+1)+' / '+counts*cycles:math('Vo')+' '+fmt(v[k],6)+' V';
+  else track(2,'输出纹波 ΔVo ('+unit+')','V',cyan,v.map(y=>y-data.out),data.vmin-data.out,data.vmax-data.out,readout,delta);
   }
+  highlight(pt.on,data,k);
+  $('#point').innerHTML=data.is?(kind==='src'?'':math('im')+' '+fmt(data.im[k],3)+' A'):plans[kind].wave?'#'+(pos+1)+' / '+counts*repeats:math('Vo')+' '+fmt(v[k],6)+' V';
+  }
+  if(boxDrag){
+   const {start,end,y,y1}=boxDrag;
+   const vertical=Math.abs(y-y1)>16&&scope.range.some(r=>r[2]<=Math.min(y,y1)&&r[3]>=Math.max(y,y1));
+   ctx.fillStyle='#63caff35';ctx.fillRect(l+width*start,vertical?y:0,width*(end-start),vertical?y1-y:h-25);
+  }
+  const cut=(data.closed||data.model==='event')&&Math.abs(data.t-scope.b)>1e-6;
+  $('#axisState').textContent=overflow?'波形超出量程':cut?'固定时间窗 · 时长已变':historyTime.length?'局部放大 · 拖选细看':'坐标已锁定 · 拖选放大';
+  $('#axisState').classList.toggle('clip',overflow||cut);
   updateDetail(pt);
-  $('#time').setAttribute('aria-label',`采样点 ${pos+1}/${counts*cycles}，时间 ${fmt(pt.us,5)} 微秒，${data.closed?'占空比 '+fmt(a[k],4)+'%':'电压 '+labelV(a[k])+' V'}，电流 ${fmt(i[k],4)} A，输出 ${fmt(v[k],6)} V`);
+  $('#time').setAttribute('aria-label',`采样点 ${pos+1}/${counts*repeats}，时间 ${fmt(pt.us,5)} 微秒，${data.closed?'占空比 '+fmt(a[k],4)+'%':'电压 '+labelV(a[k])+' V'}，电流 ${fmt(i[k],4)} A，输出 ${fmt(v[k],6)} V`);
   $('#timeValue').textContent=fmt(pt.us,5)+' µs';
  }else{
   track(0,'幅值 (dB)','dB',blue,data.db,Math.min(...data.db),Math.max(...data.db),fmt(data.db[fpos],3)+' dB');
@@ -274,22 +409,18 @@ const clamp=(v,max)=>Math.min(max,Math.max(v,0));
 for(const cv of all('canvas')){
  const time=cv.id==='time';
  const set=n=>{
-  if(time)pos=clamp(n,data.time.length*cycles-1);else {cursorMoved=true;fpos=clamp(n,data.B)}
+  if(!data||!scope)return;
+  if(time)pos=Math.max(scope.first,Math.min(scope.last,n));else {cursorMoved=true;fpos=clamp(n,data.B)}
   schedule(false,cv.id);
  };
+ function ratio(e){
+  const rect=cv.getBoundingClientRect(),l=leftPad(rect.width);
+  return clamp((e.clientX-rect.left-l)/(rect.width-l-17),1);
+ }
  function point(e){
-  if(!data)return;
-  const rect=cv.getBoundingClientRect(),l=leftPad(rect.width),q=clamp((e.clientX-rect.left-l)/(rect.width-l-17),1);
-  if(!time)return set(Math.round(q*data.B));
-  const t=q*cycles,cycle=Math.min(cycles-1,Math.floor(t)),phase=t-cycle;
-  const u=phase*data.t;
-  let first=0,last=data.time.length-1;
-  while(last-first>1){
-   const mid=(first+last)>>1;
-   if(data.time[mid]<u)first=mid;else last=mid;
-  }
-  const k=u-data.time[first]<data.time[last]-u?first:last;
-  set(cycle*data.time.length+k);
+  if(!data||!scope)return;
+  const q=ratio(e);
+  set(time?atTime(scope.a+q*(scope.b-scope.a)):Math.round(q*data.B));
  }
  let fixed=false;
  const pin=next=>{
@@ -298,14 +429,36 @@ for(const cv of all('canvas')){
   cv.title=fixed?'已固定，单击释放游标':'单击固定游标';
  };
  cv.onpointerdown=e=>{
+  if(e.button!==0||!data||!scope)return;
   cv.setPointerCapture(e.pointerId);
-  pin(e.pointerType==='mouse'?!fixed:true);
+  if(time)boxDrag={start:ratio(e),end:ratio(e),y:e.offsetY,y1:e.offsetY};
+  else pin(e.pointerType==='mouse'?!fixed:true);
   point(e);
  };
- cv.onpointermove=e=>{if((e.pointerType==='mouse'&&!fixed)||cv.hasPointerCapture(e.pointerId))point(e)};
+ cv.onpointermove=e=>{
+  if(time&&boxDrag){boxDrag.end=ratio(e);boxDrag.y1=e.offsetY}
+  if((e.pointerType==='mouse'&&!fixed)||cv.hasPointerCapture(e.pointerId))point(e);
+ };
+ cv.onpointercancel=()=>{if(time){boxDrag=null;schedule(false,'time')}};
+ cv.onpointerup=e=>{
+  if(!time||!boxDrag||!data||!scope)return;
+  const {start,y}=boxDrag,end=ratio(e);boxDrag=null;
+  if(Math.abs(start-end)*cv.clientWidth<9){pin(!fixed);point(e);return}
+  const a=scope.a+Math.min(start,end)*(scope.b-scope.a),b=scope.a+Math.max(start,end)*(scope.b-scope.a);
+  if(atTime(b)-atTime(a)<3){schedule(false,'time');return}
+  const range=scope.range.slice();
+  for(const [j,r] of range.entries()){
+   const [lo,hi,top,bottom]=r;
+   if(Math.min(y,e.offsetY)>=top&&Math.max(y,e.offsetY)<=bottom&&Math.abs(y-e.offsetY)>16){
+    const value=p=>hi+(hi-lo)*(.105-1.21*(p-top)/(bottom-top));
+    range[j]=[value(Math.max(y,e.offsetY)),value(Math.min(y,e.offsetY))];
+   }
+  }
+  historyTime.push(scope);pin(false);reframe({...scope,a,b,range});pos=atTime((a+b)/2);
+ };
  cv.onkeydown=e=>{
   if(e.key==='Escape')pin(false);
-  const dir={ArrowLeft:-1,ArrowRight:1,Home:-10000,End:10000}[e.key];
+  const dir={ArrowLeft:-1,ArrowRight:1,Home:-Infinity,End:Infinity}[e.key];
   if(dir){e.preventDefault();pin(true);set((time?pos:fpos)+dir*(e.shiftKey?10:1))}
  };
  const box=cv.closest('.plot');
@@ -349,13 +502,14 @@ function updateDetail(pt){
  if(!detail.open)return;
  const plan=plans[kind],k=pt.k;
  $('#diagramStage').innerHTML=$('#stage').innerHTML;
- slider.max=data.time.length*cycles-1;slider.value=pos;
- slider.style.setProperty('--pct',100*pos/Number(slider.max)+'%');
- $('#prevPoint').disabled=!pos;$('#nextPoint').disabled=pos===Number(slider.max);
+ slider.min=scope.first;slider.max=scope.last;slider.value=pos;
+ slider.style.setProperty('--pct',100*(pos-scope.first)/Math.max(1,scope.last-scope.first)+'%');
+ $('#prevPoint').disabled=pos===scope.first;$('#nextPoint').disabled=pos===Number(slider.max);
  $('#instant').textContent=fmt(pt.us,5)+' µs';
  if(data.closed){$('#readings').innerHTML=math('D '+fmt(data.aux[k],4)+' %　·　I '+fmt(data.i[k],5)+' A　·　Vo '+fmt(data.v[k],5)+' V');return}
  $('#readings').innerHTML=math([(plan.aux||(data.sc?'Vf':'Vsw'))+' '+compact(data.aux[k],5)+' V',
   (plan.current||(data.sc?'If':'iL'))+' '+compact(data.i[k],5)+' A',
+  ...(data.is?['副边 '+compact(data.is[k],5)+' A','Vcr '+compact(data.vcr[k],5)+' V']:[]),
   (plan.wave||'Vo')+' '+compact(data.v[k],6)+' V'].join('　·　'));
 }
 $('#inspect').onclick=$('#circuitView').onclick=()=>{
@@ -385,11 +539,12 @@ $('#export').onclick=()=>{
  if(data.closed)return feedbackCSV();
  const config=plan.fields?plan.fields.map(f=>f[1]+'_'+f[2]):['Vin_V','fs_kHz','D_pct',data.sc?'Cf_uF':'L_uH','Co_uF','R_ohm','Rs_mohm'];
  const csv=[['topology','response',...config].join(','),[kind,plan.bode||tf.value,...params].join(','),'',
- plan.model?'time_us,state,'+(plan.aux||'Vsw')+'_V,'+(plan.current||'iL')+'_A,'+(plan.wave||'Vo')+'_V'+(plan.wave?'':',dVo_mV'):'time_us,phase,'+(data.sc?'Vfly_V,Ifly_A':'Vsw_V,iL_A')+',Vo_V,dVo_mV'];
- for(let j=0;j<data.time.length*cycles;j++){
+ data.is?'time_us,state,Vab_V,ir_A,Vs_V,im_A,is_A,Vcr_V':data.tank?'time_us,state,FHA_V1_V,FHA_ir_A,FHA_Vs_V':plan.model?'time_us,state,'+(plan.aux||'Vsw')+'_V,'+(plan.current||'iL')+'_A,'+(plan.wave||'Vo')+'_V'+(plan.wave?'':',dVo_mV'):'time_us,phase,'+(data.sc?'Vfly_V,Ifly_A':'Vsw_V,iL_A')+',Vo_V,dVo_mV'];
+ for(let j=scope.first;j<=scope.last;j++){
   const {k,on,us}=readPoint(j);
   const tag=data.extra?data.stage[k]:on?1:2;
   const row=[us,tag,data.aux[k],data.i[k],data.v[k]];
+  if(data.is)row.push(data.im[k],data.is[k],data.vcr[k]);
   if(!plan.wave)row.push(1000*(data.v[k]-data.out));
   csv.push(row.join(','));
  }
@@ -492,7 +647,7 @@ all('[data-loop]').forEach(b=>b.onclick=()=>{
  const next=+b.dataset.loop;
  if(next===order)return;
  const old=params.slice(),dirty=changed,oldPreset=preset.value;
- order=next;loopView.value='loop';spanSelect.value='0';
+ scope=null;order=next;loopView.value='loop';spanSelect.value='0';
  topology(kind,old);preset.value=oldPreset;changed=dirty;updateHash();
 });
 all('[data-page]').forEach(b=>b.onclick=()=>editPage(+b.dataset.page===1));
@@ -500,7 +655,8 @@ $('#retune').onclick=()=>{
  const step=parts[6];parts=FB.preset(kind,params,order);parts[6]=step;
  buildComponents();editPage(true);changed=true;schedule(true);
 };
-loopView.onchange=spanSelect.onchange=()=>schedule(true);
+loopView.onchange=()=>schedule(true);
+spanSelect.onchange=()=>{scope=null;schedule(true)};
 all('.formulaJump').forEach(b=>b.onclick=()=>{
  if($('.expanded'))$('.expanded .zoom').click();
  $('#analysis').scrollIntoView({block:'start'});
@@ -669,7 +825,11 @@ function fromHash(){
  if(advanced)strategy=['voltage','avg','peak','cot','hys','v2'].includes(control)?control:'peak';
  const type=advanced?comp:mode;
  order=loopIds.includes(key)&&['2','3'].includes(type)?+type:0;
- topology(keys.includes(key)?key:'buck');
+ if(key==='llc'&&mode==='study'){
+  const ratio=Number(control);
+  topology('llc',PowerModel.studyLLC(ratio>=.2&&ratio<=2?ratio:.8));
+  changed=true;preset.add(new Option('基础知识 07 · 对照工况','3'));preset.value='3';
+ }else topology(keys.includes(key)?key:'buck');
 }
 window.addEventListener('hashchange',fromHash);
 fromHash();

@@ -127,7 +127,9 @@ function chart(i){
  let v=lo+(hi-lo)*k/4,t=a+(b-a)*k/4;
  plot+='<path d="M68 '+Y(v)+'H414 M'+X(t)+' 46V222" stroke="#d1e0eb"/>'+txt(59,Y(v)+5,fmt(v),'end')+txt(X(t),244,fmt(t))}
  plot+='<polyline points="'+pts.map((x,k)=>X(x)+','+Y(values[k])).join(' ')+'" stroke="#155fa4" stroke-width="2.6" fill="none"/>';
+ if(i===7)host.insertAdjacentHTML('beforeend','<a class="studyTank" target="_blank" rel="noopener">带入当前频率，对照全桥 LLC 开关波形 ↗</a>');
  input.oninput=()=>{let x=+input.value,y=f(x);
+ if(i===7)host.querySelector('.studyTank').href='/topics/lab/#llc/study/'+x;
  host.querySelector('.compare').innerHTML=compare(i,x,y);
  if(i===1){
   let path='',t=1.8*x;

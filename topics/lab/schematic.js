@@ -7,7 +7,7 @@ window.labSymbols=(()=>{
  const products={zI:['z','I'],Ls:['L','s'],Lms:['Lm','s'],qE:['q','E'],bI:['b','I'],bIr:['b','I','r'],bU:['b','U'],
   Rq:['R','q'],RqI:['R','q','I'],LCo:['L','Co'],LmCo:['Lm','Co'],rCo:['r','Co'],AF:['A','F']};
  const single=/^[ABCDEHIKLNPRSTUFWXYabfkmnqrstxzαβφωθλΦΓ]$/;
- const indexed=/^(?:Ma|M[12]|Ki|T(?:on|s)|R[si]|G[ks]|H(?:0|hold|k)|V(?:lo|hi)|Iavg|[RCLQSDV][0-9]+|[RCL][ABC]|Q[HL]|[RS]f|Dr|V(?:in|o|ref|c|m|sw|f|cx|p|s|ab|an|ds|bus|gs)|I(?:trip|lim|f|d)|i(?:L\d*|m|r|k)|C[oxrsf]|L[rmk]|N[psr]|G[cd]|f[sc0-9]|t[dr]|ω[zp]\d*|s_[zp]|φ\d+)$/;
+ const indexed=/^(?:Ma|M[12]|Ki|T(?:on|s)|R[si]|G[ks]|H(?:0|hold|k)|V(?:lo|hi)|Iavg|[RCLQSDV][0-9]+|[RCL][ABC]|Q[HL]|[RS]f|Dr|V(?:cr|in|o|ref|c|m|sw|f|cx|p|s|ab|an|ds|bus|gs)|I(?:trip|lim|f|d)|i(?:L\d*|m|r|k|s)|C[oxrsf]|L[rmk]|N[psr]|G[cd]|f[sc0-9]|t[dr]|ω[zp]\d*|s_[zp]|φ\d+)$/;
  function split(word){
   if(units.has(word))return null;
   const plain=word.replace(/[₀₁₂₃]/g,c=>String(c.charCodeAt(0)-0x2080));
@@ -301,7 +301,7 @@ window.drawCircuit=function(host,id){
    coil(sec,sec+84,a,'L2');passive('C',sec+84,a,left,a,'C2');
   }else wire(sec,a,left);
   dot(left,a);dot(right,b);cross(sec,b,right,left);
-  const sign=s=>tank?Math.sign(s.v):polarity(s);
+  const sign=s=>tank?Math.sign(s.sec):polarity(s);
   for(let j=0;j<2;j++){
    const top=dab?bit(2+j):s=>sign(s)===(j?-1:1);
    const bottom=dab||!tank?s=>!top(s):s=>sign(s)===(j?1:-1);
@@ -312,7 +312,7 @@ window.drawCircuit=function(host,id){
   if(tank||dab)wire(right,y,out);
   else coil(right,out,y,'L');
   parallel(out,y,Y,out+71);width=out+114;
-  hint=dab?'原、副边各一座有源全桥 · Lk 为原边等效漏感':tank?'基波近似 · 副边整流按电压极性示意':'同步整流 · 零电压区间由副边下管等效续流';
+  hint=dab?'原、副边各一座有源全桥 · Lk 为原边等效漏感':tank?'全桥方波 · 按副边电流方向显示整流通路':'同步整流 · 零电压区间由副边下管等效续流';
  }
 
  function events(){
@@ -369,9 +369,9 @@ window.drawCircuit=function(host,id){
  const s={};
  let previous='';
  return (on,o,k)=>{
-  s.on=on;s.t=o.time[k];s.v=o.v[k];s.aux=o.aux[k];s.bits=o.drive?.[k]||0;
+  s.on=on;s.t=o.time[k];s.v=o.v[k];s.sec=o.is?o.is[k]:0;s.aux=o.aux[k];s.bits=o.drive?.[k]||0;
   s.stage=o.extra?o.stage[k]:id==='sc'?(on?'φ1 · 串联充电':'φ2 · 并联放电'):(on?'S1 导通':'S2 导通');
-  const key=s.stage+'/'+s.bits+'/'+Math.sign(s.v)+'/'+(s.t>=20);
+  const key=s.stage+'/'+s.bits+'/'+Math.sign(s.sec)+'/'+Math.sign(s.v)+'/'+(s.t>=20);
   if(key===previous)return;
   previous=key;badge.innerHTML=labSymbols.html(s.stage);
   const names=[];

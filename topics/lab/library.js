@@ -40,11 +40,18 @@ for(const [id,name,base,desc] of [
  add(id,3,name,'isolate',f,base,desc+(bi?'每周期两次整流脉冲，L 为副边滤波电感。':'')+'理想变压器和同步整流，不计算漏感尖峰或磁饱和。'+passive,{aux:'原边电压 Vp',current:id==='fly'?'励磁电流 im':'滤波电流 iL'});
 }
 for(const id of ['src','llc','cllc']){
- const f=[Vin,fs,['谐振电容','Cr','nF',10,300,1],['谐振电感','Lr','µH',5,150,1],turn,R,Rs];
+ const f=[Vin,[...fs.slice(0,5),.001],['谐振电容','Cr','nF',10,300,1],['谐振电感','Lr','µH',5,150,1],turn,R,Rs];
+ if(id==='llc'){
+  f[1][3]=20;f[5]=[...R.slice(0,5),.0001];
+ }
  const a=[200,130,47,33,.25,12,100];
- if(id!=='src'){f.push(['励磁电感','Lm','µH',30,900,5]);a.push(180)}
+ if(id!=='src'){f.push(['励磁电感','Lm','µH',30,900,1]);a.push(id==='llc'?132:180)}
  if(id==='cllc'){f.push(['折算电感','L₂′','µH',5,150,1],['折算电容','C₂′','nF',10,300,1]);a.push(33,47)}
- add(id,4,id.toUpperCase()+' 谐振','tank',f,a,'基波近似（FHA），全桥方波仅取基波，副边整流和阻性负载折算为交流电阻。显示副边交流电压和原边谐振电流，不预测直流纹波、ZVS 或开关尖峰。CLLC 副边谐振参数已折算到原边。',{aux:'桥压基波 V₁',current:'谐振电流 ir',wave:'副边电压 Vs',bode:'谐振腔增益'});
+ if(id==='llc'){a[4]=.5;a[5]=16}
+ add(id,4,id.toUpperCase()+' 谐振','tank',f,a,'时域按全桥方波、理想整流桥及大输出电容求周期稳态，忽略死区、器件寄生参数与输出纹波。副边电流按交流侧带符号显示。Bode 图采用基波近似（FHA），含匝比与串联损耗。CLLC 副边谐振参数折算到原边。不能据此判断实际 ZVS。',{aux:'全桥电压 Vab',current:'谐振电流 ir',wave:'副边电压 Vs',bode:'基波增益 · FHA'});
+ const fr=1000/(2*Math.PI*Math.sqrt(a[2]*a[3]/1000));
+ P[id].sets=[.8,1,1.2].map((ratio,j)=>[['欠谐振','串联谐振附近','过谐振'][j]+' · '+ratio+' 倍',a[0],+(ratio*fr).toFixed(3),...a.slice(2)]);
+
 }
 for(const up of [false,true])add(up?'bidirUp':'bidirDown',5,up?'双向 DC/DC · 放电升压':'双向 DC/DC · 充电降压','port',D,[up?24:48,100,50,68,220,6,45],'非隔离双向半桥。输入为送能端，接收端用电阻等效；切换方向会交换端口，电流沿能量传输方向为正。'+passive,{stepUp:up});
 for(const id of ['sps','eps','dps','tps']){
@@ -282,6 +289,102 @@ function diode(o,p,alloc){
   z[0]=h*a/(a*a+b*b);z[1]=-h*b/(a*a+b*b);
  });
 }
+// Normalized half-cycle shooting. u=+1, time in 1/wr, i in Vin/Zr.
+// is is the primary-referred rectifier current, M = Vo/(n Vin).
+// Enforce half-wave antisymmetry and zero mean output capacitor current.
+function rectified(o,p,X,Y,alloc){
+ const [vin,fs,cr,l,n,r,res,lm,l2,c2]=p;
+ const {fn,zr}=o.tank, R=r/(n*n*zr),rho=res/1000/zr;
+ const k=lm?l/lm:0,b=l2?l2/l:0,c=c2?cr/c2:0;
+ const H=Math.PI/fn,N=Math.min(2048,Math.max(1792,Math.ceil(H*90))),h=H/N;
+ const B=h/(1+h*rho/2+h*h/4),D=B+h*k,F=1/(1/D+b/h+h*c/4);
+ const A=4*zr/Math.PI,G=8*R/Math.PI**2;
+ const initial=[A*X[1],-A*X[0]/fn,4*Y[1]/(Math.PI*n*G),-4*c*Y[0]/(Math.PI*n*G*fn),Math.hypot(...Y)/n];
+ const scales=initial.map(x=>Math.max(1,Math.abs(x)));
+ const sI=vin/zr;
+ function residual(x,save=false){
+  let [i,v,j,w,m]=x,q=0,loss=0,pin=0,off=0;
+  const emit=(u,t)=>{
+   const idx=u+N+1;
+   const vp=Math.abs(j)>1e-9?Math.sign(j)*m:(1-v-rho*i)/(1+k)-w;
+   for(const a of [u,idx]){
+    const sign=a===u?1:-1;
+    o.time[a]=(t+(sign<0?1:0))*o.t/2;
+    o.gate[a]=+(sign>0);o.aux[a]=sign*vin;o.i[a]=sign*i*sI;
+    o.im[a]=sign*(i-j)*sI;o.is[a]=sign*j*sI/n;
+    o.vcr[a]=sign*v*vin;o.v[a]=sign*n*vin*Math.max(-m,Math.min(m,vp));
+    o.stage[a]=(sign>0?'正半周':'负半周')+(Math.abs(j)<1e-9?' · 整流截止':sign*j>0?' · 正向整流':' · 反向整流');
+   }
+  };
+  for(let a=0;a<N;a++){
+   if(save)emit(a,a/N);
+   // Trapezoidal companion circuits. Solve the ideal bridge complementarity
+   // constraint: clamp to +/-M in conduction, otherwise set next is to zero.
+   const di=B*(1-v-rho*i),vp0=(j+di)/D;
+   const free=vp0-w+(b/h-h*c/4)*j;
+   const j1=F*(free>m?free-m:free< -m?free+m:0);
+   const i1=i+di-B*(vp0-j1/D);
+   if(!j1&&!j)off++;
+   v+=h*(i+i1)/2;w+=h*c*(j+j1)/2;
+   q+=(Math.abs(j)+Math.abs(j1))/2;
+   pin+=(i+i1)/2;loss+=rho*((i+i1)/2)**2;
+   i=i1;j=j1;
+  }
+  if(save){
+   emit(N,1);
+   Object.assign(o.tank,{off:off/N,pin:pin/N*vin*sI,loss:loss/N*vin*sI,M:m});
+  }
+  return [i+x[0],v+x[1],j+x[2],w+x[3],(m-R*q/N)/Math.max(1,R)];
+ }
+ const norm=a=>Math.max(...a.map(Math.abs));
+ function shoot(start){
+  let x=start;
+  for(let iter=0;iter<22;iter++){
+   const err=residual(x),size=norm(err);
+   if(size<2e-9&&x[4]>0)return x;
+   const mat=err.map((e,j)=>[0,0,0,0,0,-e]);
+   for(let j=0;j<5;j++){
+    const z=x.slice(),eps=scales[j]*1e-7;z[j]+=eps;
+    residual(z).forEach((v,i)=>mat[i][j]=(v-err[i])/eps);
+   }
+   for(let j=0;j<5;j++){
+    let best=j;
+    for(let i=j+1;i<5;i++)if(Math.abs(mat[i][j])>Math.abs(mat[best][j]))best=i;
+    [mat[j],mat[best]]=[mat[best],mat[j]];
+    const pivot=mat[j][j];if(Math.abs(pivot)<1e-13)return;
+    for(let k=j;k<=5;k++)mat[j][k]/=pivot;
+    for(let i=0;i<5;i++)if(i!==j){
+     const a=mat[i][j];for(let k=j;k<=5;k++)mat[i][k]-=a*mat[j][k];
+    }
+   }
+   let step=1;
+   for(;step>1e-6;step/=2){
+    const z=x.map((v,j)=>v+step*mat[j][5]);
+    if(z[4]>0&&norm(residual(z))<size){x=z;break}
+   }
+   if(step<=1e-6)return;
+  }
+ }
+ const x=shoot(initial)||shoot([0,0,0,0,.1])||shoot([0,0,0,0,1]);
+ if(!x)return false;
+ const len=2*(N+1)+1;alloc(len);
+ o.im=vec(len);o.is=vec(len);o.vcr=vec(len);
+ residual(x,true);
+ // Store both limits at the final switching edge, as at T/2.
+ for(const a of [o.gate,o.stage,o.aux,o.i,o.im,o.is,o.vcr,o.v])a[len-1]=a[0];
+ o.time[len-1]=o.t;
+ o.out=x[4]*vin*n;o.io=o.out/r;
+ const err=Math.abs(o.tank.pin-o.tank.loss-o.out*o.io)/Math.max(1e-9,o.out*o.io);
+ o.tank.error=err;
+ return err<.02;
+}
+function gainLLC(f,k,q){
+ return f>0?1/Math.hypot(1+(1-1/(f*f))/k,q*(f-1/f)):0;
+}
+core.gainLLC=gainLLC;
+// Basics 07 and interview 29–31. n=0.5, Rac=20 ohms for Q=.5.
+core.studyLLC=x=>[200,+(x*1000/T).toFixed(3),100,10,.5,+(5*Math.PI**2/8).toFixed(4),100,50];
+
 function tank(o,id,p,alloc){
  const [vin,fs,cr,l,n,r,res,lm,l2,c2]=p,ra=8*r/(Math.PI*n)**2;
  // Primary-side impedances with a referred secondary branch.
@@ -298,8 +401,16 @@ function tank(o,id,p,alloc){
  }
  sweep(o,1000,3e6,ac);
  ac(fs*1000,Y);
- o.t=1000/fs;o.out=vin*Math.hypot(...Y);o.io=o.out/r;
- o.note='FHA · 串联谐振 '+(1000/T/Math.sqrt(l*cr/1000)).toFixed(1)+' kHz';
+ const fr=1000/T/Math.sqrt(l*cr/1000),zr=Math.sqrt(1000*l/cr);
+ o.tank={fr,fn:fs/fr,zr,q:zr/ra,lambda:(lm||0)/l,fha:Math.hypot(...Y)/n};
+ o.t=1000/fs;
+ if(rectified(o,p,X,Y,alloc)){
+  o.note='开关稳态 · '+(Math.abs(fs/fr-1)<.00002?'接近串联谐振':fs<fr?'欠谐振':'过谐振')+' · 串联谐振 '+fr.toFixed(3)+' kHz';
+  return;
+ }
+ o.im=o.is=o.vcr=null;
+ o.out=vin*Math.hypot(...Y);o.io=o.out/r;
+ o.note='开关解未收敛，仅显示 FHA · 串联谐振 '+(1000/T/Math.sqrt(l*cr/1000)).toFixed(1)+' kHz';
  alloc(513);
  for(let j=0;j<=512;j++){
   const w=T*j/512,a=4*vin/Math.PI*Math.sin(w),b=4*vin/Math.PI*Math.cos(w);

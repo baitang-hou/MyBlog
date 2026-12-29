@@ -8,12 +8,12 @@
 <title>仿真实验室 · Deane</title>
 <link rel="icon" href="data:,">
 <style>@view-transition{navigation:auto}</style>
-<link rel="stylesheet" href="./lab.css?v=nmos1">
+<link rel="stylesheet" href="./lab.css?v=scope6">
 <script defer src="./model.js"></script>
-<script defer src="./library.js?v=loop1"></script>
+<script defer src="./library.js?v=scope6"></script>
 <script defer src="./feedback.js?v=loop1"></script>
-<script defer src="./schematic.js?v=nmos1"></script>
-<script defer src="./lab.js?v=read1"></script>
+<script defer src="./schematic.js?v=scope6"></script>
+<script defer src="./lab.js?v=scope6"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -78,9 +78,11 @@
     <section class="panel plot" id="timePlot">
      <div class="headline"><h2><svg><use href="#scope"/></svg><span id="waveTitle">时域波形</span></h2><div class="opts">
       <select id="window" class="closedOnly" aria-label="阶跃观测时长"><option value="0">自动时窗</option><option value="1">1 ms</option><option value="5">5 ms</option><option value="20">20 ms</option><option value="100">100 ms</option><option value="300">300 ms</option></select>
-      <select aria-label="显示周期数" id="periods"><option value="1">1 周期</option><option selected value="3">3 周期</option><option value="5">5 周期</option></select>
+      <select aria-label="显示周期数" id="periods"><option value="1">定格 1 周期</option><option selected value="3">定格 3 周期</option><option value="5">定格 5 周期</option></select>
       <button class="zoom" aria-label="展开时域波形"><svg><use href="#full"/></svg></button></div>
      </div>
+     <div class="axisTools"><span id="axisState"></span><button id="undoTime" hidden>上一级</button><button id="fitTime" title="以当前参数重新设置时间与纵轴范围">适配坐标</button></div>
+     <div id="tankTools" hidden><div id="ratioButtons"></div><div id="tankNote"></div></div>
      <div class="graph"><canvas id="time" tabindex="0" aria-label="时域波形，鼠标移入或使用左右方向键逐点查看"></canvas></div>
      <div class="ruler"><button aria-label="上一时间点">‹</button><output id="timeValue"></output><button aria-label="下一时间点">›</button><span id="point"></span></div>
     </section>
@@ -96,6 +98,17 @@
    </div>
   </div>
  </div>
+ <section class="panel" id="tankPanel" hidden>
+  <div><h2>全桥 LLC · 电压增益特性</h2><div id="gainPlot"></div><div id="gainLegend"></div></div>
+  <div class="gainRead"><strong>当前工作点</strong><div id="gainPoint"></div>
+  <p>Ⅰ 区在串联谐振频率以上。低于该频率时，虚线右侧为感性的 Ⅱ 区，左侧为容性的 Ⅲ 区。虚线表示输入阻抗的虚部为零。感性只是实现零电压开通的条件之一。</p>
+  <details><summary>教材图 8.28 · 公式与假设</summary>
+  <p>阮新波《电力电子技术》第 8 章，式（8.78）、（8.80）。取匝比 n 为副边匝数与原边匝数之比。教材图中 λ 为 4，调节励磁电感可改变曲线族。</p>
+  <math display="block"><mi>M</mi><mo>=</mo><mfrac><msub><mi>V</mi><mtext>o</mtext></msub><mrow><mi>n</mi><msub><mi>V</mi><mtext>in</mtext></msub></mrow></mfrac><mo>,</mo><mspace width=".6em"/><mi>x</mi><mo>=</mo><mfrac><msub><mi>f</mi><mtext>s</mtext></msub><msub><mi>f</mi><mtext>r</mtext></msub></mfrac><mo>,</mo><mspace width=".6em"/><mi>λ</mi><mo>=</mo><mfrac><msub><mi>L</mi><mtext>m</mtext></msub><msub><mi>L</mi><mtext>r</mtext></msub></mfrac></math>
+  <math display="block"><mi>Q</mi><mo>=</mo><msqrt><mfrac><msub><mi>L</mi><mtext>r</mtext></msub><msub><mi>C</mi><mtext>r</mtext></msub></mfrac></msqrt><mo>·</mo><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup><msup><mi>n</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>R</mi></mrow></mfrac></math>
+  <math display="block"><mi>M</mi><mo>≈</mo><mfrac><mn>1</mn><msqrt><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><mi>λ</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></msqrt></mfrac></math>
+  </details></div>
+ </section>
  <section id="analysis" class="panel closedOnly">
   <div class="headline"><h2>零极点与公式</h2><button id="toPlots">返回波形 ↑</button></div>
   <div id="marks"></div>
@@ -130,10 +143,10 @@
  <div class="headline"><h2>模型与读图说明</h2><button id="dismiss" aria-label="关闭">×</button></div>
  <h3 id="modelName"></h3>
  <p id="description"></p>
- <h3>电路拓扑</h3><p>点击电路图可放大，拖动滑块查看各采样点。青色表示开关状态或整流导通示意，不代表电流方向。实心圆点表示导线相接，弧形跨线表示不相接。开关采用理想符号，串联损耗并入模型。谐振变换器按基波极性示意桥臂及整流状态，图中 Co 仅表示实际滤波位置。CLLC 的 L2、C2 在仿真中折算到原边。</p>
- <h3>读图与导出</h3><p>移动游标或轻触曲线读数，左右键逐点查看，Shift 加方向键跳 10 点。开关边沿可在同一时刻保留不同侧的采样值。重置恢复当前预设，导出包含时域采样、频点和模型参数。</p>
+ <h3>电路拓扑</h3><p>点击电路图可放大，拖动滑块查看各采样点。青色表示开关状态或整流导通示意，不代表电流方向。实心圆点表示导线相接，弧形跨线表示不相接。开关采用理想符号，串联损耗并入模型。谐振变换器按桥压与副边电流显示开关和整流状态，副边截止时整流管均不高亮。图中 Co 视为足够大，输出电压在周期内近似恒定。CLLC 的 L2、C2 在仿真中折算到原边。</p>
+ <h3>读图与导出</h3><p>时域坐标随首次载入确定，调参后保持不变。横向拖选可放大时间段，单行内框选还可放大该行幅值。“上一级”撤销放大，“适配坐标”按当前工况重新定标。移动游标或轻触曲线读数，左右键逐点查看，Shift 加方向键跳 10 点。开关边沿可在同一时刻保留不同侧的采样值。重置恢复当前预设，导出包含时域采样、频点和模型参数。</p>
  <h3>频率响应</h3><p id="explain"></p>
- <p id="freqHelp">601 个对数频点，幅值以电压比 1 V/V 为 0 dB，占空比响应按每单位占空比 1 V 为 0 dB。相位连续展开。图中没有反馈控制器，不能直接读取闭环稳定裕度。</p>
+ <p id="freqHelp">601 个对数频点，幅值以单位电压增益为 0 dB，占空比响应按每单位占空比 1 V 为 0 dB。相位连续展开。图中没有反馈控制器，不能直接读取闭环稳定裕度。</p>
  <h3>适用范围</h3><p id="limits">仅用于教学和比较，未模拟热极限、死区、漏感尖峰或寄生振铃。强制连续导通模型允许反向电流。除保护类的独立事件外，显示周期稳态。所有数值均为理想化模型计算结果，不作为实物设计额定值。</p>
 </dialog>
 </body></html>

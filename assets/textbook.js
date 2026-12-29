@@ -437,6 +437,7 @@ function diagram(host,id,old,initial=0){
    return
   }
   get('cycles').innerHTML='<div class="cyHead">'+(type==='gate'?'换流时序':'稳态波形')+'　<small>'+(type==='gate'?2:3)+' 个周期 · 各行独立标度</small></div>'+(type==='gate'?gateWave(phase===0):type==='tank'?tankWave(phase):timing(id===25?"dead":type,phase,id));
+  if(type==='tank')get('cycles').insertAdjacentHTML('beforeend','<a href="/topics/lab/#llc/study/1" target="_blank" rel="noopener">用相同的电感比和品质因数，对照全桥 LLC 开关波形 ↗</a>');
  }
  function playButton(){get('switchRow').querySelector('[data-play]').textContent=timer?'Ⅱ 暂停':'▷ 演示'}
  host.onclick=e=>{
