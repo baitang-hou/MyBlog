@@ -5,7 +5,7 @@ button,a,select,input{font:inherit;color:inherit;touch-action:manipulation}
 button,select,a{cursor:pointer}
 a{text-decoration:none}
 button,a,h1,h2,h3{margin:0;font-weight:700}
-button,a,h2,.headline,.opts,.topbuttons,.preset,.brand,.tools,.status,nav,.bar,.ruler,footer{display:flex;align-items:center}
+button,a,h2,.headline,.opts,.topbuttons,.preset,.brand,.tools,.status,#topologies,.bar,.ruler,footer{display:flex;align-items:center}
 button,a,h2,.opts{gap:8px}
 button,a{background:none;border:0;padding:0;justify-content:center;white-space:nowrap;transition:background .16s,color .16s}
 button:hover,a:hover{color:var(--blue)}
@@ -16,7 +16,7 @@ h2 svg{color:var(--blue);width:19px;height:19px}
 html{scrollbar-gutter:stable}
 .wrap{width:min(95%,1960px);margin:auto}
 @media(min-width:1180px) and (max-width:1480px){.wrap{width:97%}}
-header{background:#09172bc9;border-bottom:1px solid #243a54}
+.lab-toolbar{background:#09172bc9;border-bottom:1px solid #243a54}
 .bar,.tools,.headline,footer{justify-content:space-between;gap:10px}
 .bar{height:68px}
 .brand{gap:22px}
@@ -27,10 +27,10 @@ h1{font-size:1.25rem;padding-left:22px;border-left:1px solid #385171;letter-spac
 #export{border-radius:10px;color:#c4e1ff;background:#163456;border:1px solid #31547b;padding:9px 15px}
 #export:hover{background:#224a77}
 .tools{margin:19px 0}
-nav{gap:5px;background:#09172b;padding:4px;border:1px solid var(--edge);border-radius:14px}
-nav button{border-radius:10px;min-height:36px;padding:0 clamp(12px,1.6vw,29px);color:#afc1d9;font-size:1.0625rem}
-nav b{font-size:0.875rem;font-weight:600}
-nav button[aria-pressed=true]{background:linear-gradient(125deg,#376fdb,#245dbd);color:white;box-shadow:0 2px 8px #02081752,inset 0 1px #a0ccff66}
+#topologies{gap:5px;background:#09172b;padding:4px;border:1px solid var(--edge);border-radius:14px}
+#topologies button{border-radius:10px;min-height:36px;padding:0 clamp(12px,1.6vw,29px);color:#afc1d9;font-size:1.0625rem}
+#topologies b{font-size:0.875rem;font-weight:600}
+#topologies button[aria-pressed=true]{background:linear-gradient(125deg,#376fdb,#245dbd);color:white;box-shadow:0 2px 8px #02081752,inset 0 1px #a0ccff66}
 .preset{color:var(--muted);gap:12px;font-size:0.9375rem}
 select{background-color:#142842;border:1px solid #314966;border-radius:9px;padding:7px 8px;color:#d4e4fb;font-size:0.9375rem}
 .preset select{padding:9px 13px;min-width:202px;font-size:1rem}
@@ -122,12 +122,12 @@ body:has(.expanded){overflow:hidden}
  #fields{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:6px 16px;margin:4px 0}
  .entry{padding:4px}.entry input{width:44px}.entry span{min-width:20px}
  .field{min-height:60px;gap:3px}.field label i{display:none}.tools{margin:13px 0}
- nav button{font-size:0.9375rem;padding:0 11px}.preset select{min-width:0;padding:8px}
+ #topologies button{font-size:0.9375rem;padding:0 11px}.preset select{min-width:0;padding:8px}
  .metrics strong{font-size:23px}.bar{height:60px}
 }
 @media(max-width:760px){
  .tools{flex-direction:column;align-items:stretch}.preset{justify-content:space-between}.preset select{flex:1}
- nav button{flex:1;font-size:0.9375rem;padding:0 4px}nav{gap:0}
+ #topologies button{flex:1;font-size:0.9375rem;padding:0 4px}#topologies{gap:0}
  .brand{gap:10px}h1{font-size:1.0625rem;padding-left:10px}#brand{font-size:24px}
  .topbuttons{gap:12px}#export{padding:7px 10px}.topbuttons button,.topbuttons a{font-size:0.875rem;gap:5px}
  #fields{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -140,15 +140,15 @@ body:has(.expanded){overflow:hidden}
  #fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 17px}
  .controls{padding:12px}.field>div{gap:4px}.field label{font-size:0.875rem}.entry input{font-size:1rem;width:38px}.entry span{font-size:0.875rem}
  .metrics{grid-template-columns:1fr 1fr;gap:14px 22px;padding:16px 21px}.metrics strong{font-size:23px}
- .panel{border-radius:14px}.plot{padding:12px}.schema{padding-bottom:2px}nav b{display:none}
+ .panel{border-radius:14px}.plot{padding:12px}.schema{padding-bottom:2px}#topologies b{display:none}
  .plot.expanded{inset:1.5%}.ruler button{width:34px;height:32px}
- nav button{min-height:38px}input[type=range]{height:28px}
+ #topologies button{min-height:38px}input[type=range]{height:28px}
  .topbuttons a{font-size:0;gap:0}#stage{font-size:0.875rem}h2{font-size:1.0625rem}
 }
 @media(max-width:380px){
  .field>div{align-items:flex-start;flex-direction:column}.entry{width:100%;justify-content:space-between}.entry input{width:70%;text-align:left;padding-left:6px}
  .field label i{display:inline}.topbuttons{gap:8px}.topbuttons svg{display:none}.topbuttons a{font-size:0.875rem}
- nav button{font-size:0.875rem}#stage{padding:4px}.ruler span{font-size:0.875rem}
+ #topologies button{font-size:0.875rem}#stage{padding:4px}.ruler span{font-size:0.875rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .categories{display:flex;align-items:stretch;gap:clamp(14px,2.2vw,44px);border-bottom:1px solid var(--edge);padding-top:5px;flex-wrap:wrap}
@@ -156,8 +156,8 @@ body:has(.expanded){overflow:hidden}
 .categories button[aria-pressed=true],.categories button:hover{color:#88c9ff}
 .categories button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:5px;background:#62b1ff}
 .tools{margin:14px 0}
-nav{flex-wrap:wrap}
-nav button{font-size:1rem;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
+#topologies{flex-wrap:wrap}
+#topologies button{font-size:1rem;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
 .preset{white-space:nowrap}
 #summary{font-size:0.875rem;color:#a8bed8;line-height:1.6;padding-bottom:2px}
 #fields{grid-template-rows:none;grid-auto-rows:1fr}
@@ -170,12 +170,12 @@ nav button{font-size:1rem;padding:0 clamp(10px,1.1vw,20px);min-height:33px}
 .plot .headline{gap:5px}
 .entry input{width:46px}
 @media(max-width:1100px){.categories{gap:12px;justify-content:space-between}.categories button{font-size:0.9375rem}.field label i{display:none}.opts select{max-width:120px}}
-@media(max-width:980px){.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.categories button{min-height:36px}.entry input{width:40px}.preset select{max-width:165px}.tools{gap:8px}nav button{padding:0 8px;font-size:0.9375rem}}
-@media(max-width:760px){.preset select{max-width:none}.categories button{font-size:0.875rem}.tools{margin:12px 0}nav button{font-size:0.875rem;min-height:34px}#circuitView{min-height:135px}#stage{font-size:0.875rem}.field label i{display:none}}
+@media(max-width:980px){.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.categories button{min-height:36px}.entry input{width:40px}.preset select{max-width:165px}.tools{gap:8px}#topologies button{padding:0 8px;font-size:0.9375rem}}
+@media(max-width:760px){.preset select{max-width:none}.categories button{font-size:0.875rem}.tools{margin:12px 0}#topologies button{font-size:0.875rem;min-height:34px}#circuitView{min-height:135px}#stage{font-size:0.875rem}.field label i{display:none}}
 @media(max-height:770px) and (min-width:981px){.bar{height:55px}.categories button{min-height:38px}.tools{margin:10px 0}.panel.plot{min-height:360px}.graph{min-height:310px}#circuitView{min-height:111px}.field{min-height:52px;gap:4px}.controls,.schema,.plot{padding:12px}}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:no-preference){
- header{view-transition-name:masthead}
+ .site-header{view-transition-name:masthead}
  ::view-transition-group(root),::view-transition-group(masthead){animation-duration:.33s;animation-timing-function:cubic-bezier(.25,.8,.25,1)}
  ::view-transition-old(root){animation:none;mix-blend-mode:normal}
  ::view-transition-new(root){animation:lab-arrive .33s cubic-bezier(.25,.8,.25,1) both;mix-blend-mode:normal}
@@ -398,11 +398,11 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
 #advanced.analog #proValues button{color:#ffca80;border:1px solid #39506b;border-radius:6px;padding:5px}
 #advanced.analog #proValues div:last-child{display:flex;justify-content:space-between;gap:3px}
 /* Keep large text and values legible at tablet and phone widths. */
-#loopBar,.categories,nav,.headline,.ruler,#sweepKey,.topbuttons{flex-wrap:wrap}
+#loopBar,.categories,#topologies,.headline,.ruler,#sweepKey,.topbuttons{flex-wrap:wrap}
 .bar{height:auto;min-height:66px;padding-block:9px}
 .topbuttons{row-gap:6px;justify-content:flex-end}
 .categories button{white-space:normal;line-height:1.35;padding:7px 2px}
-.tools nav{min-width:0}
+.tools #topologies{min-width:0}
 #drawing{min-height:clamp(195px,23vh,265px)}
 #drawing #circuitView svg{max-height:265px}
 #drawing #circuitView text{font-size:19px}
@@ -538,7 +538,7 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
  #advKnobs .field{gap:8px}
 }
 @media(min-width:1850px){
- .categories button,nav button,.controls label,#stage,.gainRead,.metrics span,.axisTools,.opts select,#tankNote,#summary,.topbuttons,.preset{font-size:1.0625rem}
+ .categories button,#topologies button,.controls label,#stage,.gainRead,.metrics span,.axisTools,.opts select,#tankNote,#summary,.topbuttons,.preset{font-size:1.0625rem}
  .axisTools button,#ratioButtons button,.ruler span,#gainLegend,.field label i,.metrics small,.entry span,#resetBtn{font-size:1rem}
  h2,.ruler output{font-size:1.1875rem}
  #gainLegend{gap:10px 28px}
@@ -556,3 +556,13 @@ var sub{font:normal .71em/0 var(--math);font-weight:inherit;position:relative;ve
  .metrics strong{font-size:clamp(30px,1.6vw,34px)}
  #detail[open]{width:min(1760px,92vw);height:min(1080px,90dvh)}
 }
+
+.lab-toolbar h1{padding:0;border:0;white-space:nowrap;font-size:1.2rem}
+.lab-toolbar .bar{height:auto;min-height:56px;padding-block:6px}
+@media(max-width:540px){
+ .lab-toolbar h1{font-size:1rem;letter-spacing:0}
+ .lab-toolbar .topbuttons{width:auto;gap:10px}
+ .lab-toolbar .bar{justify-content:space-between;min-height:48px}
+ .lab-toolbar .topbuttons :is(a,button){font-size:14px;min-height:32px}
+}
+@media(max-width:380px){.lab-toolbar #return{display:none}}

@@ -192,7 +192,7 @@ const groups=PowerModel.groups,keys=Object.keys(plans);
 const lastSelected=groups.map((_,j)=>keys.find(id=>plans[id].group===j));
 $('.categories').innerHTML=groups.map((name,j)=>`<button data-group="${j}">${name}</button>`).join('');
 $('.categories').onclick=e=>{const b=e.target.closest('button');if(b)select(lastSelected[b.dataset.group])};
-$('nav').onclick=e=>{const b=e.target.closest('[data-type]');if(b)select(b.dataset.type)};
+$('#topologies').onclick=e=>{const b=e.target.closest('[data-type]');if(b)select(b.dataset.type)};
 function select(id){
  if(!keys.includes(id))return;
  topology(id);updateHash();
@@ -203,7 +203,7 @@ function topology(id,keep){
  const plan=plans[id],group=plan.group;
  kind=id;lastSelected[group]=id;
  all('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.group===group)));
- $('nav').innerHTML=keys.filter(k=>plans[k].group===group).map(k=>`<button data-type="${k}" aria-pressed="${k===id}">${plans[k].name}</button>`).join('');
+ $('#topologies').innerHTML=keys.filter(k=>plans[k].group===group).map(k=>`<button data-type="${k}" aria-pressed="${k===id}">${plans[k].name}</button>`).join('');
  $('#title').textContent=plan.name;
  $('#modelName').textContent=plan.name;
  $('#description').textContent=plan.desc||(id==='sc'?'两相串并联模型。φ1 飞跨电容接于输入与输出之间，φ2 与输出并联。飞跨电流流入上极板为正。':'互补同步整流，允许反向电流。串联电阻为通路总电阻，反相输出按对地电压显示。');
@@ -557,7 +557,7 @@ function download(csv,name){
  const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 if(location.protocol==='file:'){
- $('#brand').href=$('#return').href='http://127.0.0.1:4176/topics/';
+ $('#return').href='http://127.0.0.1:4176/topics/';
 }
 
 const FB=PowerModel.feedback,loopSolve=FB.create(),loopIds=['buck','boost','inv','fly'];
@@ -673,7 +673,7 @@ symbols.format($('#analysis>p'));
 const frac=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 function equations(o){
  const g=o.g,c=o.c,L=induct(),fly=kind==='fly',up=kind==='boost',buck=kind==='buck',third=order===3;
- 
+
  const s1=third?' (1 + s/ωz2)':'',s2=third?' (1 + s/ωp2)':'';
  const eq=t=>`<div class="eq">${t.split(/(?<=，)|　/).map(part=>'<span>'+part.trim()+'</span>').join('')}</div>`;
  const panel=(key,name,t)=>`<section class="${o.view===key?'selected':''}"><h3>${name}</h3>${t}</section>`;
