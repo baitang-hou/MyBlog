@@ -171,7 +171,6 @@ function select(){
  menu.scrollTop=link.offsetTop-menu.clientHeight/2;
  $('backSec').disabled=n===1;$('nextSec').disabled=n===models.length;
  active.querySelector('.demo').append(panel);
- window.CourseReader.follow(active.querySelector('.demo'),true);
  panel.hidden=false;panel.scrollTop=0;
  $('diagramTitle').textContent=active.querySelectorAll('h3')[2].textContent.split('· ').pop();
  $('modelNote').textContent=m.note;

@@ -87,19 +87,10 @@
       <p><b>验证方法　</b>在同一个输入波形下先读空载值，再并上已知电阻读带载值。读数相差越大，说明测量回路对被测信号的影响越明显。</p>
       <h3>04　练习 · 怎样把读数偏低的幅度限制在 1% 以内？</h3>
       <details><summary>查看推导与答案</summary><p>内阻分走的电压至多占百分之一，仪表输入电阻至少为 99 kΩ。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>R</mi><mi>s</mi></msub><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></mfrac><mo>≤</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\frac{R_s}{R_s+R_{\rm in}}\leq0.01</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 1 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="55" data-short="地动仪实例" aria-controls="reader" aria-expanded="false">地动仪实例 · PDF 55</button>
-        
-         <button class="pageRef" data-book="analog" data-page="42" data-short="电压与电流" aria-controls="reader" aria-expanded="false">电压与电流 · PDF 42</button>
-        
-         <button class="pageRef" data-book="analog" data-page="47" data-short="测量工具" aria-controls="reader" aria-expanded="false">测量工具 · PDF 47</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c1">相关应用 · 电力电子 · 平均电流与有效值 →</a></p>
       <footer><a href="/buck/basics/">学科总览</a><a href="#c2">下一章 →</a></footer>
@@ -121,19 +112,10 @@
       <p><b>验证方法　</b>用同一个参考地比较空载和带载电压。两次电压之差除以电流变化量，就是这次负载变化下估出的等效内阻。</p>
       <h3>04　练习 · 把负载换成 2 Ω，检测器是否报警？</h3>
       <details><summary>查看推导与答案</summary><p>电流增至 1.8 A，端电压降至 3.6 V，低于门限。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mn>4.5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mn>1.8</mn><mtext> </mtext><mi mathvariant="normal">A</mi><mo>×</mo><mn>0.5</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">V_o=4.5\,\mathrm V-1.8\,\mathrm A\times0.5\,\Omega</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 2 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="77" data-short="电池保护器" aria-controls="reader" aria-expanded="false">电池保护器 · PDF 77</button>
-        
-         <button class="pageRef" data-book="analog" data-page="63" data-short="电池内阻" aria-controls="reader" aria-expanded="false">电池内阻 · PDF 63</button>
-        
-         <button class="pageRef" data-book="analog" data-page="75" data-short="输出功率测量" aria-controls="reader" aria-expanded="false">输出功率测量 · PDF 75</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c1">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c3">下一章 →</a></footer>
@@ -155,19 +137,10 @@
       <p><b>验证方法　</b>把电位器上端、下端和滑臂分别认清。滑臂在最下端时输出应为零，在最上端时应等于输入，先用这两个位置核对接线方向。</p>
       <h3>04　练习 · 滑臂移到距接地端四分之一处，输出多少？</h3>
       <details><summary>查看推导与答案</summary><p>下段与负载并联为 2 kΩ，上段为 7.5 kΩ。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mn>7.5</mn><mo>+</mo><mn>2</mn></mrow></mfrac><mtext> </mtext><mi mathvariant="normal">V</mi><mo>≈</mo><mn>0.211</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o=\frac{2}{7.5+2}\,\mathrm V\approx0.211\,\mathrm V</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 3 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="81" data-short="音量调节" aria-controls="reader" aria-expanded="false">音量调节 · PDF 81</button>
-        
-         <button class="pageRef" data-book="analog" data-page="88" data-short="电位器" aria-controls="reader" aria-expanded="false">电位器 · PDF 88</button>
-        
-         <button class="pageRef" data-book="analog" data-page="93" data-short="分压和分流" aria-controls="reader" aria-expanded="false">分压和分流 · PDF 93</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c2">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c4">下一章 →</a></footer>
@@ -189,21 +162,10 @@
       <p><b>验证方法　</b>切到时域波形。输入与输出频率相同，输出峰值提前出现。逐渐升高频率，输出幅度接近输入，峰值的时间差也会缩小。</p>
       <h3>04　练习 · 要把截止频率移到 5 Hz，电容需多大？</h3>
       <details><summary>查看推导与答案</summary><p>保持电阻不变，截止频率与电容成反比。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>R</mi><msub><mi>f</mi><mi>c</mi></msub></mrow></mfrac><mo>≈</mo><mn>3.18</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">F</mi></mrow></mrow><annotation encoding="application/x-tex">C=\frac{1}{2\pi Rf_c}\approx3.18\,\mathrm{\mu F}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 4 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="130" data-short="电子听诊器" aria-controls="reader" aria-expanded="false">电子听诊器 · PDF 130</button>
-        
-         <button class="pageRef" data-book="analog" data-page="119" data-short="RC 时间常数" aria-controls="reader" aria-expanded="false">RC 时间常数 · PDF 119</button>
-        
-         <button class="pageRef" data-book="analog" data-page="122" data-short="电容耦合" aria-controls="reader" aria-expanded="false">电容耦合 · PDF 122</button>
-        
-         <button class="pageRef" data-book="analog" data-page="126" data-short="无源滤波器" aria-controls="reader" aria-expanded="false">无源滤波器 · PDF 126</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c17">相关应用 · 电力电子 · 采样与数字电源 →</a></p>
       <footer><a href="#c3">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c5">下一章 →</a></footer>
@@ -225,19 +187,10 @@
       <p><b>验证方法　</b>比较两个谐振点时保持引线和探头位置不变。附加电容也会使频率降低，容易被误判为线圈电感增加。</p>
       <h3>04　练习 · 若测得频率升高到原来的 1.1 倍，电感变为多少？</h3>
       <details><summary>查看推导与答案</summary><p>电容不变，电感与频率平方成反比。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>100</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">H</mi></mrow></mrow><msup><mn>1.1</mn><mn>2</mn></msup></mfrac><mo>≈</mo><mn>82.64</mn><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">H</mi></mrow></mrow><annotation encoding="application/x-tex">L_1=\frac{100\,\mathrm{\mu H}}{1.1^2}\approx82.64\,\mathrm{\mu H}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 5 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="133" data-short="金属探测" aria-controls="reader" aria-expanded="false">金属探测 · PDF 133</button>
-        
-         <button class="pageRef" data-book="analog" data-page="144" data-short="LC 电路" aria-controls="reader" aria-expanded="false">LC 电路 · PDF 144</button>
-        
-         <button class="pageRef" data-book="analog" data-page="147" data-short="RLC 滤波器" aria-controls="reader" aria-expanded="false">RLC 滤波器 · PDF 147</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c7">相关应用 · 电力电子 · 谐振变换器 →</a></p>
       <footer><a href="#c4">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c6">下一章 →</a></footer>
@@ -259,19 +212,10 @@
       <p><b>验证方法　</b>切到时域波形，把频率从 1 kHz 调到 2 kHz。低于谐振点时电流超前电压，高于谐振点时电流滞后，谐振附近两者同相。</p>
       <h3>04　练习 · 总电阻加倍后，半功率带宽怎样变化？</h3>
       <details><summary>查看推导与答案</summary><p>中心频率不变，带宽加倍至约 318 Hz。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mfrac><mi>R</mi><mrow><mn>2</mn><mi>π</mi><mi>L</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">B=\frac{R}{2\pi L}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 6 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="176" data-short="品质因数" aria-controls="reader" aria-expanded="false">品质因数 · PDF 176</button>
-        
-         <button class="pageRef" data-book="analog" data-page="162" data-short="阻抗与电抗" aria-controls="reader" aria-expanded="false">阻抗与电抗 · PDF 162</button>
-        
-         <button class="pageRef" data-book="analog" data-page="166" data-short="复数分析" aria-controls="reader" aria-expanded="false">复数分析 · PDF 166</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c7">相关应用 · 电力电子 · 谐振变换器 →</a></p>
       <footer><a href="#c5">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c7">下一章 →</a></footer>
@@ -293,19 +237,10 @@
       <p><b>验证方法　</b>先看电阻两端的电压，再用欧姆定律反推 LED 电流。若电阻两端几乎没有压降，检查 LED 极性和供电。</p>
       <h3>04　练习 · 若正向压降降至 1.8 V，330 Ω 对应多大电流？</h3>
       <details><summary>查看推导与答案</summary><p>压降降低后，电阻分到更多电压。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>F</mi></msub><mo>=</mo><mfrac><mrow><mn>3.2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>330</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>≈</mo><mn>9.70</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_F=\frac{3.2\,\mathrm V}{330\,\Omega}\approx9.70\,\mathrm{mA}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 7 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="180" data-short="点亮 LED" aria-controls="reader" aria-expanded="false">点亮 LED · PDF 180</button>
-        
-         <button class="pageRef" data-book="analog" data-page="181" data-short="限流电阻" aria-controls="reader" aria-expanded="false">限流电阻 · PDF 181</button>
-        
-         <button class="pageRef" data-book="analog" data-page="188" data-short="伏安特性" aria-controls="reader" aria-expanded="false">伏安特性 · PDF 188</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c6">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c8">下一章 →</a></footer>
@@ -327,19 +262,10 @@
       <p><b>验证方法　</b>判断是否饱和时同时看集电极电流与集射电压。若基极电流继续增加而负载电流几乎不变，说明负载已限制电流。</p>
       <h3>04　练习 · 若把基极电阻增到 22 kΩ，还会饱和吗？</h3>
       <details><summary>查看推导与答案</summary><p>放大区估算约 7.09 mA，小于上限，集电极电压约 1.67 V。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>=</mo><mn>60</mn><mfrac><mrow><mn>2.6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>22</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_C=60\frac{2.6\,\mathrm V}{22\,\mathrm{k\Omega}}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 8 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="246" data-short="光控报警器" aria-controls="reader" aria-expanded="false">光控报警器 · PDF 246</button>
-        
-         <button class="pageRef" data-book="analog" data-page="238" data-short="三极管开关" aria-controls="reader" aria-expanded="false">三极管开关 · PDF 238</button>
-        
-         <button class="pageRef" data-book="analog" data-page="243" data-short="电流控制" aria-controls="reader" aria-expanded="false">电流控制 · PDF 243</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c7">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c9">下一章 →</a></footer>
@@ -361,19 +287,10 @@
       <p><b>验证方法　</b>先用发射极电压核对发射极电流，再看集电极电位。两者之差才是集射电压。分压点电压不能直接当作发射极电压。</p>
       <h3>04　练习 · 上方改为 68 kΩ，重新估算工作点。</h3>
       <details><summary>查看推导与答案</summary><p>基极电流约为 7.64 μA，集电极电流约为 0.764 mA。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>C</mi><mi>E</mi></mrow></msub><mo>≈</mo><mn>8.71</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_{CE}\approx8.71\,\mathrm V</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 9 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="268" data-short="偏置电路" aria-controls="reader" aria-expanded="false">偏置电路 · PDF 268</button>
-        
-         <button class="pageRef" data-book="analog" data-page="248" data-short="温度监测" aria-controls="reader" aria-expanded="false">温度监测 · PDF 248</button>
-        
-         <button class="pageRef" data-book="analog" data-page="254" data-short="静态工作点" aria-controls="reader" aria-expanded="false">静态工作点 · PDF 254</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c8">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c10">下一章 →</a></footer>
@@ -395,19 +312,10 @@
       <p><b>验证方法　</b>时域图把直流静态值扣掉了。对齐时间轴看输入正峰对应的输出负峰，再用两者幅值之比核对增益。</p>
       <h3>04　练习 · 下一级输入电阻改为 8.8 kΩ，输出峰值是多少？</h3>
       <details><summary>查看推导与答案</summary><p>并联等效电阻为 1.76 kΩ，增益为负。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">k</mi></mrow></mrow></msub><mo>=</mo><mn>352</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_{o,\rm pk}=352\,\mathrm{mV}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 10 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="323" data-short="收音机实例" aria-controls="reader" aria-expanded="false">收音机实例 · PDF 323</button>
-        
-         <button class="pageRef" data-book="analog" data-page="289" data-short="共射放大" aria-controls="reader" aria-expanded="false">共射放大 · PDF 289</button>
-        
-         <button class="pageRef" data-book="analog" data-page="294" data-short="共射进阶" aria-controls="reader" aria-expanded="false">共射进阶 · PDF 294</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c9">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c11">下一章 →</a></footer>
@@ -429,19 +337,10 @@
       <p><b>验证方法　</b>真扬声器含线圈，阻抗随频率变化。若改用纯电阻作为等效负载，才可以直接用电压有效值的平方除以阻值。</p>
       <h3>04　练习 · 若电流峰值只能达到 0.3 A，接 4 Ω 时正弦功率有多大？</h3>
       <details><summary>查看推导与答案</summary><p>最大无削顶电压峰值为 1.2 V。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msup><mn>0.3</mn><mn>2</mn></msup><mo>×</mo><mn>4</mn></mrow><mn>2</mn></mfrac><mtext> </mtext><mi mathvariant="normal">W</mi><mo>=</mo><mn>0.18</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_L=\frac{0.3^2\times4}{2}\,\mathrm W=0.18\,\mathrm W</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 11 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="359" data-short="手持扩音器" aria-controls="reader" aria-expanded="false">手持扩音器 · PDF 359</button>
-        
-         <button class="pageRef" data-book="analog" data-page="330" data-short="扬声器" aria-controls="reader" aria-expanded="false">扬声器 · PDF 330</button>
-        
-         <button class="pageRef" data-book="analog" data-page="343" data-short="AB 类放大" aria-controls="reader" aria-expanded="false">AB 类放大 · PDF 343</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c10">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c12">下一章 →</a></footer>
@@ -463,19 +362,10 @@
       <p><b>验证方法　</b>图中的电机电压取上端减下端。若只看开关管漏极对地电压，看到的是互补的波形，容易把占空比判断反了。</p>
       <h3>04　练习 · 若续流二极管压降为 0.6 V，其他条件不变，平均端电压是多少？</h3>
       <details><summary>查看推导与答案</summary><p>续流阶段电机下端比上端高 0.6 V。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo stretchy="true">‾</mo></mover><mi>M</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>4.8</mn><mo>−</mo><mn>0.36</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>4.44</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\overline V_M=(4.8-0.36)\,\mathrm V=4.44\,\mathrm V</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 12 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="386" data-short="直流电机控制" aria-controls="reader" aria-expanded="false">直流电机控制 · PDF 386</button>
-        
-         <button class="pageRef" data-book="analog" data-page="374" data-short="MOSFET" aria-controls="reader" aria-expanded="false">MOSFET · PDF 374</button>
-        
-         <button class="pageRef" data-book="analog" data-page="381" data-short="场效应管开关" aria-controls="reader" aria-expanded="false">场效应管开关 · PDF 381</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c4">相关应用 · 电力电子 · Buck 电感续流 →</a></p>
       <footer><a href="#c11">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c13">下一章 →</a></footer>
@@ -497,19 +387,10 @@
       <p><b>验证方法　</b>把输入和输出的峰值时刻对齐。跟随器与共射放大器的反相特性不同，换成更轻的负载时，峰值差会减小。</p>
       <h3>04　练习 · 断开负载后，电压增益是多少？</h3>
       <details><summary>查看推导与答案</summary><p>只保留 1 kΩ 源极电阻。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>≈</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">A_v=\frac{5}{6}\approx0.833</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 13 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="397" data-short="共漏放大器" aria-controls="reader" aria-expanded="false">共漏放大器 · PDF 397</button>
-        
-         <button class="pageRef" data-book="analog" data-page="390" data-short="场效应管放大" aria-controls="reader" aria-expanded="false">场效应管放大 · PDF 390</button>
-        
-         <button class="pageRef" data-book="analog" data-page="402" data-short="多媒体音箱" aria-controls="reader" aria-expanded="false">多媒体音箱 · PDF 402</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c12">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c14">下一章 →</a></footer>
@@ -531,19 +412,10 @@
       <p><b>验证方法　</b>时域图中高频输出既衰减又滞后。若换用输入电容更小的探头后带宽恢复，原来的测量本身就改变了电路。</p>
       <h3>04　练习 · 希望上限频率至少 100 kHz，输出电阻最大是多少？</h3>
       <details><summary>查看推导与答案</summary><p>保持总电容为 1 nF。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>o</mi></msub><mo>≤</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>H</mi></msub><mi>C</mi></mrow></mfrac><mo>≈</mo><mn>1.59</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_o\leq\frac{1}{2\pi f_HC}\approx1.59\,\mathrm{k\Omega}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 14 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="416" data-short="高频特性" aria-controls="reader" aria-expanded="false">高频特性 · PDF 416</button>
-        
-         <button class="pageRef" data-book="analog" data-page="404" data-short="放大器频响" aria-controls="reader" aria-expanded="false">放大器频响 · PDF 404</button>
-        
-         <button class="pageRef" data-book="analog" data-page="423" data-short="频率特性仿真" aria-controls="reader" aria-expanded="false">频率特性仿真 · PDF 423</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c13">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c15">下一章 →</a></footer>
@@ -565,19 +437,10 @@
       <p><b>验证方法　</b>先核对反馈分压点是否跟随同相输入，再看输出波形有无削顶。两输入端电压接近并不意味着两端之间有电流通路。</p>
       <h3>04　练习 · 要得到 500 mV 峰值，对地电阻不变，反馈电阻选多少？</h3>
       <details><summary>查看推导与答案</summary><p>需要 25 倍增益。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>f</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>25</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mi>R</mi><mi>g</mi></msub><mo>=</mo><mn>24</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_f=(25-1)R_g=24\,\mathrm{k\Omega}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 15 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="469" data-short="光电话" aria-controls="reader" aria-expanded="false">光电话 · PDF 469</button>
-        
-         <button class="pageRef" data-book="analog" data-page="452" data-short="运放放大器" aria-controls="reader" aria-expanded="false">运放放大器 · PDF 452</button>
-        
-         <button class="pageRef" data-book="analog" data-page="455" data-short="同相增益" aria-controls="reader" aria-expanded="false">同相增益 · PDF 455</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c2">相关应用 · 电力电子 · 误差放大器的输出限幅 →</a></p>
       <footer><a href="#c14">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c16">下一章 →</a></footer>
@@ -599,17 +462,10 @@
       <p><b>验证方法　</b>将一路输入设为零时应把该端接到参考地。分别求两路输出，再相加核对混音结果，能分清各路的权重和极性。</p>
       <h3>04　练习 · 第二路电压改成 −200 mV，此刻输出多少？</h3>
       <details><summary>查看推导与答案</summary><p>两路电流大小相等、方向相反。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>=</mo><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false">(</mo><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V_o=-R_f(I_1+I_2)=0</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 16 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="496" data-short="加法器" aria-controls="reader" aria-expanded="false">加法器 · PDF 496</button>
-        
-         <button class="pageRef" data-book="analog" data-page="497" data-short="加法器实例" aria-controls="reader" aria-expanded="false">加法器实例 · PDF 497</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c15">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c17">下一章 →</a></footer>
@@ -631,17 +487,10 @@
       <p><b>验证方法　</b>切到时域波形，比较两种反馈电阻下的输出。高增益档的输出仍可能更大，但相对它自己的低频增益，衰减已经很明显。</p>
       <h3>04　练习 · 若要求带宽至少 50 kHz，最大反馈电阻是多少？</h3>
       <details><summary>查看推导与答案</summary><p>噪声增益最多约为 20 倍。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>f</mi></msub><mo>≤</mo><mn>19</mn><mo>×</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow><mo>=</mo><mn>19</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_f\leq19\times1\,\mathrm{k\Omega}=19\,\mathrm{k\Omega}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 17 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="505" data-short="运放带宽" aria-controls="reader" aria-expanded="false">运放带宽 · PDF 505</button>
-        
-         <button class="pageRef" data-book="analog" data-page="501" data-short="负反馈" aria-controls="reader" aria-expanded="false">负反馈 · PDF 501</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c15">相关应用 · 电力电子 · 环路补偿 →</a></p>
       <footer><a href="#c16">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c18">下一章 →</a></footer>
@@ -663,17 +512,10 @@
       <p><b>验证方法　</b>比较滤波电容上端与运放输出端。理想跟随器使二者同相等幅，但后级负载电流由运放输出提供。</p>
       <h3>04　练习 · 电容加倍后，500 Hz 输入对应的幅度是多少？</h3>
       <details><summary>查看推导与答案</summary><p>新的截止频率约为 500.5 Hz，目标信号也被明显衰减。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>≈</mo><mn>0.707</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_o\approx0.707\,\mathrm V</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 18 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="519" data-short="有源低通" aria-controls="reader" aria-expanded="false">有源低通 · PDF 519</button>
-        
-         <button class="pageRef" data-book="analog" data-page="509" data-short="喇叭监测器" aria-controls="reader" aria-expanded="false">喇叭监测器 · PDF 509</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c17">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c19">下一章 →</a></footer>
@@ -695,19 +537,10 @@
       <p><b>验证方法　</b>如果读数掉得比曲线更快，检查后级输入电阻。它与放电电阻并联，会缩短保持时间。</p>
       <h3>04　练习 · 若希望电压降至初值一半，大约要等多久？</h3>
       <details><summary>查看推导与答案</summary><p>对放电公式取自然对数。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mo>=</mo><mi>R</mi><mi>C</mi><mi>ln</mi><mo>⁡</mo><mn>2</mn><mo>≈</mo><mn>69.3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">t=RC\ln 2\approx69.3\,\mathrm{ms}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 19 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="578" data-short="峰值检测" aria-controls="reader" aria-expanded="false">峰值检测 · PDF 578</button>
-        
-         <button class="pageRef" data-book="analog" data-page="579" data-short="输入输出波形" aria-controls="reader" aria-expanded="false">输入输出波形 · PDF 579</button>
-        
-         <button class="pageRef" data-book="analog" data-page="580" data-short="噪声检测电路" aria-controls="reader" aria-expanded="false">噪声检测电路 · PDF 580</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c18">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c20">下一章 →</a></footer>
@@ -729,19 +562,10 @@
       <p><b>验证方法　</b>把负载阻值改成内阻的一半和两倍，两种情况下的功率相同。电压不同，提醒我们只看电压不能判断传输功率。</p>
       <h3>04　练习 · 改接 200 Ω 后，功率和电压各是多少？</h3>
       <details><summary>查看推导与答案</summary><p>负载电压上升，但功率下降。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><mn>1.6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_L=1.6\,\mathrm V</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><msup><mn>1.6</mn><mn>2</mn></msup><mn>200</mn></mfrac><mtext> </mtext><mi mathvariant="normal">W</mi><mo>=</mo><mn>12.8</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">P_L=\frac{1.6^2}{200}\,\mathrm W=12.8\,\mathrm{mW}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 20 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="589" data-short="功率传输" aria-controls="reader" aria-expanded="false">功率传输 · PDF 589</button>
-        
-         <button class="pageRef" data-book="analog" data-page="583" data-short="输入与输出阻抗" aria-controls="reader" aria-expanded="false">输入与输出阻抗 · PDF 583</button>
-        
-         <button class="pageRef" data-book="analog" data-page="588" data-short="阻抗匹配" aria-controls="reader" aria-expanded="false">阻抗匹配 · PDF 588</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c18">相关应用 · 电力电子 · 输入阻抗与阻尼 →</a></p>
       <footer><a href="#c19">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c21">下一章 →</a></footer>
@@ -763,17 +587,10 @@
       <p><b>验证方法　</b>先看空载差分电压是否为零，再改变应变。若空载已经有偏移，直接把所有输出都解释成重量就会引入零点误差。</p>
       <h3>04　练习 · 把同样的应变片换到左上臂，输出如何变化？</h3>
       <details><summary>查看推导与答案</summary><p>左中点电位下降，幅度相同、极性相反。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub><mo>≈</mo><mo>−</mo><mn>2.498</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">V_o\approx-2.498\,\mathrm{mV}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 21 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="606" data-short="电子秤与应变片" aria-controls="reader" aria-expanded="false">电子秤与应变片 · PDF 606</button>
-        
-         <button class="pageRef" data-book="analog" data-page="607" data-short="应变片原理" aria-controls="reader" aria-expanded="false">应变片原理 · PDF 607</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c20">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c22">下一章 →</a></footer>
@@ -795,21 +612,10 @@
       <p><b>验证方法　</b>切到时域波形。电容电压升到上门限时输出转低，降到下门限时输出转高。输出跳变时，电容电压连续。</p>
       <h3>04　练习 · 定时电容加倍，频率和占空比如何变化？</h3>
       <details><summary>查看推导与答案</summary><p>两段时间同比例加倍，频率减半，占空比不变。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo>≈</mo><mn>1.443</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f\approx1.443\,\mathrm{kHz}</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mn>60</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">D=60\%</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 22 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="659" data-short="无稳态振荡器" aria-controls="reader" aria-expanded="false">无稳态振荡器 · PDF 659</button>
-        
-         <button class="pageRef" data-book="analog" data-page="658" data-short="555 定时器" aria-controls="reader" aria-expanded="false">555 定时器 · PDF 658</button>
-        
-         <button class="pageRef" data-book="analog" data-page="660" data-short="输出波形" aria-controls="reader" aria-expanded="false">输出波形 · PDF 660</button>
-        
-         <button class="pageRef" data-book="analog" data-page="661" data-short="信号发生器" aria-controls="reader" aria-expanded="false">信号发生器 · PDF 661</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c21">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c23">下一章 →</a></footer>
@@ -831,19 +637,10 @@
       <p><b>验证方法　</b>沿着光路分成两侧读图。输入侧查看 LED 电流，输出侧相对于自己的地读电压。光路传递信号，两侧没有直接导电连接。</p>
       <h3>04　练习 · 按同一模型，输入电流至少需要多少？</h3>
       <details><summary>查看推导与答案</summary><p>上拉电阻至少要分走 4.2 V。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>F</mi></msub><mo>≥</mo><mfrac><mrow><mn>5</mn><mo>−</mo><mn>0.8</mn></mrow><mrow><mn>2</mn><mo>×</mo><mn>0.5</mn></mrow></mfrac><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>4.2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_F\geq\frac{5-0.8}{2\times0.5}\,\mathrm{mA}=4.2\,\mathrm{mA}</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 23 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="679" data-short="光耦合器" aria-controls="reader" aria-expanded="false">光耦合器 · PDF 679</button>
-        
-         <button class="pageRef" data-book="analog" data-page="680" data-short="光电隔离" aria-controls="reader" aria-expanded="false">光电隔离 · PDF 680</button>
-        
-         <button class="pageRef" data-book="analog" data-page="681" data-short="电流传输比" aria-controls="reader" aria-expanded="false">电流传输比 · PDF 681</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       
       <footer><a href="#c22">← 上一章</a><a href="/buck/basics/">学科总览</a><a href="#c24">下一章 →</a></footer>
@@ -865,19 +662,10 @@
       <p><b>验证方法　</b>固定输出电压和负载电阻，分别算输入功率、输出功率和调整管损耗。后两者相加应回到输入功率。</p>
       <h3>04　练习 · 输入降至 8 V 且仍能稳压，损耗和效率是多少？</h3>
       <details><summary>查看推导与答案</summary><p>负载功率保持不变，输入功率下降。</p><div class="formula"><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>D</mi></msub><mo>=</mo><mn>0.6</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow><annotation encoding="application/x-tex">P_D=0.6\,\mathrm W</annotation></semantics></math></span></div><div><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mn>5</mn><mn>8</mn></mfrac><mo>=</mo><mn>62.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\eta=\frac{5}{8}=62.5\%</annotation></semantics></math></span></div></div></details>
-      <div class="analog-source bookRefs">
-       <b>教材关联</b>
+      <div class="analog-source">
+       <b>参考书目</b>
        <small>杨欣、胡文锦、张延强《实例解读模拟电子技术完全学习与应用》（2013） · 第 24 章</small>
-       <div>
-        
-         <button class="pageRef" data-book="analog" data-page="702" data-short="线性稳压" aria-controls="reader" aria-expanded="false">线性稳压 · PDF 702</button>
-        
-         <button class="pageRef" data-book="analog" data-page="703" data-short="串联调整" aria-controls="reader" aria-expanded="false">串联调整 · PDF 703</button>
-        
-         <button class="pageRef" data-book="analog" data-page="713" data-short="稳压集成电路" aria-controls="reader" aria-expanded="false">稳压集成电路 · PDF 713</button>
-        
-       </div>
-       <small>页码按 PDF 文件计。本站例题采用简化电路与独立设定的参数。</small>
+       <small>本站例题采用简化电路与独立设定的参数。</small>
       </div>
       <p><a href="/buck/basics/power/#c20">相关应用 · 电力电子 · 功率损耗与温升 →</a></p>
       <footer><a href="#c23">← 上一章</a><a href="/buck/basics/">学科总览</a></footer>
@@ -898,31 +686,10 @@
   <div class="reading" id="result" aria-live="polite"></div>
   <small id="guide"></small>
  </aside>
- <div id="reader" role="region" aria-label="教材书页对照" hidden>
- <div class="readerTop">
-  <strong id="bookTitle"></strong>
-  <button id="closeBook">关闭 ×</button>
- </div>
- <div class="readerTools">
-  <button id="prevBook" aria-label="上一页">‹</button>
-  <form id="pageJump"><label>第 <input id="bookPage" type="number" step="1" min="1" inputmode="numeric" aria-label="PDF 页码" required> 页</label>
-  <span id="pageCount"></span><button type="submit">跳转</button></form>
-  <button id="nextBook" aria-label="下一页">›</button>
-  <label class="chapterPick">目录 ▾<select id="bookChapter" aria-label="选择教材章节"></select></label>
-  <button id="zoomBook" aria-pressed="false">放大</button>
- </div>
- <div id="bookLinks" aria-label="本节教材关联"></div>
- <div class="sheet" tabindex="0" aria-label="教材内容，可连续滚动翻页"><div id="bookStack"></div></div>
-</div>
-<script type="application/json" id="bookSizes">{"analog":[[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657],[1280,1657]]}</script>
-<script type="application/json" id="chapterIndex">{"analog":[[1,"封面"],[2,"书名页"],[4,"版权页"],[6,"Foreword"],[8,"序"],[10,"前言"],[19,"目录"],[36,"上篇 基础篇"],[37,"第1章 打开电子学的大门——电路基础知识"],[58,"第2章 电路工作的源动力——电源"],[81,"第3章 电压、电流的改变——电阻"],[103,"第4章 直流的隔离与电能的储备——电容"],[133,"第5章 电与磁的转换——电感"],[162,"第6章 难点突破系列1——RLC电路"],[179,"第7章 单向流动的电流——二极管"],[216,"第8章 放大的电流——三极管基础"],[248,"第9章 为放大做准备——三极管偏置电路"],[276,"第10章 电压的放大——三极管小信号放大器"],[327,"第11章 电流的放大——三极管功率放大器"],[362,"第12章 用电压控制电流——场效应管"],[388,"第13章 获得高输入阻抗——场效应管放大器"],[404,"第14章 难点突破系列2——放大器的频率特性"],[425,"下篇 深入篇"],[426,"第15章 放大器的瘦身革命——运算放大器"],[472,"第16章 电路功能的实现——基础运放电路"],[501,"第17章 难点突破系列3——负反馈与运放的频率特性"],[509,"第18章 选择信号的频率——有源滤波器"],[558,"第19章 更多功能模块——常用运放电路"],[583,"第20章 难点突破系列4——阻抗匹配"],[591,"第21章 感知世界——传感器"],[631,"第22章 利用正反馈——振荡器"],[665,"第23章 丰富的电子世界——更多元器件"],[699,"第24章 难点突破系列5——直流稳压电源"],[723,"附录A 电路飞翔C1201面包板实验套件快速启动"],[727,"附录B PC信号源和PC示波器的使用方法"],[730,"附录C 三极管2N3904器件手册"],[736,"附录D 常用三极管参数表"],[737,"附录E JFET 2N5457器件手册"],[741,"附录F E-MOSFET 2N7008器件手册"],[744,"附录G 戴维南定理"],[745,"附录H 主流电子元器件生产商网址"],[747,"附录I 运放LM741技术手册"],[751,"附录J 滤波器设计参数"],[757,"附录K 标准EIA电阻阻值表"],[760,"附录L 滤波器设计小贴士"],[767,"附录M Proteus参数扫描操作指南"],[770,"附录N 压力（强）单位换算表"],[771,"附录O 555集成电路实例"],[772,"附录P 蜂鸣器"],[773,"附录Q 常用元器件电路符号表"]]}</script>
-
-<script defer src="/assets/course-reader.js?v=2"></script>
-
 </div>
 <script defer src="/assets/textbook.js?v=analog1"></script>
 <script defer src="/assets/analog-models.js?v=1"></script>
-<script defer src="/assets/analog.js?v=2"></script>
+<script defer src="/assets/analog.js?v=standalone1"></script>
 
   <footer class="site-footer"><span>© 2026 DEANE</span><span>麦克斯韦爱上我</span><a href="/blog/">记录是另一种探索</a></footer>
 

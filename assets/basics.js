@@ -181,7 +181,6 @@ function choose(n){
  for(const [key,j] of [['backSec',idx-1],['nextSec',idx+1]]){
   el(key).disabled=j<1||j>24;el(key).onclick=()=>location.hash='c'+j
  }
- window.CourseReader.follow(el('c'+idx).querySelector('.demo'));
  chart(idx);
  const panel=el('c'+idx).querySelector('aside');
  panel.prepend(zoom);
