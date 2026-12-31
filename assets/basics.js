@@ -116,7 +116,7 @@ function compare(i,x,y){
 }
 function chart(i){
  if(i===4)return;
- const host=el('c'+i).querySelector('.labplot');
+ const host=el('chapter-'+i).querySelector('.labplot');
  const [name,unit,a,b,init,step,out,u,f,note]=curves[i-1];
  host.innerHTML='<b>参数验证　·　'+out+'</b><svg viewBox="0 0 440 282"></svg><label>'+name+'<input type="range" min="'+a+'" max="'+b+'" step="'+step+'" value="'+init+'"><output></output></label><div class="reading"></div><small>'+note+'</small><button>恢复例题参数</button><div class="compare"></div>';
  if(i===1)host.insertAdjacentHTML("afterbegin",'<b>周期电流　·　两周期</b><svg class="pulse" viewBox="0 0 440 136"></svg>');
@@ -170,7 +170,7 @@ function choose(n){
  if(dialog.open){dialog.close();restore()}
  window.Textbook?.stop();
  const idx=Math.max(1,Math.min(24,Number.isInteger(n)&&n?n:1));
- for(const a of document.querySelectorAll('.foundation article'))a.hidden=a.id!=='c'+idx;
+ for(const a of document.querySelectorAll('.foundation article'))a.hidden=a.id!=='chapter-'+idx;
  showMenu(false);
  const active=menu.querySelector('a[href="#c'+idx+'"]');
  menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
@@ -182,12 +182,12 @@ function choose(n){
   el(key).disabled=j<1||j>24;el(key).onclick=()=>location.hash='c'+j
  }
  chart(idx);
- const panel=el('c'+idx).querySelector('aside');
+ const panel=el('chapter-'+idx).querySelector('aside');
  panel.prepend(zoom);
  panel.scrollTop=0;
  const ref=references[idx];
  if(ref&&window.Textbook){
-  const host=el('c'+idx).querySelector('aside');
+  const host=el('chapter-'+idx).querySelector('aside');
   host.insertAdjacentHTML('beforeend','<details><summary>原理图与时序</summary><small>独立示意，参数不随上方滑块变化。'+(idx===5?'此图为断续模式，例题为连续模式。':idx===8?'图中仅示单相支路。':'')+'</small><div></div></details>');
   const fold=host.lastElementChild;
   fold.ontoggle=()=>{
@@ -196,9 +196,8 @@ function choose(n){
    if(!dialog.open&&matchMedia('(min-width:960px)').matches)host.scrollTop=fold.offsetTop-8;
   }
  }
- window.scrollTo(0,document.querySelector('.foundation header').getBoundingClientRect().bottom+window.scrollY)
 }
-window.onhashchange=()=>choose(+location.hash.slice(2));choose(+location.hash.slice(2));if(!location.hash)window.scrollTo(0,0);
+window.onhashchange=()=>choose(+location.hash.slice(2));choose(+location.hash.slice(2));
 let step=0;
 function paint(){
  const v=+el('volt').value,l=+el('ind').value,d=5/v,ton=d*10,A=(v-5)*ton,r=A/l;

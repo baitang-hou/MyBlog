@@ -29,7 +29,14 @@ $('zoom').onclick=Textbook.zoom;
 $('close').onclick=()=>$('big').close();
 $('big').onclick=e=>{if(e.target===$('big'))$('big').close()};
 const match=q=>{const f=$('filter').value;return (f==='all'||f==='star'&&stars.has(q.id)||f==='done'&&done.has(q.id)||f==='todo'&&!done.has(q.id))&&q.search.includes(normalize($('query').value))};
-function update(scroll=false,keep=false){
+function update(keep=false){
+ // Keep the document tall enough while replacing the current view and measuring the menu.
+ const main=$('main'),y=window.scrollY;
+ if(!y)return renderView(keep);
+ main.style.minHeight=(y+window.innerHeight)+'px';
+ try{renderView(keep)}finally{main.style.removeProperty('min-height')}
+}
+function renderView(keep){
  const filtered=qs.filter(match);
  const tiles=all('.study-tile');
  for(const t of tiles)t.hidden=$('filter').value!=='all'||!normalize(t.dataset.tags+t.textContent).includes(normalize($('query').value));
@@ -53,11 +60,6 @@ function update(scroll=false,keep=false){
   document.querySelector('.map-tree').hidden=!filtered.length;show('mapempty',!filtered.length);
   txt('resume',(state.last?'继续学习 · ':'开始学习 · ')+qs[current-1].label+' →');show('resume',visible.has(current));
   history.replaceState(null,'','#map');
-  if(scroll){
-   const node=state.last&&visible.has(current)&&$('atlas').querySelector('[data-card="'+current+'"]');
-   if(node){node.scrollIntoView({block:'center'});node.focus({preventScroll:true})}
-   else $(casesMatch?'studyShelf':'atlas').scrollIntoView({block:'start'});
-  }
   return
  }
  const q=qs[current-1];const menu=section===-1&&!$('query').value&&$('filter').value==='all'&&mode!==1?pool.filter(p=>p.section===q.section):pool;
@@ -97,15 +99,14 @@ function update(scroll=false,keep=false){
   for(const id of ['next','prev','shuffle'])$(id).disabled=pool.length<2;
   history.replaceState(null,'','#'+(mode===2?'oral':'q')+q.id);
  }
- if(scroll)$('board').scrollIntoView({block:'start'});
  save()
 }
-function choose(id){current=id;if(mode===1||mode===3)mode=0;update(true)}
+function choose(id){current=id;if(mode===1||mode===3)mode=0;update()}
 function step(d){choose(pool[(pool.findIndex(q=>q.id===current)+d+pool.length)%pool.length].id)}
 $('jump').onchange=e=>choose(+e.target.value);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('shuffle').onclick=()=>step(1+Math.floor(Math.random()*(pool.length-1)));
-$('done').onclick=()=>{toggle(done,current);const changed=!match(qs[current-1]);update(changed,!changed)};
-$('star').onclick=()=>{toggle(stars,current);const changed=!match(qs[current-1]);update(changed,!changed)};
+$('done').onclick=()=>{toggle(done,current);const changed=!match(qs[current-1]);update(!changed)};
+$('star').onclick=()=>{toggle(stars,current);const changed=!match(qs[current-1]);update(!changed)};
 function setSection(i){if(mode===3)mode=0;section=i;current=qs.find(q=>match(q)&&(section<0||q.section===section))?.id||current;update()}
 $('pick').onchange=e=>setSection(+e.target.value);
 $('query').oninput=()=>{section=-1;update()};
@@ -113,23 +114,23 @@ $('filter').onchange=()=>{section=-1;update()};
 for(const id of ['clear','all'])$(id).onclick=()=>{section=-1;$('query').value='';$('filter').value='all';update()};
 $('print').onclick=()=>{document.querySelector('#brief details').open=true;window.print()};
 all('[data-check]').forEach(b=>{b.checked=checks.has(b.dataset.check);b.onchange=()=>{toggle(checks,b.dataset.check);save()}});
-all('#topics > button').forEach((b,i)=>b.onclick=()=>{setSection(i);$('board').scrollIntoView({block:'start'})});
-all('[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;if(mode===3)section=-1;update(true)});
+all('#topics > button').forEach((b,i)=>b.onclick=()=>setSection(i));
+all('[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;if(mode===3)section=-1;update()});
 function txtLocal(q){all('[data-to="bodycopy"]')[0].textContent=q.section===0?'准备要点':'原理与推导'}
 all('[data-to]').forEach(b=>b.onclick=()=>{if(wide.matches&&b.dataset.to==='diagram'){$('diagram').scrollTop=0;$('zoom').focus({preventScroll:true})}else $(b.dataset.to).scrollIntoView({block:'start'})});
 $('resume').onclick=()=>choose(current);
 $('resetMap').onclick=()=>$('clear').click();
-all('[data-group]').forEach(b=>b.onclick=()=>{setSection(+b.dataset.group);$('board').scrollIntoView({block:'start'})});
+all('[data-group]').forEach(b=>b.onclick=()=>setSection(+b.dataset.group));
 all('[data-card]').forEach(a=>a.onclick=e=>{e.preventDefault();history.pushState(null,'',a.getAttribute('href'));choose(+a.dataset.card)});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!$('big').open&&!e.target.closest('input,textarea,select')){e.preventDefault();$('query').focus()}});
 for(const id of ['qmenu','digest'])$(id).onclick=e=>{const b=e.target.closest('button[data-id]');if(b)choose(+b.dataset.id)};
 const fromHash=()=>Number(location.hash.match(/^#(?:q|oral)(\d+)$/)?.[1]);
 window.addEventListener('hashchange',()=>{
- if(location.hash==='#map'||!location.hash){section=-1;mode=3;update(true);return}
+ if(location.hash==='#map'||!location.hash){section=-1;mode=3;update();return}
  if(location.hash!=='#quick'&&!qs[fromHash()-1])return;
  section=-1;$('query').value='';$('filter').value='all';
  mode=location.hash==='#quick'?1:location.hash.startsWith('#oral')?2:0;
- current=fromHash()||current;update(true)
+ current=fromHash()||current;update()
 });
 if(location.hash==='#quick')mode=1;else if(location.hash.startsWith('#oral'))mode=2;else if(qs[fromHash()-1])mode=0;
 current=qs[fromHash()-1]?fromHash():qs[state.last-1]?state.last:6;

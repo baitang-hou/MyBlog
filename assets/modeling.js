@@ -155,7 +155,7 @@ function expand(open){
 function select(){
  if(dialog.open)dialog.close();
  n=Number(/^#c([1-9]|1[0-2])$/.exec(location.hash)?.[1]||1);
- const m=models[n-1],active=$('c'+n),link=menu.querySelector('[href="#c'+n+'"]');
+ const m=models[n-1],active=$('chapter-'+n),link=menu.querySelector('[href="#c'+n+'"]');
  document.querySelectorAll('.analog article').forEach(a=>a.hidden=a!==active);
  menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
  link.setAttribute('aria-current','page');
@@ -175,7 +175,6 @@ function select(){
  $('knobName').textContent=m[0];
  Object.assign(knob,{min:m[2],max:m[3],step:m[4],value:m[5]});
  view(false);
- if(location.hash.startsWith('#c'))window.scrollTo({top:$('main').querySelector('header').getBoundingClientRect().bottom+scrollY,behavior:'instant'});
 }
 $('pick').onclick=()=>{const opened=$('pick').getAttribute('aria-expanded')!=='true';expand(opened);if(opened)menu.scrollTop=menu.querySelector('[aria-current]').offsetTop-menu.clientHeight/2};
 $('backSec').onclick=()=>location.hash='c'+(n-1);
@@ -184,7 +183,7 @@ document.addEventListener('click',e=>{if(!$('courseNav').contains(e.target))expa
 document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)});
 $('zoomFig').onclick=()=>{dialog.append(panel);dialog.showModal();dialog.scrollTop=0};
 $('shutFig').onclick=()=>dialog.close();
-dialog.onclose=()=>{$('c'+n).querySelector('.demo').append(panel);$('zoomFig').focus({preventScroll:true})};
+dialog.onclose=()=>{$('chapter-'+n).querySelector('.demo').append(panel);$('zoomFig').focus({preventScroll:true})};
 $('resetModel').onclick=()=>{knob.value=models[n-1][5];view(false)};
 knob.oninput=render;
 window.addEventListener('hashchange',select);

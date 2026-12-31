@@ -25,13 +25,13 @@ setInterval(()=>{if(!running||!x||document.hidden||$('circuit').getBoundingClien
  elapsed+=.08;let d=lesson===5?x.d/100:5*(1+.04/x.R)/x.vin;
  if(elapsed>4*(phase?d:1-d)){phase=!phase;elapsed=0;flow()}
 },80);
-function start(i,scroll=false){
+function start(i){
  stop();lesson=i;view=0;marker=null;A=null;
  x={...B.def,end:8,...[{}, {type:3},{type:3,synth:true,esr:20},{type:3,synth:true,fc:2350,pm:60},{},{type:3,probe:97.67}][i-1]};
  const [q,h,,quiz]=lessons[i-1];put('question',q);put('hint',h);
  document.querySelectorAll('[data-go]').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i-1);$('read'+(j+1)).hidden=j!==i-1;b.classList.toggle('done',!!read('buck-lesson-'+(j+1)+'-done'))});
- put('quiz',`<p>${quiz[0]}</p><button data-answer="1">${quiz[1]}</button><button data-answer="2">${quiz[2]}</button>`);put('answer','');$('notes').value=read(key('notes'))||'';put('saved','仅保存在本机浏览器');put('next',i===6?'返回第一课 ↑':'下一课 · '+document.querySelector(`[data-go="${i+1}"]`).lastChild.textContent+' →');
- flow();controls();render();if(scroll)document.querySelector('.bc-path').scrollIntoView({block:'start'});
+ put('quiz',`<p>${quiz[0]}</p><button data-answer="1">${quiz[1]}</button><button data-answer="2">${quiz[2]}</button>`);put('answer','');$('notes').value=read(key('notes'))||'';put('saved','仅保存在本机浏览器');put('next',i===6?'返回第一课':'下一课 · '+document.querySelector(`[data-go="${i+1}"]`).lastChild.textContent+' →');
+ flow();controls();render();
 }
 const items=(a,attr,sel)=>a.map((s,i)=>`<button data-${attr}="${i}" aria-pressed="${i===sel}">${s}</button>`).join('');
 const presets=[
@@ -65,7 +65,7 @@ $('play').onclick=()=>{
 };
 $('controls').oninput=e=>{stop();x[e.target.dataset.k]=+e.target.value;render()};
 $('notes').oninput=e=>put('saved',write(key('notes'),e.target.value)?'已保存在本机浏览器':'存储不可用，请复制笔记');
-function go(i){history.pushState(null,'','#'+i);start(i,true)}
+function go(i){history.pushState(null,'','#'+i);start(i)}
 document.querySelector('.bc').addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn)return;const d=btn.dataset;
  if(d.go)return go(+d.go);
@@ -303,7 +303,7 @@ $('csv').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=`Buck-0${lesson}-${view+1}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 };
 const hash=()=>/^[1-6]$/.test(location.hash.slice(1))?Number(location.hash.slice(1)):1;
-window.addEventListener('hashchange',()=>{if(location.hash!=='#derive'&&lesson!==hash())start(hash(),true)});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#derive'&&lesson!==hash())start(hash())});
 window.addEventListener('resize',scheduleDraw);
 document.querySelector('a[href="#derive"]').onclick=e=>{e.preventDefault();$('derive').scrollIntoView()};
 start(hash());
