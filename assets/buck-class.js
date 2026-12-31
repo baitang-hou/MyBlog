@@ -176,9 +176,14 @@ function teaching(){
 }
 
 const colors=['#69f0d2','#ffcf8f','#9dbaff','#ffa9d6'];
-function draw(g,a,index){
- const canvas=$('plot'+index),c=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio);
- canvas.width=w*dpr;canvas.height=h*dpr;c.scale(dpr,dpr);
+function draw(g,a,index,{width:w,height:h}){
+ const canvas=$('plot'+index),c=canvas.getContext('2d'),dpr=Math.min(2,devicePixelRatio);
+ const width=Math.round(w*dpr),height=Math.round(h*dpr);
+ if(canvas.width!==width||canvas.height!==height){
+  canvas.width=width;canvas.height=height;
+ }else if(c.reset)c.reset();
+ else canvas.width=width;
+ c.scale(dpr,dpr);
  const l=w<430?48:64,r=w-14,t=20,b=h-27,W=r-l,H=b-t;
  const inRange=v=>!g.range||v[0]>=g.range[0]&&v[0]<=g.range[1];
  const series=[g,a].filter(Boolean);
@@ -239,9 +244,27 @@ function draw(g,a,index){
  canvas.follow=probe;canvas.onpointermove=canvas.onpointerdown=e=>{if(e.pointerType==='touch'&&e.type==='pointermove'&&!e.buttons)return;marker=clamp((e.offsetX-l)/W,0,1);pos=allowed.indexOf(probe(e.offsetX,e.offsetY));if(plots.length===2&&plots[0].unit===plots[1].unit)$('plot'+(1-index)).follow(e.offsetX,e.offsetY)};
  canvas.onkeydown=e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();pos=clamp(pos+(e.key==='ArrowRight'?1:-1),0,allowed.length-1);let q=allowed[pos];probe(xx(q[0]),yy(q[g.cols[0]]))};
 }
+// Let the browser finish layout before sizing the first chart, then reuse
+// the measured CSS boxes across parameter changes and cursor updates.
+const chartSizes=new WeakMap();
+let drawFrame=0;
+const chartObserver=window.ResizeObserver && new ResizeObserver(entries=>{
+ for(const {target,contentRect} of entries)chartSizes.set(target,contentRect);
+ redraw();
+});
 function redraw(){
- const a=A&&plots.length?graph(A.m,A.x):null;
- plots.forEach((g,i)=>draw(g,a?.[i],i));
+ cancelAnimationFrame(drawFrame);drawFrame=0;
+ if(!plots?.length)return;
+ const sizes=plots.map((_,i)=>{
+  const el=$('plot'+i);
+  return chartObserver?chartSizes.get(el):{width:el.clientWidth,height:el.clientHeight};
+ });
+ if(sizes.some(s=>!s?.width||!s.height))return;
+ const a=A?graph(A.m,A.x):null;
+ plots.forEach((g,i)=>draw(g,a?.[i],i,sizes[i]));
+}
+function scheduleDraw(){
+ if(!drawFrame)drawFrame=requestAnimationFrame(redraw);
 }
 function render(){
  if(lesson===6&&x.probe%100===0){x.probe+=.01;$('kprobe').value=x.probe}
@@ -257,10 +280,17 @@ function render(){
  $('saveA').disabled=$('csv').disabled=!!model.fail;if($('lock'))$('lock').disabled=!!model.fail;
  $('clearA').hidden=!A;
  put('snapshot',A?'虚线 / 橙色极点为 A　·　'+(lesson<=4?`${A.x.type===2?'Ⅱ':'Ⅲ'} 型 / `:'')+Object.keys(specs).filter(k=>$('k'+k)).map(k=>specs[k][0]+' '+A.x[k]+specs[k][1]).join('　'):'');
- if(model.fail){put('charts',`<div class="bc-empty"><b>该组目标无法实现</b><p>${model.fail}</p>每级需要 ${fmt(model.ds.each)}°，试试同目标或Ⅲ型。</div>`);return}
+ if(model.fail){chartObserver?.disconnect();put('charts',`<div class="bc-empty"><b>该组目标无法实现</b><p>${model.fail}</p>每级需要 ${fmt(model.ds.each)}°，试试同目标或Ⅲ型。</div>`);return}
  const markup=plots.map((g,i)=>`<div class="bc-caption">${g.title}　${g.unit}<span>${g.names.map((s,j)=>`<i style="color:${colors[j]}">● ${s}</i>`).join('')}</span></div><div class="bc-plot"><canvas tabindex="0" aria-label="${g.title}，用左右键读数" class="${g.short?'short':''}" id="plot${i}"></canvas><span id="pin${i}"></span></div><div class="bc-read" id="readout${i}"></div>`).join('');
- if($('charts').dataset.key!==markup||!$('plot0')){put('charts',markup);$('charts').dataset.key=markup}
- redraw()
+ if($('charts').dataset.key!==markup||!$('plot0')){
+  chartObserver?.disconnect();
+  put('charts',markup);$('charts').dataset.key=markup;
+  if(chartObserver){
+   plots.forEach((_,i)=>chartObserver.observe($('plot'+i)));
+   return;
+  }
+ }
+ scheduleDraw()
 }
 $('csv').onclick=()=>{
  const rows=[['Buck',lesson,lessons[lesson-1][2][view]]];
@@ -274,7 +304,7 @@ $('csv').onclick=()=>{
 };
 const hash=()=>/^[1-6]$/.test(location.hash.slice(1))?Number(location.hash.slice(1)):1;
 window.addEventListener('hashchange',()=>{if(location.hash!=='#derive'&&lesson!==hash())start(hash(),true)});
-window.addEventListener('resize',()=>{if(plots)redraw()});
+window.addEventListener('resize',scheduleDraw);
 document.querySelector('a[href="#derive"]').onclick=e=>{e.preventDefault();$('derive').scrollIntoView()};
 start(hash());
 

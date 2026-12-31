@@ -18,7 +18,7 @@
 .work-links a:is(:hover,:focus-visible,[aria-current]){background:var(--work-hover,#ffffff19)}
 .work-links a[aria-current]::after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;margin-left:auto}
 @media(prefers-reduced-motion:no-preference){
- .work-menu[open] .work-links{animation:work-open .18s ease-out}
+ .work-menu[open] .work-links{animation:work-open .12s ease-out}
  @keyframes work-open{from{opacity:0;transform:translate(-50%,-5px)}}
 }
 @media(max-width:680px){
@@ -58,11 +58,12 @@ body .site-header nav :is(nav>a,summary){
  position:relative;display:flex;justify-content:center;align-items:center;
  gap:7px;padding:0 14px;margin:0;border:0;border-radius:32px;min-height:44px;
  font:inherit;font-size:19px;line-height:1.25;letter-spacing:0;
- color:inherit;opacity:1;white-space:nowrap;transition:background-color .15s,color .15s
+ color:inherit;opacity:1;white-space:nowrap;transition:background-color 80ms
 }
 body .site-header nav :is(nav>a,summary)>span{
  display:inline;font:700 12px/1 Arial,sans-serif;letter-spacing:.7px;opacity:.72
 }
+body .site-header nav :is(nav>a,summary):active{transition:none}
 body .site-header nav :is(nav>a,summary):hover,
 body .site-header nav .work-menu[open] summary{background:var(--hover);color:#fff}
 body .site-header nav :is(nav>a,summary):is([aria-current],.is-current){
@@ -74,11 +75,6 @@ body .site-header nav .lab-link[aria-current] svg{color:#07687e}
 body .site-header .work-links a{font-size:17px;justify-content:flex-start;color:inherit;gap:12px}
 body .site-header .work-links a:hover{color:white}
 body .site-header .work-menu{margin:0;padding:0;background:none;border:0}
-@media(prefers-reduced-motion:no-preference){
- .site-header{view-transition-name:masthead}
- ::view-transition-group(masthead){animation-duration:.16s;animation-timing-function:ease-out}
- ::view-transition-old(masthead),::view-transition-new(masthead){animation-duration:.16s}
-}
 @media(max-width:1599px){
  body .site-header nav :is(nav>a,summary)>span{display:none}
  body .site-header nav :is(nav>a,summary){padding-inline:clamp(9px,1.1vw,17px)}

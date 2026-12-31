@@ -16,6 +16,40 @@
     const menu = document.querySelector('.work-menu');
     if (menu) menu.open = false;
   });
+  // Warm only the document the visitor pauses over. Leave navigation to the browser.
+  const nav = $('.site-header nav');
+  const connection = navigator.connection;
+  if (nav && !connection?.saveData && !/2g/.test(connection?.effectiveType || '')) {
+    const warmed = new Set();
+    let pending;
+    const cancel = () => clearTimeout(pending);
+    const prepare = link => {
+      cancel();
+      if (!link || warmed.size >= 2 || warmed.has(link.href) ||
+          link.origin !== location.origin || link.pathname === location.pathname) return;
+      pending = setTimeout(() => {
+        if (document.hidden || !(link.matches(':hover') || link.matches(':focus-visible'))) return;
+        const hint = document.createElement('link');
+        hint.rel = 'prefetch';
+        hint.href = link.href;
+        hint.fetchPriority = 'low';
+        warmed.add(link.href);
+        document.head.append(hint);
+      }, 100);
+    };
+    nav.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'mouse') return;
+      const link = e.target.closest('a[href]');
+      if (!link?.contains(e.relatedTarget)) prepare(link);
+    });
+    nav.addEventListener('pointerleave', cancel);
+    nav.addEventListener('focusin', e => {
+      if (e.target.matches('a:focus-visible')) prepare(e.target);
+    });
+    nav.addEventListener('focusout', cancel);
+    nav.addEventListener('pointerdown', cancel);
+    window.addEventListener('pagehide', cancel);
+  }
   // A deep link is also a site entry. Keep later trips home as short as any other navigation.
   if (document.body.classList.contains('inner-page')) {
     try { sessionStorage.setItem('deane-intro-v1', '1'); } catch (_) {}
